@@ -948,6 +948,18 @@ def the_fill_density_stays_where_it_was_put():
         app.settings["gcode_settings"]["felt"]["filled_line_spacing"] = keep
 
 
+def every_preset_field_tick_is_remembered():
+    fields = ("serial", "reed", "ligature", "mic_position", "room", "preamp", "notes")     # the ticks in Analyzer Settings
+    keep = config.load_settings()
+    try:
+        for on in (True, False):
+            config.save_settings({**keep, "visible_preset_fields": dict.fromkeys(fields, on)})
+            got = config.load_settings()["visible_preset_fields"]
+            assert got == dict.fromkeys(fields, on), got
+    finally:
+        config.save_settings(keep)
+
+
 def main():
     global root, app
     try:
@@ -1032,6 +1044,8 @@ def main():
           an_import_counts_only_real_conflicts)
     check('G-code Settings: the fill density slider comes back where it was put (it slipped a step each time)',
           the_fill_density_stays_where_it_was_put)
+    check("Analyzer Settings: every preset field's tick is remembered (Mic Position was forgotten on closing)",
+          every_preset_field_tick_is_remembered)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

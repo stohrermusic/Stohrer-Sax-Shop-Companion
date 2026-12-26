@@ -1136,6 +1136,7 @@ DEFAULT_SETTINGS = {
         "serial": False,
         "reed": True,
         "ligature": False,
+        "mic_position": False,
         "room": False,
         "preamp": False,
         "notes": True,

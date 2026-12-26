@@ -323,7 +323,7 @@ SCHEMA = {
     "gcode_settings": Dict({m: (CUT_ONLY_BLOCK if m in CUT_ONLY_MATERIALS else GCODE_BLOCK) for m in GCODE_MATERIALS}),
     "tuner_settings": TUNER_SETTINGS,
     "toner_settings": TONER_SETTINGS,
-    "visible_preset_fields": Dict({k: Bool() for k in ("serial", "reed", "ligature", "room", "preamp", "notes")}),
+    "visible_preset_fields": Dict({k: Bool() for k in ("serial", "reed", "ligature", "mic_position", "room", "preamp", "notes")}),
     "tooling_settings": TOOLING_SETTINGS,
     "filled_overscan_enabled": Bool(),
     "filled_overscan_mm": Float(),
