@@ -30,8 +30,8 @@ from gcode_engine import (
     generate_feeds_speeds_test_gcode,
     generate_tonehole_crescent_gcode, generate_die_organizer_gcode, NoCutSettingsError,
 )
-from config import engraving_is_set, TOOLING_GCODE_MATERIALS
-from ui_dialogs import GcodeSettingsWindow, SpeedPowerTestPreview, add_tooltip, gcode_file_note
+from config import engraving_is_set, unusable_laser_operations, TOOLING_GCODE_MATERIALS
+from ui_dialogs import GcodeSettingsWindow, SpeedPowerTestPreview, add_tooltip, gcode_file_note, laser_values_message
 
 IS_MACOS = sys.platform == 'darwin'
 
@@ -1979,6 +1979,9 @@ class ToolingTabMixin:
                 cut_power = float(self.kerf_power_var.get())
             except (ValueError, TypeError):
                 messagebox.showerror(_("Invalid Input"), _("Speed and power must be valid numbers."))
+                return None
+            if unusable_laser_operations({"cut_speed": cut_speed, "cut_power": cut_power}):
+                messagebox.showerror(_("Invalid Input"), laser_values_message(mat_key, "cut"))
                 return None
             eng_mode = "line"
             eng_speed = 1000

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SaxShopCompanion VERSION\n"
 "Report-Msgid-Bugs-To: stohrermusic@gmail.com\n"
-"POT-Creation-Date: 2026-12-26 10:57-0500\n"
+"POT-Creation-Date: 2026-12-26 10:59-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,93 +27,93 @@ msgstr ""
 msgid "Camera opened but returned no frame."
 msgstr ""
 
-#: config.py:751
+#: config.py:767
 msgid "Resonance added!"
 msgstr ""
 
-#: config.py:751
+#: config.py:767
 msgid "Pad resonance increased!"
 msgstr ""
 
-#: config.py:751
+#: config.py:767
 msgid "More resonance now!"
 msgstr ""
 
-#: config.py:752
+#: config.py:768
 msgid "Timbral focus enhanced!"
 msgstr ""
 
-#: config.py:752
+#: config.py:768
 msgid "Harmonic alignment optimized!"
 msgstr ""
 
-#: config.py:752
+#: config.py:768
 msgid "Acoustic reflection matrix calibrated!"
 msgstr ""
 
-#: config.py:753
+#: config.py:769
 msgid "Core vibrations synchronized!"
 msgstr ""
 
-#: config.py:753
+#: config.py:769
 msgid "Nodal points stabilized!"
 msgstr ""
 
-#: config.py:753
+#: config.py:769
 msgid "Overtone series enriched!"
 msgstr ""
 
-#: config.py:754
+#: config.py:770
 msgid "Sonic clarity has been improved!"
 msgstr ""
 
-#: config.py:754
+#: config.py:770
 msgid "Relacquer devaluation reversed!"
 msgstr ""
 
-#: config.py:754
+#: config.py:770
 msgid "Heavy mass screws ain't SHIT!"
 msgstr ""
 
-#: config.py:755
+#: config.py:771
 msgid "Now you don't even have to fit the neck!"
 msgstr ""
 
-#: config.py:755
+#: config.py:771
 msgid "Let's call this the ULTRAhaul!"
 msgstr ""
 
-#: config.py:755
+#: config.py:771
 msgid "Now safe to use hot glue!"
 msgstr ""
 
-#: config.py:756
+#: config.py:772
 msgid "Look at me! I am the resonator now!"
 msgstr ""
 
-#: config.py:1527
+#: config.py:1543
 msgid "Error Saving Settings"
 msgstr ""
 
-#: config.py:1527
+#: config.py:1543
 #, python-brace-format
 msgid ""
 "Could not save settings:\n"
 "{e}"
 msgstr ""
 
-#: config.py:1547
+#: config.py:1563
 msgid "Library Updated"
 msgstr ""
 
-#: config.py:1548
+#: config.py:1564
 #, python-brace-format
 msgid ""
 "Your existing {preset_type_name} sets have been moved into a new library "
 "called 'My Presets'."
 msgstr ""
 
-#: config.py:1562
+#: config.py:1578
 msgid "Error Saving Preset"
 msgstr ""
 
@@ -157,7 +157,7 @@ msgstr ""
 msgid "Save as Set"
 msgstr ""
 
-#: library_features.py:203 main.py:968 toner_tab.py:2384 toner_tab.py:2749
+#: library_features.py:203 main.py:969 toner_tab.py:2384 toner_tab.py:2749
 #: toner_tab.py:2958
 msgid "Library:"
 msgstr ""
@@ -197,7 +197,7 @@ msgstr ""
 msgid "mm"
 msgstr ""
 
-#: library_features.py:270 main.py:1272 toner_tab.py:2982
+#: library_features.py:270 main.py:1273 toner_tab.py:2982
 msgid "inches"
 msgstr ""
 
@@ -211,9 +211,9 @@ msgstr ""
 
 #: library_features.py:341 library_features.py:382 library_features.py:416
 #: library_features.py:434 library_features.py:458 library_features.py:469
-#: library_features.py:480 library_features.py:485 main.py:2693 main.py:2704
-#: main.py:2715 main.py:2721 main.py:2732 main.py:2796 main.py:2821
-#: main.py:2839 toner_tab.py:2301 toner_tab.py:2386 toner_tab.py:2494
+#: library_features.py:480 library_features.py:485 main.py:2715 main.py:2726
+#: main.py:2737 main.py:2743 main.py:2754 main.py:2818 main.py:2843
+#: main.py:2861 toner_tab.py:2301 toner_tab.py:2386 toner_tab.py:2494
 #: toner_tab.py:2495
 msgid "All Libraries"
 msgstr ""
@@ -234,16 +234,16 @@ msgstr ""
 msgid "Please fill in at least Make, Model, and Size before saving."
 msgstr ""
 
-#: library_features.py:367 main.py:2761
+#: library_features.py:367 main.py:2783
 msgid "Overwrite"
 msgstr ""
 
-#: library_features.py:367 main.py:2761
+#: library_features.py:367 main.py:2783
 #, python-brace-format
 msgid "A set named '{name}' already exists in this library. Overwrite it?"
 msgstr ""
 
-#: library_features.py:373 main.py:2786
+#: library_features.py:373 main.py:2808
 msgid "Preset Saved"
 msgstr ""
 
@@ -252,7 +252,7 @@ msgstr ""
 msgid "Preset '{name}' saved successfully to '{active_library}'."
 msgstr ""
 
-#: library_features.py:419 library_features.py:472 main.py:2707 main.py:2824
+#: library_features.py:419 library_features.py:472 main.py:2729 main.py:2846
 msgid "Delete Library"
 msgstr ""
 
@@ -261,7 +261,7 @@ msgstr ""
 msgid "Are you sure you want to delete the empty library '{selected_lib}'?"
 msgstr ""
 
-#: library_features.py:424 main.py:2829
+#: library_features.py:424 main.py:2851
 msgid "Library Deleted"
 msgstr ""
 
@@ -270,16 +270,16 @@ msgstr ""
 msgid "Library '{selected_lib}' deleted."
 msgstr ""
 
-#: library_features.py:431 library_features.py:439 main.py:2836 main.py:2844
-#: main.py:2859
+#: library_features.py:431 library_features.py:439 main.py:2858 main.py:2866
+#: main.py:2881
 msgid "Delete Error"
 msgstr ""
 
-#: library_features.py:431 main.py:2836
+#: library_features.py:431 main.py:2858
 msgid "Please load a set to delete."
 msgstr ""
 
-#: library_features.py:439 main.py:2844
+#: library_features.py:439 main.py:2866
 msgid ""
 "Cannot delete from 'All Libraries' view. Please select the specific "
 "library first."
@@ -296,7 +296,7 @@ msgid ""
 "'{selected_lib}' library?"
 msgstr ""
 
-#: library_features.py:453 main.py:2857
+#: library_features.py:453 main.py:2879
 msgid "Preset Deleted"
 msgstr ""
 
@@ -309,19 +309,19 @@ msgstr ""
 msgid "Import Key Height Sets"
 msgstr ""
 
-#: library_features.py:491 library_features.py:932 main.py:2879
+#: library_features.py:491 library_features.py:932 main.py:2901
 #: ui_dialogs/presets_io.py:220 ui_dialogs/sizing.py:2146
 #: ui_dialogs/sizing.py:2165
 msgid "JSON files"
 msgstr ""
 
-#: library_features.py:491 library_features.py:932 main.py:2879
+#: library_features.py:491 library_features.py:932 main.py:2901
 #: ui_dialogs/presets_io.py:220 ui_dialogs/sizing.py:2146
 #: ui_dialogs/sizing.py:2165
 msgid "All files"
 msgstr ""
 
-#: library_features.py:511 library_features.py:1038 main.py:2898 main.py:2987
+#: library_features.py:511 library_features.py:1038 main.py:2920 main.py:3009
 #: toner_tab.py:6914 toner_tab.py:7117 ui_dialogs/presets_io.py:332
 #: ui_dialogs/presets_io.py:445 ui_dialogs/sizing.py:2173
 #: ui_dialogs/sizing.py:2176
@@ -335,7 +335,7 @@ msgid ""
 "{e}"
 msgstr ""
 
-#: library_features.py:526 library_features.py:873 main.py:2915
+#: library_features.py:526 library_features.py:873 main.py:2937
 msgid "Connection Error"
 msgstr ""
 
@@ -347,7 +347,7 @@ msgid ""
 "{e}"
 msgstr ""
 
-#: library_features.py:530 library_features.py:877 main.py:2919
+#: library_features.py:530 library_features.py:877 main.py:2941
 msgid "Data Error"
 msgstr ""
 
@@ -360,7 +360,7 @@ msgid ""
 msgstr ""
 
 #: library_features.py:535 library_features.py:548 library_features.py:573
-#: library_features.py:882 library_features.py:924 main.py:2924
+#: library_features.py:882 library_features.py:924 main.py:2946
 #: toner_tab.py:6197 toner_tab.py:6920
 msgid "No Data"
 msgstr ""
@@ -385,7 +385,7 @@ msgid ""
 "Overwrite with latest from web?"
 msgstr ""
 
-#: library_features.py:570 library_features.py:921 main.py:2983
+#: library_features.py:570 library_features.py:921 main.py:3005
 #: toner_tab.py:7161 ui_dialogs/presets_io.py:334 ui_dialogs/presets_io.py:442
 #: ui_dialogs/presets_io.py:447
 msgid "Import Complete"
@@ -554,12 +554,12 @@ msgid ""
 "{e}"
 msgstr ""
 
-#: machine_control.py:258 main.py:2434 main.py:2628 tooling_tab.py:1429
+#: machine_control.py:258 main.py:2452 main.py:2650 tooling_tab.py:1429
 #: tooling_tab.py:1623 tooling_tab.py:1665
 msgid "Session Complete!"
 msgstr ""
 
-#: machine_control.py:259 main.py:1714 main.py:2385
+#: machine_control.py:259 main.py:1715 main.py:2403
 msgid "All pads have been placed!"
 msgstr ""
 
@@ -602,7 +602,7 @@ msgid ""
 msgstr ""
 
 #: machine_control.py:722 machine_control.py:756 machine_control.py:806
-#: machine_control.py:1486 ui_dialogs/machine.py:1279
+#: machine_control.py:1488 ui_dialogs/machine.py:1279
 #: ui_dialogs/machine.py:1570 ui_dialogs/machine.py:1714
 msgid "Connection Failed"
 msgstr ""
@@ -760,7 +760,7 @@ msgid ""
 "that starts leaving a mark."
 msgstr ""
 
-#: machine_control.py:956 main.py:1916 main.py:3011 main.py:3807
+#: machine_control.py:956 main.py:1917 main.py:3033 main.py:3829
 #: ui_dialogs/common.py:26 ui_dialogs/sizing.py:2234
 msgid "Adhesive rings"
 msgstr ""
@@ -790,8 +790,8 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
-#: machine_control.py:1021 machine_control.py:1083 main.py:3128 main.py:3223
-#: main.py:3364 toner_tab.py:1674 toner_tab.py:1998 toner_tab.py:2629
+#: machine_control.py:1021 machine_control.py:1083 main.py:3150 main.py:3245
+#: main.py:3386 toner_tab.py:1674 toner_tab.py:1998 toner_tab.py:2629
 #: toner_tab.py:2693 toner_tab.py:3026 toner_tab.py:3079 toner_tab.py:3142
 #: toner_tab.py:3319 toner_tab.py:3403 toner_tab.py:3463 toner_tab.py:3551
 #: toner_tab.py:4928 toner_tab.py:6800 toner_tab.py:6890 toner_tab.py:7099
@@ -851,7 +851,7 @@ msgid ""
 "{e}"
 msgstr ""
 
-#: machine_control.py:1235 main.py:2334 main.py:2443 main.py:2557 main.py:2640
+#: machine_control.py:1235 main.py:2352 main.py:2461 main.py:2577 main.py:2662
 msgid "An Error Occurred"
 msgstr ""
 
@@ -873,49 +873,49 @@ msgid ""
 "material (not Exact Size)."
 msgstr ""
 
-#: machine_control.py:1304 main.py:2303 main.py:2491 tooling_tab.py:1185
+#: machine_control.py:1306 main.py:2321 main.py:2511 tooling_tab.py:1185
 #: tooling_tab.py:1230
 msgid "Nesting Error"
 msgstr ""
 
-#: machine_control.py:1305
+#: machine_control.py:1307
 #, python-brace-format
 msgid "Could not fit all '{m}' pieces in the available area."
 msgstr ""
 
-#: machine_control.py:1318 tooling_tab.py:2454
+#: machine_control.py:1320 tooling_tab.py:2457
 msgid "Continue →"
 msgstr ""
 
-#: machine_control.py:1487
+#: machine_control.py:1489
 #, python-brace-format
 msgid "Could not connect to the Falcon at {p}: {e}"
 msgstr ""
 
-#: machine_control.py:1548
+#: machine_control.py:1550
 msgid ""
 "Position the head at your material's bottom-left corner (jog here OR open"
 " the lid and physically move it), then click Start Frame"
 msgstr ""
 
-#: machine_control.py:1554
+#: machine_control.py:1556
 msgid "Start Frame →"
 msgstr ""
 
-#: machine_control.py:1618
+#: machine_control.py:1620
 msgid "Framing — verify cut area, jog if needed, click Cut when ready"
 msgstr ""
 
-#: machine_control.py:1652
+#: machine_control.py:1654
 #, python-brace-format
 msgid "Cutting — {m}"
 msgstr ""
 
-#: main.py:320 main.py:2194
+#: main.py:321 main.py:2212
 msgid "Scrap Session Active"
 msgstr ""
 
-#: main.py:321
+#: main.py:322
 #, python-brace-format
 msgid ""
 "You have {remaining} pads remaining in your scrap session.\n"
@@ -923,326 +923,326 @@ msgid ""
 "Exit anyway? (Session will be lost)"
 msgstr ""
 
-#: main.py:417 main.py:490 main.py:505 main.py:519 main.py:542
+#: main.py:418 main.py:491 main.py:506 main.py:520 main.py:543
 msgid "File"
 msgstr ""
 
-#: main.py:418
+#: main.py:419
 msgid "Import Pad Presets..."
 msgstr ""
 
-#: main.py:419
+#: main.py:420
 msgid "Export Pad Presets..."
 msgstr ""
 
-#: main.py:421 ui_dialogs/presets_io.py:348
+#: main.py:422 ui_dialogs/presets_io.py:348
 msgid "Import Matt's Pad Sets"
 msgstr ""
 
-#: main.py:423
+#: main.py:424
 msgid "Job History..."
 msgstr ""
 
-#: main.py:425
+#: main.py:426
 msgid "Import Settings from Folder..."
 msgstr ""
 
-#: main.py:427
+#: main.py:428
 msgid "Feature Set..."
 msgstr ""
 
-#: main.py:429 main.py:495 main.py:510 main.py:520
+#: main.py:430 main.py:496 main.py:511 main.py:521
 msgid "Exit"
 msgstr ""
 
-#: main.py:432 main.py:498 main.py:523 main.py:534 main.py:555
+#: main.py:433 main.py:499 main.py:524 main.py:535 main.py:556
 msgid "Options"
 msgstr ""
 
-#: main.py:433
+#: main.py:434
 msgid "Sizing Rules..."
 msgstr ""
 
-#: main.py:434
+#: main.py:435
 msgid "Layer Colors..."
 msgstr ""
 
-#: main.py:436
+#: main.py:437
 msgid "G-code Settings..."
 msgstr ""
 
-#: main.py:449
+#: main.py:450
 msgid "Machine"
 msgstr ""
 
-#: main.py:454
+#: main.py:455
 msgid "Camera Calibration..."
 msgstr ""
 
-#: main.py:459
+#: main.py:460
 msgid "Camera-Polygon Inset Margin..."
 msgstr ""
 
-#: main.py:464
+#: main.py:465
 msgid "Framing Power..."
 msgstr ""
 
-#: main.py:469
+#: main.py:470
 msgid "Home Laser"
 msgstr ""
 
-#: main.py:473
+#: main.py:474
 msgid "Test Connection"
 msgstr ""
 
-#: main.py:477
+#: main.py:478
 msgid "Clear Errors ($X)"
 msgstr ""
 
-#: main.py:481
+#: main.py:482
 msgid "Reset Falcon (soft-reset)"
 msgstr ""
 
-#: main.py:491
+#: main.py:492
 msgid "Import Key Sets..."
 msgstr ""
 
-#: main.py:492
+#: main.py:493
 msgid "Import Matt's Key Heights"
 msgstr ""
 
-#: main.py:493
+#: main.py:494
 msgid "Export Key Sets..."
 msgstr ""
 
-#: main.py:499
+#: main.py:500
 msgid "Layout Options..."
 msgstr ""
 
-#: main.py:506
+#: main.py:507
 msgid "Import Screw Specs..."
 msgstr ""
 
-#: main.py:507
+#: main.py:508
 msgid "Import Matt's Specs"
 msgstr ""
 
-#: main.py:508
+#: main.py:509
 msgid "Export Screw Specs..."
 msgstr ""
 
-#: main.py:524 main.py:535 main.py:556
+#: main.py:525 main.py:536 main.py:557
 msgid "Settings..."
 msgstr ""
 
-#: main.py:536
+#: main.py:537
 msgid "Input Device..."
 msgstr ""
 
-#: main.py:543
+#: main.py:544
 msgid "Preset Library..."
 msgstr ""
 
-#: main.py:547
+#: main.py:548
 msgid "Harmonic Analysis (experimental)..."
 msgstr ""
 
-#: main.py:550
+#: main.py:551
 msgid "Transfer Data"
 msgstr ""
 
-#: main.py:551
+#: main.py:552
 msgid "Export Preset Library..."
 msgstr ""
 
-#: main.py:552
+#: main.py:553
 msgid "Import Preset Library..."
 msgstr ""
 
-#: main.py:557
+#: main.py:558
 msgid "Capture Threshold..."
 msgstr ""
 
-#: main.py:562
+#: main.py:563
 msgid "Help"
 msgstr ""
 
-#: main.py:566 ui_dialogs/guide.py:1440
+#: main.py:567 ui_dialogs/guide.py:1440
 msgid "Welcome"
 msgstr ""
 
-#: main.py:567
+#: main.py:568
 msgid "User Guide..."
 msgstr ""
 
-#: main.py:569
+#: main.py:570
 msgid "Open Log File"
 msgstr ""
 
-#: main.py:571 ui_dialogs/guide.py:1487
+#: main.py:572 ui_dialogs/guide.py:1487
 msgid "About"
 msgstr ""
 
-#: main.py:836 ui_dialogs/guide.py:80 ui_dialogs/guide.py:742
+#: main.py:837 ui_dialogs/guide.py:80 ui_dialogs/guide.py:742
 msgid "Pad Maker"
 msgstr ""
 
-#: main.py:841 main.py:3284 ui_dialogs/guide.py:81 ui_dialogs/guide.py:1067
+#: main.py:842 main.py:3306 ui_dialogs/guide.py:81 ui_dialogs/guide.py:1067
 msgid "Key Height Library"
 msgstr ""
 
-#: main.py:846 main.py:3285 ui_dialogs/guide.py:82 ui_dialogs/guide.py:1075
+#: main.py:847 main.py:3307 ui_dialogs/guide.py:82 ui_dialogs/guide.py:1075
 msgid "Serial Lookup"
 msgstr ""
 
-#: main.py:851 main.py:3286 ui_dialogs/guide.py:83 ui_dialogs/guide.py:1080
+#: main.py:852 main.py:3308 ui_dialogs/guide.py:83 ui_dialogs/guide.py:1080
 msgid "Screw Specs"
 msgstr ""
 
-#: main.py:855 main.py:3287 ui_dialogs/guide.py:84 ui_dialogs/guide.py:959
+#: main.py:856 main.py:3309 ui_dialogs/guide.py:84 ui_dialogs/guide.py:959
 msgid "Tooling"
 msgstr ""
 
-#: main.py:860 main.py:3288 ui_dialogs/guide.py:85 ui_dialogs/guide.py:1086
+#: main.py:861 main.py:3310 ui_dialogs/guide.py:85 ui_dialogs/guide.py:1086
 msgid "Tuner"
 msgstr ""
 
-#: main.py:865 main.py:3289 ui_dialogs/guide.py:86 ui_dialogs/guide.py:1115
+#: main.py:866 main.py:3311 ui_dialogs/guide.py:86 ui_dialogs/guide.py:1115
 msgid "Analyzer"
 msgstr ""
 
-#: main.py:951
+#: main.py:952
 msgid "Enter pad sizes (e.g. 42.0x3):"
 msgstr ""
 
-#: main.py:977 main.py:2701 main.py:2789
+#: main.py:978 main.py:2723 main.py:2811
 msgid "Load Pad Preset"
 msgstr ""
 
-#: main.py:987
+#: main.py:988
 msgid "Save as Preset"
 msgstr ""
 
-#: main.py:988
+#: main.py:989
 msgid "View Notes"
 msgstr ""
 
-#: main.py:991 main.py:2709 toner_tab.py:3150 ui_dialogs/gcode_settings.py:861
-#: ui_dialogs/gcode_settings.py:867 ui_dialogs/gcode_settings.py:873
+#: main.py:992 main.py:2731 toner_tab.py:3150 ui_dialogs/gcode_settings.py:863
+#: ui_dialogs/gcode_settings.py:869 ui_dialogs/gcode_settings.py:875
 #: ui_dialogs/sizing.py:2120 ui_dialogs/sizing.py:2124
 #: ui_dialogs/sizing.py:2130
 msgid "Delete Preset"
 msgstr ""
 
-#: main.py:1014
+#: main.py:1015
 msgid "Materials"
 msgstr ""
 
-#: main.py:1027 ui_dialogs/guide.py:784
+#: main.py:1028 ui_dialogs/common.py:193 ui_dialogs/guide.py:784
 msgid "Center Hole"
 msgstr ""
 
-#: main.py:1031 toner_tab.py:7056
+#: main.py:1032 toner_tab.py:7056
 msgid "None"
 msgstr ""
 
-#: main.py:1034
+#: main.py:1035
 msgid "Custom:"
 msgstr ""
 
-#: main.py:1042 tooling_tab.py:239 tooling_tab.py:333 tooling_tab.py:427
+#: main.py:1043 tooling_tab.py:239 tooling_tab.py:333 tooling_tab.py:427
 #: tooling_tab.py:632
 msgid "Sheet Size"
 msgstr ""
 
-#: main.py:1046 main.py:3534
+#: main.py:1047 main.py:3556
 #, python-brace-format
 msgid "Width ({units}):"
 msgstr ""
 
-#: main.py:1052 main.py:3535
+#: main.py:1053 main.py:3557
 #, python-brace-format
 msgid "Height ({units}):"
 msgstr ""
 
-#: main.py:1069 main.py:1473 tooling_tab.py:264 ui_dialogs/guide.py:799
+#: main.py:1070 main.py:1474 tooling_tab.py:264 ui_dialogs/guide.py:799
 msgid "Scrap Mode"
 msgstr ""
 
-#: main.py:1080 tooling_tab.py:267 ui_dialogs/machine.py:195
+#: main.py:1081 tooling_tab.py:267 ui_dialogs/machine.py:195
 msgid "Clear"
 msgstr ""
 
-#: main.py:1087
+#: main.py:1088
 msgid "Edge Bias"
 msgstr ""
 
-#: main.py:1108 main.py:1449
+#: main.py:1109 main.py:1450
 msgid "ctr"
 msgstr ""
 
-#: main.py:1125
+#: main.py:1126
 msgid "Fit card to paper:"
 msgstr ""
 
-#: main.py:1152
+#: main.py:1153
 msgid "Draw / Capture Shape..."
 msgstr ""
 
-#: main.py:1154
+#: main.py:1155
 msgid "Draw Shape..."
 msgstr ""
 
-#: main.py:1162 toner_tab.py:701 toner_tab.py:3342
+#: main.py:1163 toner_tab.py:701 toner_tab.py:3342
 msgid "Unload"
 msgstr ""
 
-#: main.py:1166
+#: main.py:1167
 msgid "Output filename base (no extension):"
 msgstr ""
 
-#: main.py:1176 tooling_tab.py:286 tooling_tab.py:363 tooling_tab.py:457
+#: main.py:1177 tooling_tab.py:286 tooling_tab.py:363 tooling_tab.py:457
 #: tooling_tab.py:517 tooling_tab.py:883 ui_dialogs/guide.py:682
 msgid "Generate SVG"
 msgstr ""
 
-#: main.py:1177 tooling_tab.py:288 tooling_tab.py:365 tooling_tab.py:459
+#: main.py:1178 tooling_tab.py:288 tooling_tab.py:365 tooling_tab.py:459
 #: tooling_tab.py:519 tooling_tab.py:719 tooling_tab.py:887
 #: ui_dialogs/guide.py:681
 msgid "Generate G-code"
 msgstr ""
 
-#: main.py:1179 tooling_tab.py:76 ui_dialogs/guide.py:683
+#: main.py:1180 tooling_tab.py:76 ui_dialogs/guide.py:683
 #: ui_dialogs/guide.py:921 ui_dialogs/guide.py:1045
 msgid "Frame & Cut"
 msgstr ""
 
-#: main.py:1195 tooling_tab.py:725
+#: main.py:1196 tooling_tab.py:725
 msgid "Preview before saving"
 msgstr ""
 
-#: main.py:1208
+#: main.py:1209
 msgid "Live camera preview"
 msgstr ""
 
-#: main.py:1215
+#: main.py:1216
 msgid "Eject SD card after G-code export"
 msgstr ""
 
-#: main.py:1259
+#: main.py:1260
 #, python-brace-format
 msgid "Shape loaded ({n} pts)"
 msgstr ""
 
-#: main.py:1263
+#: main.py:1264
 msgid "Using rectangle dimensions"
 msgstr ""
 
-#: main.py:1272
+#: main.py:1273
 msgid "centimeters"
 msgstr ""
 
-#: main.py:1275
+#: main.py:1276
 #, python-brace-format
 msgid ""
 "Draw Custom Shape - How to Use\n"
@@ -1259,11 +1259,11 @@ msgid ""
 "Note: Generation can take 5-10x longer for complex shapes."
 msgstr ""
 
-#: main.py:1285
+#: main.py:1286
 msgid "Draw Custom Shape"
 msgstr ""
 
-#: main.py:1341
+#: main.py:1342
 #, python-brace-format
 msgid ""
 "Placed {placed_count} pads on scrap #{scrap_num}.\n"
@@ -1272,39 +1272,39 @@ msgid ""
 "Adjust dimensions and click Generate again."
 msgstr ""
 
-#: main.py:1350 main.py:1355
+#: main.py:1351 main.py:1356
 msgid "Scrap Generated"
 msgstr ""
 
-#: main.py:1364
+#: main.py:1365
 msgid "A custom shape is loaded for the next scrap:"
 msgstr ""
 
-#: main.py:1374
+#: main.py:1375
 msgid "Re-capture from camera"
 msgstr ""
 
-#: main.py:1378
+#: main.py:1379
 msgid "Unload Shape"
 msgstr ""
 
-#: main.py:1381
+#: main.py:1382
 msgid "Keep Shape"
 msgstr ""
 
-#: main.py:1449 toner_tab.py:551 toner_tab.py:562
+#: main.py:1450 toner_tab.py:551 toner_tab.py:562
 msgid "off"
 msgstr ""
 
-#: main.py:1474
+#: main.py:1475
 msgid "Please select exactly one material to use Scrap Mode."
 msgstr ""
 
-#: main.py:1482 main.py:1544 tooling_tab.py:1460 tooling_tab.py:1485
+#: main.py:1483 main.py:1545 tooling_tab.py:1460 tooling_tab.py:1485
 msgid "Clear Session?"
 msgstr ""
 
-#: main.py:1483
+#: main.py:1484
 #, python-brace-format
 msgid ""
 "You have {remaining} pads remaining.\n"
@@ -1313,21 +1313,21 @@ msgid ""
 "Continue?"
 msgstr ""
 
-#: main.py:1518
+#: main.py:1519
 msgid "Done!"
 msgstr ""
 
-#: main.py:1525
+#: main.py:1526
 #, python-brace-format
 msgid "{remaining} left, {pending} on this scrap ({count} scraps)"
 msgstr ""
 
-#: main.py:1528
+#: main.py:1529
 #, python-brace-format
 msgid "{remaining} left ({count} scraps)"
 msgstr ""
 
-#: main.py:1545
+#: main.py:1546
 #, python-brace-format
 msgid ""
 "You have {remaining} pads remaining.\n"
@@ -1335,30 +1335,30 @@ msgid ""
 "Clear session?"
 msgstr ""
 
-#: main.py:1686 main.py:1703 main.py:2504 tooling_tab.py:1639
+#: main.py:1687 main.py:1704 main.py:2524 tooling_tab.py:1639
 msgid "Select Folder to Save G-code"
 msgstr ""
 
-#: main.py:1694 main.py:2375
+#: main.py:1695 main.py:2393
 msgid "Material Mismatch"
 msgstr ""
 
-#: main.py:1695 main.py:2376
+#: main.py:1696 main.py:2394
 #, python-brace-format
 msgid ""
 "Current session is for {material}.\n"
 "Clear session to switch materials."
 msgstr ""
 
-#: main.py:1714 main.py:2385 tooling_tab.py:1579
+#: main.py:1715 main.py:2403 tooling_tab.py:1579
 msgid "Session Complete"
 msgstr ""
 
-#: main.py:1723 main.py:2395
+#: main.py:1724 main.py:2413
 msgid "No Pads Fit"
 msgstr ""
 
-#: main.py:1724 main.py:2396
+#: main.py:1725 main.py:2414
 #, python-brace-format
 msgid ""
 "No pads could be placed on this scrap.\n"
@@ -1367,28 +1367,28 @@ msgid ""
 "Try a larger scrap piece."
 msgstr ""
 
-#: main.py:1741
+#: main.py:1742
 msgid "Scrap Mode Progress"
 msgstr ""
 
-#: main.py:1768 tooling_tab.py:1715
+#: main.py:1769 tooling_tab.py:1715
 msgid "Remaining"
 msgstr ""
 
-#: main.py:1776
+#: main.py:1777
 msgid "On this scrap"
 msgstr ""
 
-#: main.py:1784 main.py:2330 main.py:2546 main.py:2549 main.py:2552
+#: main.py:1785 main.py:2348 main.py:2566 main.py:2569 main.py:2572
 #: toner_tab.py:4115 tooling_tab.py:1206 tooling_tab.py:1268
-#: tooling_tab.py:1722 tooling_tab.py:2038 tooling_tab.py:2596
-#: tooling_tab.py:2682 tooling_tab.py:2711 tooling_tab.py:2817
-#: tooling_tab.py:2874 tooling_tab.py:3064 tooling_tab.py:3136
+#: tooling_tab.py:1722 tooling_tab.py:2041 tooling_tab.py:2599
+#: tooling_tab.py:2685 tooling_tab.py:2714 tooling_tab.py:2820
+#: tooling_tab.py:2877 tooling_tab.py:3067 tooling_tab.py:3139
 #: ui_dialogs/machine.py:3326
 msgid "Done"
 msgstr ""
 
-#: main.py:1795 toner_tab.py:2447 toner_tab.py:6182 toner_tab.py:6490
+#: main.py:1796 toner_tab.py:2447 toner_tab.py:6182 toner_tab.py:6490
 #: tooling_tab.py:1731 tuner_tab.py:1404 ui_dialogs/guide.py:191
 #: ui_dialogs/guide.py:1407 ui_dialogs/guide.py:1461 ui_dialogs/history.py:116
 #: ui_dialogs/machine.py:934 ui_dialogs/machine.py:2683
@@ -1396,77 +1396,79 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: main.py:1840 tooling_tab.py:1763
+#: main.py:1841 tooling_tab.py:1763
 msgid "All done!"
 msgstr ""
 
-#: main.py:1843
+#: main.py:1844
 #, python-brace-format
 msgid "{placed} on scrap #{num}, {done} / {total} cut"
 msgstr ""
 
-#: main.py:1848
+#: main.py:1849
 #, python-brace-format
 msgid "{done} / {total} pads complete"
 msgstr ""
 
-#: main.py:1858 main.py:1867 main.py:1877
+#: main.py:1859 main.py:1868 main.py:1878
 msgid " (none)"
 msgstr ""
 
-#: main.py:1881
+#: main.py:1882
 #, python-brace-format
 msgid "{material} | {scraps} scrap(s) used"
 msgstr ""
 
-#: main.py:1958 main.py:1961 main.py:2037 main.py:2041 tooling_tab.py:989
-#: tooling_tab.py:993 tooling_tab.py:1136 tooling_tab.py:1140
-#: tooling_tab.py:1981 tooling_tab.py:2245 tooling_tab.py:2251
-#: tooling_tab.py:2255 tooling_tab.py:2262 tooling_tab.py:2266
-#: tooling_tab.py:2270 tooling_tab.py:2278 tooling_tab.py:2285
-#: tooling_tab.py:2292 tooling_tab.py:2732 tooling_tab.py:2735
-#: tooling_tab.py:2761 tooling_tab.py:2770 tooling_tab.py:2952
-#: tooling_tab.py:3026 tooling_tab.py:3029 tooling_tab.py:3038
-#: tooling_tab.py:3076 tooling_tab.py:3111 ui_dialogs/gcode_settings.py:963
-#: ui_dialogs/gcode_settings.py:978 ui_dialogs/gcode_settings.py:989
-#: ui_dialogs/gcode_settings.py:1009 ui_dialogs/gcode_settings.py:1018
-#: ui_dialogs/gcode_settings.py:1041 ui_dialogs/gcode_settings.py:1050
+#: main.py:1959 main.py:1962 main.py:2038 main.py:2042 main.py:2080
+#: tooling_tab.py:989 tooling_tab.py:993 tooling_tab.py:1136
+#: tooling_tab.py:1140 tooling_tab.py:1981 tooling_tab.py:1984
+#: tooling_tab.py:2248 tooling_tab.py:2254 tooling_tab.py:2258
+#: tooling_tab.py:2265 tooling_tab.py:2269 tooling_tab.py:2273
+#: tooling_tab.py:2281 tooling_tab.py:2288 tooling_tab.py:2295
+#: tooling_tab.py:2735 tooling_tab.py:2738 tooling_tab.py:2764
+#: tooling_tab.py:2773 tooling_tab.py:2955 tooling_tab.py:3029
+#: tooling_tab.py:3032 tooling_tab.py:3041 tooling_tab.py:3079
+#: tooling_tab.py:3114 ui_dialogs/gcode_settings.py:901
+#: ui_dialogs/gcode_settings.py:979 ui_dialogs/gcode_settings.py:994
+#: ui_dialogs/gcode_settings.py:1005 ui_dialogs/gcode_settings.py:1025
+#: ui_dialogs/gcode_settings.py:1034 ui_dialogs/gcode_settings.py:1057
+#: ui_dialogs/gcode_settings.py:1069
 msgid "Invalid Input"
 msgstr ""
 
-#: main.py:1958
+#: main.py:1959
 msgid "Custom hole size must be a valid number."
 msgstr ""
 
-#: main.py:1961
+#: main.py:1962
 msgid "Custom hole size must be greater than zero."
 msgstr ""
 
-#: main.py:1975 main.py:1992 main.py:2051 main.py:2056 toner_tab.py:6695
+#: main.py:1976 main.py:1993 main.py:2052 main.py:2057 toner_tab.py:6695
 #: tooling_tab.py:1174 tooling_tab.py:1210 tooling_tab.py:1219
 #: tooling_tab.py:1273 tooling_tab.py:1554 tooling_tab.py:1634
-#: tooling_tab.py:1678 tooling_tab.py:1953 tooling_tab.py:2042
-#: tooling_tab.py:2547 tooling_tab.py:2600 tooling_tab.py:2687
-#: tooling_tab.py:2715 tooling_tab.py:2763 tooling_tab.py:2822
-#: tooling_tab.py:2858 tooling_tab.py:2878 tooling_tab.py:3067
-#: tooling_tab.py:3139
+#: tooling_tab.py:1678 tooling_tab.py:1953 tooling_tab.py:2045
+#: tooling_tab.py:2550 tooling_tab.py:2603 tooling_tab.py:2690
+#: tooling_tab.py:2718 tooling_tab.py:2766 tooling_tab.py:2825
+#: tooling_tab.py:2861 tooling_tab.py:2881 tooling_tab.py:3070
+#: tooling_tab.py:3142
 msgid "Error"
 msgstr ""
 
-#: main.py:1975
+#: main.py:1976
 msgid "No valid pad sizes entered."
 msgstr ""
 
-#: main.py:1981
+#: main.py:1982
 #, python-brace-format
 msgid "  … and {n} more"
 msgstr ""
 
-#: main.py:1983
+#: main.py:1984
 msgid "Some lines skipped"
 msgstr ""
 
-#: main.py:1984
+#: main.py:1985
 #, python-brace-format
 msgid ""
 "These lines couldn't be read as \"size x quantity\" and won't be cut:\n"
@@ -1476,15 +1478,15 @@ msgid ""
 "Continue without them?"
 msgstr ""
 
-#: main.py:1992
+#: main.py:1993
 msgid "Only one pad size can use 'max' quantity at a time."
 msgstr ""
 
-#: main.py:2011
+#: main.py:2012
 msgid "Can't group a 'max' size"
 msgstr ""
 
-#: main.py:2012
+#: main.py:2013
 #, python-brace-format
 msgid ""
 "{size} mm is set to 'max', but Labeled Zones is grouping {lo}–{hi} mm. A "
@@ -1494,51 +1496,55 @@ msgid ""
 " the rest."
 msgstr ""
 
-#: main.py:2023
+#: main.py:2024
 msgid ""
 "Warning: The current font size is too large for some pads and the "
 "engraving will be skipped:\n"
 "\n"
 msgstr ""
 
-#: main.py:2026
+#: main.py:2027
 msgid ""
 "\n"
 "Do you want to proceed?"
 msgstr ""
 
-#: main.py:2027
+#: main.py:2028
 msgid "Engraving Size Warning"
 msgstr ""
 
-#: main.py:2037 tooling_tab.py:989 tooling_tab.py:1136 tooling_tab.py:2732
+#: main.py:2038 tooling_tab.py:989 tooling_tab.py:1136 tooling_tab.py:2735
 msgid "Sheet width and height must be valid numbers."
 msgstr ""
 
-#: main.py:2041
+#: main.py:2042
 msgid "Sheet width and height must be greater than zero."
 msgstr ""
 
-#: main.py:2051
+#: main.py:2052
 #, python-brace-format
 msgid "Unknown unit '{units}' in settings."
 msgstr ""
 
-#: main.py:2056
+#: main.py:2057
 msgid "Please enter a base filename."
 msgstr ""
 
-#: main.py:2195
+#: main.py:2081 tooling_tab.py:1848
+msgid "Pad Maker > Options > G-code Settings"
+msgstr ""
+
+#: main.py:2213
 msgid ""
 "Finish or clear the current scrap session before loading a job from "
 "history."
 msgstr ""
 
-#: main.py:2250
+#: main.py:2268
 msgid "Job Loaded"
 msgstr ""
 
-#: main.py:2251
+#: main.py:2269
 msgid ""
 "Pad list, materials and sheet size are back.\n"
 "\n"
@@ -1546,46 +1552,46 @@ msgid ""
 "piece you're cutting now."
 msgstr ""
 
-#: main.py:2274 main.py:2468
+#: main.py:2292 main.py:2486
 msgid "No Materials Selected"
 msgstr ""
 
-#: main.py:2274
+#: main.py:2292
 msgid "Please select at least one material."
 msgstr ""
 
-#: main.py:2281 main.py:2474
+#: main.py:2299 main.py:2494
 msgid "Preview"
 msgstr ""
 
-#: main.py:2282 main.py:2475
+#: main.py:2300 main.py:2495
 msgid ""
 "Preview works with one material at a time.\n"
 "Please select a single material to preview its layout."
 msgstr ""
 
-#: main.py:2302 main.py:2490
+#: main.py:2320 main.py:2510
 msgid "paper"
 msgstr ""
 
-#: main.py:2302 main.py:2490
+#: main.py:2320 main.py:2510
 msgid "sheet"
 msgstr ""
 
-#: main.py:2303 main.py:2491
+#: main.py:2321 main.py:2511
 #, python-brace-format
 msgid "Could not fit all '{material}' pieces on the specified {size_desc} size."
 msgstr ""
 
-#: main.py:2316 main.py:2365 tooling_tab.py:1597
+#: main.py:2334 main.py:2383 tooling_tab.py:1597
 msgid "Select Folder to Save SVGs"
 msgstr ""
 
-#: main.py:2330
+#: main.py:2348
 msgid "SVG files generated successfully."
 msgstr ""
 
-#: main.py:2334
+#: main.py:2352
 #, python-brace-format
 msgid ""
 "Something went wrong during generation:\n"
@@ -1593,15 +1599,15 @@ msgid ""
 "{error}"
 msgstr ""
 
-#: main.py:2352 main.py:2575
+#: main.py:2370 main.py:2595
 msgid "Scrap Mode Error"
 msgstr ""
 
-#: main.py:2353
+#: main.py:2371
 msgid "Please select exactly one material for scrap mode."
 msgstr ""
 
-#: main.py:2435 main.py:2629
+#: main.py:2453 main.py:2651
 #, python-brace-format
 msgid ""
 "Placed {placed_count} pads on scrap #{scrap_num}.\n"
@@ -1610,7 +1616,7 @@ msgid ""
 "Files saved to: {save_dir}"
 msgstr ""
 
-#: main.py:2443 main.py:2640
+#: main.py:2461 main.py:2662
 #, python-brace-format
 msgid ""
 "Something went wrong:\n"
@@ -1618,37 +1624,37 @@ msgid ""
 "{error}"
 msgstr ""
 
-#: main.py:2468
+#: main.py:2486
 msgid "Please select at least one material (G-code not supported for Exact Size)."
 msgstr ""
 
-#: main.py:2514
+#: main.py:2534
 msgid "Working"
 msgstr ""
 
-#: main.py:2524
+#: main.py:2544
 msgid "Generating G-code..."
 msgstr ""
 
-#: main.py:2546
+#: main.py:2566
 msgid ""
 "G-code files generated successfully.\n"
 "\n"
 "SD card safely ejected — you can remove it now!"
 msgstr ""
 
-#: main.py:2549
+#: main.py:2569
 msgid ""
 "G-code files generated successfully.\n"
 "\n"
 "Please safely eject the SD card before removing."
 msgstr ""
 
-#: main.py:2552
+#: main.py:2572
 msgid "G-code files generated successfully."
 msgstr ""
 
-#: main.py:2557
+#: main.py:2577
 #, python-brace-format
 msgid ""
 "Something went wrong during G-code generation:\n"
@@ -1656,37 +1662,37 @@ msgid ""
 "{error}"
 msgstr ""
 
-#: main.py:2576
+#: main.py:2596
 msgid ""
 "Please select exactly one material for scrap mode.\n"
 "(G-code not supported for Exact Size)"
 msgstr ""
 
-#: main.py:2734
+#: main.py:2756
 msgid "Library Name"
 msgstr ""
 
-#: main.py:2735
+#: main.py:2757
 msgid "Enter a library name to save to:"
 msgstr ""
 
-#: main.py:2748 main.py:2752
+#: main.py:2770 main.py:2774
 msgid "Save Pad Preset"
 msgstr ""
 
-#: main.py:2748
+#: main.py:2770
 msgid "Enter a name for this preset:"
 msgstr ""
 
-#: main.py:2752
+#: main.py:2774
 msgid "Cannot save an empty list."
 msgstr ""
 
-#: main.py:2774
+#: main.py:2796
 msgid "Duplicate Detected"
 msgstr ""
 
-#: main.py:2775
+#: main.py:2797
 #, python-brace-format
 msgid ""
 "This pad list is identical to '{pname}' in '{lib}'.\n"
@@ -1694,61 +1700,61 @@ msgid ""
 "Save anyway?"
 msgstr ""
 
-#: main.py:2786
+#: main.py:2808
 #, python-brace-format
 msgid "Preset '{name}' saved successfully."
 msgstr ""
 
-#: main.py:2825
+#: main.py:2847
 #, python-brace-format
 msgid "Are you sure you want to delete the empty library '{lib}'?"
 msgstr ""
 
-#: main.py:2829
+#: main.py:2851
 #, python-brace-format
 msgid "Library '{lib}' deleted."
 msgstr ""
 
-#: main.py:2847
+#: main.py:2869
 msgid "Delete Pad Preset"
 msgstr ""
 
-#: main.py:2847
+#: main.py:2869
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete the preset '{preset}' from the '{lib}' "
 "library?"
 msgstr ""
 
-#: main.py:2857
+#: main.py:2879
 #, python-brace-format
 msgid "Preset '{preset}' deleted."
 msgstr ""
 
-#: main.py:2859
+#: main.py:2881
 msgid "Could not find the preset to delete."
 msgstr ""
 
-#: main.py:2865 toner_tab.py:1427
+#: main.py:2887 toner_tab.py:1427
 msgid "Notes"
 msgstr ""
 
-#: main.py:2865
+#: main.py:2887
 msgid "No preset loaded."
 msgstr ""
 
-#: main.py:2878
+#: main.py:2900
 msgid "Import Pad Presets"
 msgstr ""
 
-#: main.py:2898
+#: main.py:2920
 #, python-brace-format
 msgid ""
 "Could not import pad presets:\n"
 "{error}"
 msgstr ""
 
-#: main.py:2916
+#: main.py:2938
 #, python-brace-format
 msgid ""
 "Could not fetch pad sets from stohrermusic.com:\n"
@@ -1756,7 +1762,7 @@ msgid ""
 "{error}"
 msgstr ""
 
-#: main.py:2920
+#: main.py:2942
 #, python-brace-format
 msgid ""
 "Invalid data received from server:\n"
@@ -1764,19 +1770,19 @@ msgid ""
 "{error}"
 msgstr ""
 
-#: main.py:2924
+#: main.py:2946
 msgid "No pad set data found on the server."
 msgstr ""
 
-#: main.py:2932
+#: main.py:2954
 msgid "Select Folder with Settings"
 msgstr ""
 
-#: main.py:2940
+#: main.py:2962
 msgid "No Settings Found"
 msgstr ""
 
-#: main.py:2941
+#: main.py:2963
 msgid ""
 "No config files found in the selected folder.\n"
 "\n"
@@ -1784,7 +1790,7 @@ msgid ""
 "key_height_library.json, screw_specs.json, toner_data.json"
 msgstr ""
 
-#: main.py:2947
+#: main.py:2969
 #, python-brace-format
 msgid ""
 "The following files will be imported and will REPLACE your current "
@@ -1795,11 +1801,11 @@ msgid ""
 "Are you sure you want to continue?"
 msgstr ""
 
-#: main.py:2951
+#: main.py:2973
 msgid "Confirm Import"
 msgstr ""
 
-#: main.py:2984
+#: main.py:3006
 #, python-brace-format
 msgid ""
 "Successfully imported {count} file(s).\n"
@@ -1807,33 +1813,33 @@ msgid ""
 "Imported: {files}"
 msgstr ""
 
-#: main.py:2987
+#: main.py:3009
 #, python-brace-format
 msgid ""
 "Could not import settings:\n"
 "{error}"
 msgstr ""
 
-#: main.py:3008 main.py:3805 tooling_tab.py:483 tooling_tab.py:551
+#: main.py:3030 main.py:3827 tooling_tab.py:483 tooling_tab.py:551
 #: ui_dialogs/sizing.py:776 ui_dialogs/sizing.py:2231
 msgid "Felt"
 msgstr ""
 
-#: main.py:3008 main.py:3805 tooling_tab.py:483 tooling_tab.py:551
+#: main.py:3030 main.py:3827 tooling_tab.py:483 tooling_tab.py:551
 #: ui_dialogs/sizing.py:777 ui_dialogs/sizing.py:2232
 msgid "Card"
 msgstr ""
 
-#: main.py:3008 main.py:3805 tooling_tab.py:483 tooling_tab.py:551
+#: main.py:3030 main.py:3827 tooling_tab.py:483 tooling_tab.py:551
 #: ui_dialogs/guide.py:832 ui_dialogs/sizing.py:774 ui_dialogs/sizing.py:2230
 msgid "Leather"
 msgstr ""
 
-#: main.py:3048 main.py:3061 main.py:3121 toner_tab.py:1237
+#: main.py:3070 main.py:3083 main.py:3143 toner_tab.py:1237
 msgid "Input Device"
 msgstr ""
 
-#: main.py:3049
+#: main.py:3071
 msgid ""
 "On Linux, audio input is locked to the system default.\n"
 "\n"
@@ -1841,123 +1847,123 @@ msgid ""
 "(PulseAudio or PipeWire)."
 msgstr ""
 
-#: main.py:3057
+#: main.py:3079
 msgid "No Devices"
 msgstr ""
 
-#: main.py:3057 toner_tab.py:1280
+#: main.py:3079 toner_tab.py:1280
 msgid "No audio input devices found."
 msgstr ""
 
-#: main.py:3070
+#: main.py:3092
 msgid "Select audio input device:"
 msgstr ""
 
-#: main.py:3072
+#: main.py:3094
 msgid ""
 "Showing devices with 44.1 kHz+ sample rate.\n"
 "Bluetooth headsets are excluded (sample rate too low)."
 msgstr ""
 
-#: main.py:3077 main.py:3080 tuner_tab.py:1282 tuner_tab.py:1285
+#: main.py:3099 main.py:3102 tuner_tab.py:1282 tuner_tab.py:1285
 msgid "System Default"
 msgstr ""
 
-#: main.py:3122
+#: main.py:3144
 #, python-brace-format
 msgid "Audio input set to: {dev_name}"
 msgstr ""
 
-#: main.py:3126 main.py:3221 main.py:3362 ui_dialogs/gcode_settings.py:194
+#: main.py:3148 main.py:3243 main.py:3384 ui_dialogs/gcode_settings.py:194
 #: ui_dialogs/sizing.py:74
 msgid "Apply"
 msgstr ""
 
-#: main.py:3134
+#: main.py:3156
 msgid "Capture Threshold"
 msgstr ""
 
-#: main.py:3143
+#: main.py:3165
 msgid ""
 "Set the minimum signal level to trigger capture.\n"
 "Raise the threshold if chair noises or breathing\n"
 "trigger false captures."
 msgstr ""
 
-#: main.py:3152
+#: main.py:3174
 msgid "Current level:"
 msgstr ""
 
-#: main.py:3167
+#: main.py:3189
 msgid "Threshold:"
 msgstr ""
 
-#: main.py:3231 main.py:3240 main.py:3354 main.py:3357
+#: main.py:3253 main.py:3262 main.py:3376 main.py:3379
 msgid "Feature Set"
 msgstr ""
 
-#: main.py:3242
+#: main.py:3264
 msgid ""
 "Choose which tabs to show.\n"
 "The Pad Maker is always on."
 msgstr ""
 
-#: main.py:3247
+#: main.py:3269
 msgid "Language"
 msgstr ""
 
-#: main.py:3264
+#: main.py:3286
 msgid " (restart to apply)"
 msgstr ""
 
-#: main.py:3268
+#: main.py:3290
 msgid "Tool Tips"
 msgstr ""
 
-#: main.py:3272
+#: main.py:3294
 msgid "Show tool tips when hovering over settings"
 msgstr ""
 
-#: main.py:3275
+#: main.py:3297
 msgid ""
 "\n"
 "Tabs"
 msgstr ""
 
-#: main.py:3312
+#: main.py:3334
 msgid ""
 "\n"
 "Experimental / In Progress"
 msgstr ""
 
-#: main.py:3316
+#: main.py:3338
 msgid "Direct machine control (GRBL)"
 msgstr ""
 
-#: main.py:3355
+#: main.py:3377
 msgid "Restart the app for the language change to take effect."
 msgstr ""
 
-#: main.py:3358
+#: main.py:3380
 msgid "Changes will take effect next time you open the app."
 msgstr ""
 
-#: main.py:3452
+#: main.py:3474
 msgid "Log File"
 msgstr ""
 
-#: main.py:3452
+#: main.py:3474
 #, python-brace-format
 msgid ""
 "No log file found.\n"
 "Expected at: {log_path}"
 msgstr ""
 
-#: main.py:3484
+#: main.py:3506
 msgid "SD Card"
 msgstr ""
 
-#: main.py:3485
+#: main.py:3507
 #, python-brace-format
 msgid ""
 "The Falcon needs its SD card empty except for the one G-code file it will"
@@ -1968,11 +1974,11 @@ msgid ""
 "Do you want to proceed?"
 msgstr ""
 
-#: main.py:3958
+#: main.py:3980
 msgid "Unexpected Error"
 msgstr ""
 
-#: main.py:3959
+#: main.py:3981
 #, python-brace-format
 msgid ""
 "{exc_type}: {exc_value}\n"
@@ -2541,9 +2547,9 @@ msgstr ""
 msgid "{n} selected"
 msgstr ""
 
-#: toner_tab.py:2590 ui_dialogs/gcode_settings.py:824
-#: ui_dialogs/gcode_settings.py:829 ui_dialogs/gcode_settings.py:838
-#: ui_dialogs/gcode_settings.py:845 ui_dialogs/sizing.py:2085
+#: toner_tab.py:2590 ui_dialogs/gcode_settings.py:826
+#: ui_dialogs/gcode_settings.py:831 ui_dialogs/gcode_settings.py:840
+#: ui_dialogs/gcode_settings.py:847 ui_dialogs/sizing.py:2085
 #: ui_dialogs/sizing.py:2088 ui_dialogs/sizing.py:2100
 #: ui_dialogs/sizing.py:2106
 msgid "Rename Preset"
@@ -3668,13 +3674,13 @@ msgid ""
 " resize for whatever pin you have. Wood works great; acrylic will too."
 msgstr ""
 
-#: tooling_tab.py:402 tooling_tab.py:1318 tooling_tab.py:2710
-#: tooling_tab.py:2816
+#: tooling_tab.py:402 tooling_tab.py:1318 tooling_tab.py:2713
+#: tooling_tab.py:2819
 msgid "Upper (slotted)"
 msgstr ""
 
-#: tooling_tab.py:405 tooling_tab.py:1318 tooling_tab.py:2710
-#: tooling_tab.py:2816
+#: tooling_tab.py:405 tooling_tab.py:1318 tooling_tab.py:2713
+#: tooling_tab.py:2819
 msgid "Lower (base)"
 msgstr ""
 
@@ -3896,7 +3902,7 @@ msgstr ""
 msgid "Generate STL"
 msgstr ""
 
-#: tooling_tab.py:993 tooling_tab.py:1140 tooling_tab.py:2735
+#: tooling_tab.py:993 tooling_tab.py:1140 tooling_tab.py:2738
 msgid "Sheet dimensions must be positive."
 msgstr ""
 
@@ -3953,8 +3959,8 @@ msgstr ""
 msgid "Save Die Insert SVG"
 msgstr ""
 
-#: tooling_tab.py:1194 tooling_tab.py:1938 tooling_tab.py:2573
-#: tooling_tab.py:2698 tooling_tab.py:3120
+#: tooling_tab.py:1194 tooling_tab.py:1938 tooling_tab.py:2576
+#: tooling_tab.py:2701 tooling_tab.py:3123
 msgid "SVG files"
 msgstr ""
 
@@ -3967,10 +3973,10 @@ msgid ""
 msgstr ""
 
 #: tooling_tab.py:1210 tooling_tab.py:1273 tooling_tab.py:1634
-#: tooling_tab.py:1678 tooling_tab.py:1953 tooling_tab.py:2042
-#: tooling_tab.py:2548 tooling_tab.py:2600 tooling_tab.py:2687
-#: tooling_tab.py:2715 tooling_tab.py:2822 tooling_tab.py:2878
-#: tooling_tab.py:3067 tooling_tab.py:3139
+#: tooling_tab.py:1678 tooling_tab.py:1953 tooling_tab.py:2045
+#: tooling_tab.py:2551 tooling_tab.py:2603 tooling_tab.py:2690
+#: tooling_tab.py:2718 tooling_tab.py:2825 tooling_tab.py:2881
+#: tooling_tab.py:3070 tooling_tab.py:3142
 #, python-brace-format
 msgid ""
 "Something went wrong:\n"
@@ -3982,8 +3988,8 @@ msgstr ""
 msgid "Save Die Insert G-code"
 msgstr ""
 
-#: tooling_tab.py:1252 tooling_tab.py:2016 tooling_tab.py:2518
-#: tooling_tab.py:2657 tooling_tab.py:2801 tooling_tab.py:3045
+#: tooling_tab.py:1252 tooling_tab.py:2019 tooling_tab.py:2521
+#: tooling_tab.py:2660 tooling_tab.py:2804 tooling_tab.py:3048
 msgid "G-code files"
 msgstr ""
 
@@ -3995,24 +4001,24 @@ msgid ""
 "Saved to: {path}"
 msgstr ""
 
-#: tooling_tab.py:1311 tooling_tab.py:2593 tooling_tab.py:2679
+#: tooling_tab.py:1311 tooling_tab.py:2596 tooling_tab.py:2682
 msgid "Large (40–60mm)"
 msgstr ""
 
-#: tooling_tab.py:1311 tooling_tab.py:2594 tooling_tab.py:2680
+#: tooling_tab.py:1311 tooling_tab.py:2597 tooling_tab.py:2683
 msgid "Small (7–39.5mm)"
 msgstr ""
 
-#: tooling_tab.py:1312 tooling_tab.py:2595 tooling_tab.py:2681
+#: tooling_tab.py:1312 tooling_tab.py:2598 tooling_tab.py:2684
 msgid "Both (Small + Large)"
 msgstr ""
 
-#: tooling_tab.py:1331 tooling_tab.py:2389
+#: tooling_tab.py:1331 tooling_tab.py:2392
 #, python-brace-format
 msgid "Disc diameter: {d:.1f} mm"
 msgstr ""
 
-#: tooling_tab.py:1340 tooling_tab.py:2969
+#: tooling_tab.py:1340 tooling_tab.py:2972
 #, python-brace-format
 msgid "{n}.  {d} mm, {pct}%, inner edge radius {r} mm, × {qty}"
 msgstr ""
@@ -4131,10 +4137,6 @@ msgstr ""
 msgid "Tooling > Options > Settings"
 msgstr ""
 
-#: tooling_tab.py:1848
-msgid "Pad Maker > Options > G-code Settings"
-msgstr ""
-
 #: tooling_tab.py:1859
 msgid ""
 "The engraving speed and power are 0, so the disc IDs will not be "
@@ -4219,66 +4221,66 @@ msgstr ""
 msgid "Speed and power must be valid numbers."
 msgstr ""
 
-#: tooling_tab.py:2014
+#: tooling_tab.py:2017
 msgid "Save Kerf Test G-code"
 msgstr ""
 
-#: tooling_tab.py:2034 tooling_tab.py:3060 tooling_tab.py:3136
+#: tooling_tab.py:2037 tooling_tab.py:3063 tooling_tab.py:3139
 #: ui_dialogs/history.py:345
 #, python-brace-format
 msgid "Saved to: {d}"
 msgstr ""
 
-#: tooling_tab.py:2180
+#: tooling_tab.py:2183
 msgid "  ✓ fits sheet"
 msgstr ""
 
-#: tooling_tab.py:2184
+#: tooling_tab.py:2187
 msgid "  → sheet will grow to fit"
 msgstr ""
 
-#: tooling_tab.py:2186
+#: tooling_tab.py:2189
 #, python-brace-format
 msgid "{n} discs — need at least {w:.0f} × {h:.0f} mm{note}"
 msgstr ""
 
-#: tooling_tab.py:2246
+#: tooling_tab.py:2249
 msgid "Sheet width and height must be positive numbers."
 msgstr ""
 
-#: tooling_tab.py:2252
+#: tooling_tab.py:2255
 msgid "Disc diameter must be a valid number."
 msgstr ""
 
-#: tooling_tab.py:2256
+#: tooling_tab.py:2259
 msgid "Disc diameter must be greater than zero."
 msgstr ""
 
-#: tooling_tab.py:2263
+#: tooling_tab.py:2266
 msgid "Hole diameter must be a valid number (use 0 for a solid disc)."
 msgstr ""
 
-#: tooling_tab.py:2267
+#: tooling_tab.py:2270
 msgid "Hole diameter can't be negative (use 0 for a solid disc)."
 msgstr ""
 
-#: tooling_tab.py:2271
+#: tooling_tab.py:2274
 msgid "Hole diameter must be smaller than the disc diameter."
 msgstr ""
 
-#: tooling_tab.py:2279
+#: tooling_tab.py:2282
 msgid "Engraving speed and power must be valid numbers."
 msgstr ""
 
-#: tooling_tab.py:2286
+#: tooling_tab.py:2289
 msgid "Engraving speed must be > 0 and power must be 1-100%."
 msgstr ""
 
-#: tooling_tab.py:2335
+#: tooling_tab.py:2338
 msgid "Thin Ring"
 msgstr ""
 
-#: tooling_tab.py:2336
+#: tooling_tab.py:2339
 #, python-brace-format
 msgid ""
 "With a {hole:.1f} mm hole in a {dia:.1f} mm disc, the ring is too narrow "
@@ -4288,61 +4290,61 @@ msgid ""
 "Generate anyway?"
 msgstr ""
 
-#: tooling_tab.py:2373
+#: tooling_tab.py:2376
 #, python-brace-format
 msgid "Speed & Power Test — {fname}"
 msgstr ""
 
-#: tooling_tab.py:2378
+#: tooling_tab.py:2381
 #, python-brace-format
 msgid "Speed & Power Test — sent to the laser with Frame & Cut, {when}"
 msgstr ""
 
-#: tooling_tab.py:2388 ui_dialogs/history.py:317
+#: tooling_tab.py:2391 ui_dialogs/history.py:317
 #, python-brace-format
 msgid "Material: {m}"
 msgstr ""
 
-#: tooling_tab.py:2392
+#: tooling_tab.py:2395
 #, python-brace-format
 msgid "Hole diameter: {d:.1f} mm (washer / shim)"
 msgstr ""
 
-#: tooling_tab.py:2393
+#: tooling_tab.py:2396
 #, python-brace-format
 msgid "Engraving (labels): {s:.0f} mm/min @ {p:.0f}%"
 msgstr ""
 
-#: tooling_tab.py:2396
+#: tooling_tab.py:2399
 msgid "Air assist: varies per disc (see Air column)"
 msgstr ""
 
-#: tooling_tab.py:2398
+#: tooling_tab.py:2401
 #, python-brace-format
 msgid "Air assist: {state}"
 msgstr ""
 
-#: tooling_tab.py:2399
+#: tooling_tab.py:2402
 msgid "ON"
 msgstr ""
 
-#: tooling_tab.py:2399
+#: tooling_tab.py:2402
 msgid "OFF"
 msgstr ""
 
-#: tooling_tab.py:2465
+#: tooling_tab.py:2468
 msgid "Save Speed & Power Test Legend"
 msgstr ""
 
-#: tooling_tab.py:2467
+#: tooling_tab.py:2470
 msgid "Text files"
 msgstr ""
 
-#: tooling_tab.py:2516
+#: tooling_tab.py:2519
 msgid "Save Speed & Power Test G-code"
 msgstr ""
 
-#: tooling_tab.py:2539
+#: tooling_tab.py:2542
 #, python-brace-format
 msgid ""
 "Wrote {n} test discs to:\n"
@@ -4352,20 +4354,20 @@ msgid ""
 "{l}"
 msgstr ""
 
-#: tooling_tab.py:2544
+#: tooling_tab.py:2547
 msgid "G-code Generated"
 msgstr ""
 
-#: tooling_tab.py:2567 tooling_tab.py:2586 tooling_tab.py:2615
-#: tooling_tab.py:2634 tooling_tab.py:2672 tooling_tab.py:2743
+#: tooling_tab.py:2570 tooling_tab.py:2589 tooling_tab.py:2618
+#: tooling_tab.py:2637 tooling_tab.py:2675 tooling_tab.py:2746
 msgid "Sheet too small"
 msgstr ""
 
-#: tooling_tab.py:2571
+#: tooling_tab.py:2574
 msgid "Save Die Holder SVG"
 msgstr ""
 
-#: tooling_tab.py:2597
+#: tooling_tab.py:2600
 #, python-brace-format
 msgid ""
 "Generated {layer_count}-layer {variant_label} die holder.\n"
@@ -4373,11 +4375,11 @@ msgid ""
 "Saved to: {path}"
 msgstr ""
 
-#: tooling_tab.py:2655
+#: tooling_tab.py:2658
 msgid "Save Die Holder G-code"
 msgstr ""
 
-#: tooling_tab.py:2683
+#: tooling_tab.py:2686
 #, python-brace-format
 msgid ""
 "Generated {layer_count}-layer {variant_label} die holder G-code.\n"
@@ -4385,11 +4387,11 @@ msgid ""
 "Saved to: {path}"
 msgstr ""
 
-#: tooling_tab.py:2696
+#: tooling_tab.py:2699
 msgid "Save Die Organizer SVG"
 msgstr ""
 
-#: tooling_tab.py:2712 tooling_tab.py:2818
+#: tooling_tab.py:2715 tooling_tab.py:2821
 #, python-brace-format
 msgid ""
 "Generated {variant_label} die organizer.\n"
@@ -4397,48 +4399,48 @@ msgid ""
 "Saved to: {path}"
 msgstr ""
 
-#: tooling_tab.py:2744
+#: tooling_tab.py:2747
 #, python-brace-format
 msgid ""
 "The organizer plate needs a sheet at least {w} × {h} mm ({w_in} × {h_in} "
 "in), upright as drawn."
 msgstr ""
 
-#: tooling_tab.py:2779
+#: tooling_tab.py:2782
 #, python-brace-format
 msgid "The {material} kerf is negative ({kerf} mm). Check it in {where}."
 msgstr ""
 
-#: tooling_tab.py:2781
+#: tooling_tab.py:2784
 #, python-brace-format
 msgid ""
 "The {material} kerf ({kerf} mm) is too wide for an opening of {opening} "
 "mm in the organizer plate. Check it in {where}."
 msgstr ""
 
-#: tooling_tab.py:2786
+#: tooling_tab.py:2789
 #, python-brace-format
 msgid "{material} has no cut speed and power set ({where})."
 msgstr ""
 
-#: tooling_tab.py:2799
+#: tooling_tab.py:2802
 msgid "Save Die Organizer G-code"
 msgstr ""
 
-#: tooling_tab.py:2859
+#: tooling_tab.py:2862
 #, python-brace-format
 msgid "Could not find bundled STL: {path}"
 msgstr ""
 
-#: tooling_tab.py:2863
+#: tooling_tab.py:2866
 msgid "Save Pad Press Spacer STL"
 msgstr ""
 
-#: tooling_tab.py:2865 tooling_tab.py:3120
+#: tooling_tab.py:2868 tooling_tab.py:3123
 msgid "STL files"
 msgstr ""
 
-#: tooling_tab.py:2875
+#: tooling_tab.py:2878
 #, python-brace-format
 msgid ""
 "Saved {filename} to:\n"
@@ -4446,51 +4448,51 @@ msgid ""
 "{path}"
 msgstr ""
 
-#: tooling_tab.py:2893
+#: tooling_tab.py:2896
 msgid "Enter the tonehole ID and the percentage as numbers."
-msgstr ""
-
-#: tooling_tab.py:2895
-#, python-brace-format
-msgid "Tonehole ID must be more than 0 and at most {max} mm."
 msgstr ""
 
 #: tooling_tab.py:2898
 #, python-brace-format
-msgid "The percentage must be more than 0 and at most {max}."
+msgid "Tonehole ID must be more than 0 and at most {max} mm."
 msgstr ""
 
-#: tooling_tab.py:2921
+#: tooling_tab.py:2901
 #, python-brace-format
-msgid "Widest point {w} mm, inner edge radius {r} mm"
+msgid "The percentage must be more than 0 and at most {max}."
 msgstr ""
 
 #: tooling_tab.py:2924
 #, python-brace-format
+msgid "Widest point {w} mm, inner edge radius {r} mm"
+msgstr ""
+
+#: tooling_tab.py:2927
+#, python-brace-format
 msgid "Open area left {pct}%, same as a {d} mm round hole"
 msgstr ""
 
-#: tooling_tab.py:2933
+#: tooling_tab.py:2936
 #, python-brace-format
 msgid "Quantity must be a whole number from 1 to {max}."
 msgstr ""
 
-#: tooling_tab.py:2973
+#: tooling_tab.py:2976
 msgid "The list is empty, so Generate makes the crescent above."
 msgstr ""
 
-#: tooling_tab.py:2976
+#: tooling_tab.py:2979
 #, python-brace-format
 msgid "Generate makes the list: {n} crescent."
 msgid_plural "Generate makes the list: {n} crescents."
 msgstr[0] ""
 msgstr[1] ""
 
-#: tooling_tab.py:2979
+#: tooling_tab.py:2982
 msgid "The SVG engraves each one's list number on the scrap beside it."
 msgstr ""
 
-#: tooling_tab.py:3017
+#: tooling_tab.py:3020
 #, python-brace-format
 msgid ""
 "The opening between this crescent's horns ({gap} mm) is narrower than the"
@@ -4498,18 +4500,18 @@ msgid ""
 "percentage or a flatter inner edge."
 msgstr ""
 
-#: tooling_tab.py:3022
+#: tooling_tab.py:3025
 #, python-brace-format
 msgid ""
 "The {material} kerf ({kerf} mm) is too large for this crescent. Check it "
 "in {where}."
 msgstr ""
 
-#: tooling_tab.py:3043 tooling_tab.py:3118
+#: tooling_tab.py:3046 tooling_tab.py:3121
 msgid "Save Tonehole Crescent"
 msgstr ""
 
-#: tooling_tab.py:3108
+#: tooling_tab.py:3111
 #, python-brace-format
 msgid "Print thickness must be more than 0 and at most {max} mm."
 msgstr ""
@@ -4671,19 +4673,34 @@ msgid ""
 "Click here to retry"
 msgstr ""
 
-#: ui_dialogs/common.py:203
+#: ui_dialogs/common.py:193
+msgid "Outer Cut"
+msgstr ""
+
+#: ui_dialogs/common.py:193 ui_dialogs/guide.py:849
+msgid "Engraving"
+msgstr ""
+
+#: ui_dialogs/common.py:194
+#, python-brace-format
+msgid ""
+"{material}, {operation}: the speed must be above 0 and the power between "
+"0 and 100."
+msgstr ""
+
+#: ui_dialogs/common.py:210
 msgid "Send this file to the laser as it is. For LightBurn, use Generate SVG."
 msgstr ""
 
-#: ui_dialogs/common.py:255
+#: ui_dialogs/common.py:262
 msgid "Don't show this message again"
 msgstr ""
 
-#: ui_dialogs/common.py:259
+#: ui_dialogs/common.py:266
 msgid "Yes, Proceed"
 msgstr ""
 
-#: ui_dialogs/common.py:260 ui_dialogs/machine.py:3739
+#: ui_dialogs/common.py:267 ui_dialogs/machine.py:3739
 msgid "No, Cancel"
 msgstr ""
 
@@ -5057,8 +5074,8 @@ msgstr ""
 msgid "Load Preset"
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:771 ui_dialogs/gcode_settings.py:825
-#: ui_dialogs/gcode_settings.py:862 ui_dialogs/sizing.py:2039
+#: ui_dialogs/gcode_settings.py:771 ui_dialogs/gcode_settings.py:827
+#: ui_dialogs/gcode_settings.py:864 ui_dialogs/sizing.py:2039
 #: ui_dialogs/sizing.py:2085 ui_dialogs/sizing.py:2120
 msgid "Pick a preset from the dropdown first."
 msgstr ""
@@ -5107,39 +5124,39 @@ msgid ""
 "a preset."
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:830 ui_dialogs/sizing.py:2089
+#: ui_dialogs/gcode_settings.py:832 ui_dialogs/sizing.py:2089
 #, python-brace-format
 msgid "New name for '{old}':"
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:839 ui_dialogs/sizing.py:2100
+#: ui_dialogs/gcode_settings.py:841 ui_dialogs/sizing.py:2100
 #: ui_dialogs/sizing.py:2798
 msgid "Preset name cannot be empty."
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:846 ui_dialogs/sizing.py:2107
+#: ui_dialogs/gcode_settings.py:848 ui_dialogs/sizing.py:2107
 #, python-brace-format
 msgid "A preset named '{new}' already exists."
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:868
+#: ui_dialogs/gcode_settings.py:870
 #, python-brace-format
 msgid ""
 "At least one {label} preset must remain. Save another preset before "
 "deleting this one."
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:874 ui_dialogs/sizing.py:2130
+#: ui_dialogs/gcode_settings.py:876 ui_dialogs/sizing.py:2130
 #, python-brace-format
 msgid "Delete preset '{name}'?"
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:911 ui_dialogs/gcode_settings.py:920
+#: ui_dialogs/gcode_settings.py:927 ui_dialogs/gcode_settings.py:936
 #: ui_dialogs/sizing.py:1715
 msgid "Unsaved changes"
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:913
+#: ui_dialogs/gcode_settings.py:929
 #, python-brace-format
 msgid ""
 "You have edits to {labels} that aren't saved as a preset.\n"
@@ -5151,7 +5168,7 @@ msgid ""
 "• Cancel — keep editing."
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:922
+#: ui_dialogs/gcode_settings.py:938
 #, python-brace-format
 msgid ""
 "You have edits to {labels} that aren't saved as a preset.\n"
@@ -5163,31 +5180,31 @@ msgid ""
 "• Cancel — keep editing."
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:964 ui_dialogs/gcode_settings.py:1010
+#: ui_dialogs/gcode_settings.py:980 ui_dialogs/gcode_settings.py:1026
 #, python-brace-format
 msgid "Invalid value for {mat} {op}. Please enter valid numbers."
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:979
+#: ui_dialogs/gcode_settings.py:995
 #, python-brace-format
 msgid "Invalid value for {mat} line engraving. Please enter valid numbers."
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:990
+#: ui_dialogs/gcode_settings.py:1006
 #, python-brace-format
 msgid "Invalid value for {mat} filled engraving. Please enter valid numbers."
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:1019
+#: ui_dialogs/gcode_settings.py:1035
 #, python-brace-format
 msgid "Invalid kerf width for {mat}. Please enter a valid number."
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:1041
+#: ui_dialogs/gcode_settings.py:1057
 msgid "Font sizes must be valid numbers."
 msgstr ""
 
-#: ui_dialogs/gcode_settings.py:1050
+#: ui_dialogs/gcode_settings.py:1069
 msgid "Return speed must be a valid number."
 msgstr ""
 
@@ -5622,10 +5639,6 @@ msgstr ""
 msgid ""
 "The laser defaults are a starting point, not tested values. Dial them in "
 "on your tape with Tooling > Speed & Power Test."
-msgstr ""
-
-#: ui_dialogs/guide.py:849
-msgid "Engraving"
 msgstr ""
 
 #: ui_dialogs/guide.py:850

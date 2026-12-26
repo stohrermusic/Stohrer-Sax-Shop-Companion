@@ -8,10 +8,10 @@ from tkinter import messagebox, ttk, simpledialog
 
 
 from config import (
-    DEFAULT_SETTINGS, GCODE_CUT_ONLY_MATERIALS,
+    DEFAULT_SETTINGS, GCODE_CUT_ONLY_MATERIALS, unusable_laser_operations,
 )
 
-from .common import DIALOG_BG, add_tooltip, add_tooltips, bind_mousewheel
+from .common import DIALOG_BG, add_tooltip, add_tooltips, bind_mousewheel, laser_values_message
 import ui_dialogs as _pkg   # the dialogs suites stand in for are looked up through the package at call time
 
 
@@ -447,7 +447,7 @@ class GcodeSettingsWindow:
         self.vars[mat_key][op_key]['power'] = power_var
         self.vars[mat_key][op_key]['passes'] = passes_var
 
-        row_lbl = tk.Label(frame, text=op_label, bg=DIALOG_BG)
+        row_lbl = tk.Label(frame, text=_(op_label), bg=DIALOG_BG)
         row_lbl.grid(row=i, column=0, sticky="w", padx=5, pady=2)
         speed_ent = tk.Entry(frame, textvariable=speed_var, width=10)
         speed_ent.grid(row=i, column=1, padx=5, pady=2)
@@ -810,6 +810,8 @@ class GcodeSettingsWindow:
                                    "Fix it before saving as a preset.").format(label=mat_label),
                                  parent=self.top)
             return
+        if not self._laser_values_ok(mat_key, snapshot):
+            return
         self.gcode_presets.setdefault(mat_key, {})[target] = snapshot
         self.gcode_presets_save_callback()
         self.active_preset_name[mat_key] = target
@@ -882,9 +884,23 @@ class GcodeSettingsWindow:
 
     def _on_apply_clicked(self):
         """Apply button: warn about dirty materials, then commit + close."""
+        for mat_key, _label in self.active_materials:
+            if not self._laser_values_ok(mat_key, self._capture_material_to_dict(mat_key)):
+                return
         if not self._prompt_dirty(context="apply"):
             return
         self._on_save()
+
+    def _laser_values_ok(self, mat_key, values):
+        """False, once said, when a speed or power is one the laser cannot run. An engraving at
+        0 is not wrong: it means not set (engraving_is_set). A field that is no number is
+        reported by the save itself."""
+        for op in [] if values.get("_invalid") else unusable_laser_operations(values):
+            if "engraving" in op and values[f"{op}_speed"] == 0 and 0 <= values[f"{op}_power"] <= 100:
+                continue
+            messagebox.showerror(_("Invalid Input"), laser_values_message(mat_key, op), parent=self.top)
+            return False
+        return True
 
     def _on_cancel_clicked(self):
         """Cancel button / window X: warn about dirty materials, then close."""
@@ -1045,8 +1061,11 @@ class GcodeSettingsWindow:
 
         # Global G-code settings
         try:
-            self.settings["gcode_return_speed"] = self.return_speed_var.get()
-        except tk.TclError:
+            return_speed = self.return_speed_var.get()
+            if return_speed <= 0:
+                raise ValueError("a return speed of 0 or less")
+            self.settings["gcode_return_speed"] = return_speed
+        except (tk.TclError, ValueError):
             messagebox.showerror(_("Invalid Input"), _("Return speed must be a valid number."), parent=self.top)
             return
         self.settings["gcode_cut_grouping"] = self.grouping_var.get()

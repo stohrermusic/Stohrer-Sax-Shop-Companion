@@ -723,8 +723,11 @@ def generate_gcode_footer(return_speed=1000):
     """Generate G-code file footer.
 
     Args:
-        return_speed: Feed rate in mm/min for the return-to-home move.
+        return_speed: Feed rate in mm/min for the return-to-home move (0 or less, which no
+            laser can run and the dialog let in until 2026-12-26: the default).
     """
+    if return_speed <= 0:
+        return_speed = 1000
     lines = [
         "M9",
         "G1 S0",

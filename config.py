@@ -603,6 +603,22 @@ GCODE_CUT_ONLY_KEYS = (
 )
 
 
+def unusable_laser_operations(mat_settings, operations=("engraving", "filled_engraving", "hole", "cut")):
+    """The operations of a material's G-code settings whose numbers no laser can run: a speed of 0
+    or less (written as F0 or F-100, which stops the job with an error) or a power outside 0-100."""
+    bad = []
+    for op in operations:
+        if f"{op}_speed" not in mat_settings:       # adhesive rings are only cut
+            continue
+        try:
+            fine = float(mat_settings[f"{op}_speed"]) > 0 and 0 <= float(mat_settings.get(f"{op}_power", 0)) <= 100
+        except (TypeError, ValueError):
+            fine = False
+        if not fine:
+            bad.append(op)
+    return bad
+
+
 def engraving_is_set(speed, power):
     """True when an engraving speed and power are usable.
 

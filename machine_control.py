@@ -20,6 +20,7 @@ import tkinter as tk
 from tkinter import messagebox
 from dataclasses import dataclass
 
+from config import get_engraving_settings_for_size, unusable_laser_operations
 from threads import start_worker
 from svg_engine import nest_with_zones
 from gcode_engine import generate_gcode_from_placed
@@ -1247,6 +1248,24 @@ class MachineControlMixin:
             # committed it, so this is a no-op then.
             self._scrap_abandon_pending()
 
+    def _laser_values_ok(self, materials, params):
+        """False, once said, when a speed or power this pad job would use is one no laser can run
+        (from before G-code Settings refused them, or a file edited by hand)."""
+        from ui_dialogs import laser_values_message
+        for material in materials:
+            values = self.settings["gcode_settings"].get(material, {})
+            used = ["cut"]
+            if params['hole_dia'] > 0:
+                used.append("hole")
+            if any(get_engraving_settings_for_size(p['size'], self.settings).get("engraving_on", True) for p in params['pads']):
+                used.append("filled_engraving" if values.get("engraving_mode") == "filled" else "engraving")
+            bad = unusable_laser_operations(values, used)
+            if bad:
+                messagebox.showerror(_("Invalid Input"), laser_values_message(material, bad[0]) + "\n\n"
+                                     + _("Pad Maker > Options > G-code Settings"))
+                return False
+        return True
+
     def _frame_cut_prepare_pad_job(self, run):
         """Step 1 for the Pad Maker's button: validate the form, nest (one nest, or
         the scrap's partial batch), show the nesting preview, generate the G-code to
@@ -1273,6 +1292,8 @@ class MachineControlMixin:
                   "Please select exactly one material (not Exact Size)."))
             return
         material = supported_materials[0]
+        if not self._laser_values_ok([material], params):
+            return
         mat_w, mat_h, mat_polygon = self._get_material_dimensions(
             material, width_mm, height_mm, card_paper_dims)
 

@@ -12,10 +12,9 @@ import json
 import os
 import sys
 import tempfile
-import time
 import tkinter as tk
 import traceback
-from tkinter import filedialog, messagebox, simpledialog, ttk
+from tkinter import filedialog, ttk
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -452,6 +451,89 @@ def a_range_changed_without_update_is_asked_about():
                 w.top.destroy()
 
 
+def open_gcode_settings():
+    """The Pad Maker's G-code Settings window: its object."""
+    made = []
+
+    class Window(ui_dialogs.GcodeSettingsWindow):
+        def __init__(self, *a, **k):
+            made.append(self)
+            super().__init__(*a, **k)
+    import main
+    with standing_in(main, "GcodeSettingsWindow", Window):
+        app.open_gcode_settings_window()
+    return made[0]
+
+
+def pad_job(pads="18.0 x 2", material="felt", folder=None):
+    """The Pad Maker filled in with an ordinary job on a 12 x 12 inch sheet."""
+    app.settings["units"] = "in"
+    app.scrap_mode_var.set(False)
+    app.preview_var.set(False)
+    for name, var in app.material_vars.items():
+        var.set(name == material)
+    for entry, text in ((app.width_entry, "12"), (app.height_entry, "12"), (app.filename_entry, "job")):
+        entry.delete(0, "end")
+        entry.insert(0, text)
+    app.pad_entry.delete("1.0", "end")
+    app.pad_entry.insert("1.0", pads)
+    app.hole_var.set("No center holes")
+    return folder or tempfile.mkdtemp(dir=TMP)
+
+
+def numbers_no_laser_can_run_are_refused():
+    import copy
+    keep = copy.deepcopy(app.settings["gcode_settings"])
+    cases = (("cut", "speed", 0), ("cut", "speed", -100), ("cut", "power", 150), ("hole", "speed", 0), ("cut", "power", -5),
+             ("engraving", "speed", -1))
+    for op, what, value in cases:
+        w = open_gcode_settings()
+        w.vars["felt"][op][what].set(value)
+        w._on_apply_clicked()
+        assert boxes() == ["Invalid Input"], f"{op} {what} {value} was taken ({guard.shown})"
+        assert app.settings["gcode_settings"] == keep and w.top.winfo_exists()
+        guard.shown.clear()
+        w.top.destroy()
+    w = open_gcode_settings()                                   # an engraving at 0 means "not set" and stays allowed
+    w.vars["felt"]["engraving"]["speed"].set(0)
+    guard.expect("Unsaved changes", answer=False)
+    w._on_apply_clicked()
+    assert app.settings["gcode_settings"]["felt"]["engraving_speed"] == 0 and not w.top.winfo_exists()
+    app.settings["gcode_settings"] = keep
+    w = open_gcode_settings()
+    w.return_speed_var.set(0)
+    w._on_apply_clicked()
+    assert boxes("showerror") == ["Invalid Input"], guard.shown
+
+
+def a_job_with_such_numbers_writes_no_file():
+    import copy
+    keep = copy.deepcopy(app.settings["gcode_settings"])
+    try:
+        for key, value in (("cut_speed", 0), ("cut_speed", -100), ("engraving_speed", 0)):       # saved by 3.01 or by hand
+            folder = pad_job()
+            app.settings["gcode_settings"] = copy.deepcopy(keep)
+            app.settings["gcode_settings"]["felt"].update({"engraving_mode": "line", key: value})
+            with standing_in(filedialog, "askdirectory", lambda **k: folder):
+                app.on_generate_gcode()
+            text = "".join(open(os.path.join(folder, f), encoding="utf-8").read() for f in os.listdir(folder))
+            assert boxes() == ["Invalid Input"] and not text, (key, value, guard.shown, [ln for ln in text.split("\n") if "F0" in ln or "F-" in ln][:2])
+            guard.shown.clear()
+    finally:
+        app.settings["gcode_settings"] = keep
+    app.kerf_use_existing_var.set(False)
+    for speed, power in (("0", "50"), ("-20", "50"), ("300", "500")):
+        app.kerf_speed_var.set(speed)
+        app.kerf_power_var.set(power)
+        with standing_in(filedialog, "asksaveasfilename", lambda **k: ""):
+            app._on_generate_kerf_gcode()
+        assert boxes() == ["Invalid Input"], (speed, power, guard.shown)
+        guard.shown.clear()
+    app.kerf_use_existing_var.set(True)
+    from gcode_engine import generate_gcode_footer
+    assert not [ln for ln in generate_gcode_footer(return_speed=0) + generate_gcode_footer(return_speed=-5) if "F0" in ln or "F-" in ln]
+
+
 def main():
     global root, app
     try:
@@ -498,6 +580,10 @@ def main():
           a_blank_range_field_is_said_in_words)
     check('Sizing Rules: a range changed without pressing Update is asked about (Apply dropped the change)',
           a_range_changed_without_update_is_asked_about)
+    check('G-code Settings: a speed of 0 or less and a power outside 0-100 are refused (they went into the file)',
+          numbers_no_laser_can_run_are_refused)
+    check('G-code: a job whose saved speed is 0 or less writes no file (it wrote F0, which stops the laser)',
+          a_job_with_such_numbers_writes_no_file)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

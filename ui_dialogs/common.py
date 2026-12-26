@@ -188,6 +188,13 @@ class Tooltip:
         self._hide()
 
 
+def laser_values_message(material, operation):
+    """What is wrong with a speed or power (config.unusable_laser_operations), in words."""
+    label = {"hole": _("Center Hole"), "cut": _("Outer Cut")}.get(operation, _("Engraving"))
+    return _("{material}, {operation}: the speed must be above 0 and the power between 0 and 100.").format(
+        material=material_display_name(material), operation=label)
+
+
 def gcode_file_note():
     """The line every "G-code written to a file" message box ends with.
 

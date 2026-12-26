@@ -2467,6 +2467,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
             if not supported_materials:
                 messagebox.showwarning(_("No Materials Selected"), _("Please select at least one material (G-code not supported for Exact Size)."))
                 return
+            if not self._laser_values_ok(supported_materials, params):
+                return
 
             use_preview = self.preview_var.get()
 
@@ -2577,6 +2579,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                     "(G-code not supported for Exact Size)"))
                 return
             material = selected_materials[0]
+            if not self._laser_values_ok([material], params):
+                return
 
             # Get scrap dimensions (polygon or rectangle)
             mat_w, mat_h, mat_polygon = self._get_material_dimensions(
