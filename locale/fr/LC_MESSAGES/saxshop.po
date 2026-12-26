@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SaxShopCompanion VERSION\n"
 "Report-Msgid-Bugs-To: stohrermusic@gmail.com\n"
-"POT-Creation-Date: 2026-12-26 11:04-0500\n"
+"POT-Creation-Date: 2026-12-26 11:05-0500\n"
 "PO-Revision-Date: 2026-05-13 11:58-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -197,9 +197,9 @@ msgstr "Notes :"
 msgid "Units:"
 msgstr "Unités :"
 
-#: library_features.py:269 toner_tab.py:2981 tooling_tab.py:224
-#: tooling_tab.py:256 tooling_tab.py:350 tooling_tab.py:444 tooling_tab.py:566
-#: tooling_tab.py:650 tooling_tab.py:796 ui_dialogs/gcode_settings.py:483
+#: library_features.py:269 toner_tab.py:2981 tooling_tab.py:226
+#: tooling_tab.py:258 tooling_tab.py:352 tooling_tab.py:446 tooling_tab.py:568
+#: tooling_tab.py:652 tooling_tab.py:798 ui_dialogs/gcode_settings.py:483
 #: ui_dialogs/gcode_settings.py:529 ui_dialogs/gcode_settings.py:542
 #: ui_dialogs/gcode_settings.py:567 ui_dialogs/sizing.py:819
 #: ui_dialogs/sizing.py:875 ui_dialogs/sizing.py:942 ui_dialogs/sizing.py:980
@@ -596,8 +596,8 @@ msgstr ""
 "Échec de l'importation :\n"
 "{e}"
 
-#: machine_control.py:259 main.py:2457 main.py:2655 tooling_tab.py:1429
-#: tooling_tab.py:1623 tooling_tab.py:1665
+#: machine_control.py:259 main.py:2457 main.py:2655 tooling_tab.py:1457
+#: tooling_tab.py:1650 tooling_tab.py:1692
 msgid "Session Complete!"
 msgstr "Session terminée !"
 
@@ -780,7 +780,7 @@ msgstr ""
 "Soft-reset envoyé. Le Falcon est en état d'alarme — utilise Origine du "
 "laser pour récupérer, puis déplace la tête au besoin."
 
-#: machine_control.py:889 tooling_tab.py:1037
+#: machine_control.py:889 tooling_tab.py:1067
 msgid "OpenCV Required"
 msgstr "OpenCV requis"
 
@@ -874,7 +874,7 @@ msgid "Save Failed"
 msgstr "Échec de l'enregistrement"
 
 #: machine_control.py:1020 toner_tab.py:1672 toner_tab.py:4508
-#: tooling_tab.py:1929 ui_dialogs/guide.py:1566
+#: tooling_tab.py:1956 ui_dialogs/guide.py:1566
 msgid "OK"
 msgstr "OK"
 
@@ -967,15 +967,15 @@ msgstr ""
 "{error}"
 
 #: machine_control.py:1264 main.py:1961 main.py:1964 main.py:2047 main.py:2051
-#: tooling_tab.py:989 tooling_tab.py:993 tooling_tab.py:1136
-#: tooling_tab.py:1140 tooling_tab.py:1981 tooling_tab.py:1984
-#: tooling_tab.py:2248 tooling_tab.py:2254 tooling_tab.py:2258
-#: tooling_tab.py:2265 tooling_tab.py:2269 tooling_tab.py:2273
-#: tooling_tab.py:2281 tooling_tab.py:2288 tooling_tab.py:2295
-#: tooling_tab.py:2735 tooling_tab.py:2738 tooling_tab.py:2764
-#: tooling_tab.py:2773 tooling_tab.py:2955 tooling_tab.py:3029
-#: tooling_tab.py:3032 tooling_tab.py:3041 tooling_tab.py:3079
-#: tooling_tab.py:3114 ui_dialogs/gcode_settings.py:901
+#: tooling_tab.py:1019 tooling_tab.py:1023 tooling_tab.py:1166
+#: tooling_tab.py:1170 tooling_tab.py:2008 tooling_tab.py:2011
+#: tooling_tab.py:2275 tooling_tab.py:2281 tooling_tab.py:2285
+#: tooling_tab.py:2292 tooling_tab.py:2296 tooling_tab.py:2300
+#: tooling_tab.py:2308 tooling_tab.py:2315 tooling_tab.py:2322
+#: tooling_tab.py:2762 tooling_tab.py:2765 tooling_tab.py:2791
+#: tooling_tab.py:2800 tooling_tab.py:2982 tooling_tab.py:3056
+#: tooling_tab.py:3059 tooling_tab.py:3068 tooling_tab.py:3106
+#: tooling_tab.py:3141 ui_dialogs/gcode_settings.py:901
 #: ui_dialogs/gcode_settings.py:979 ui_dialogs/gcode_settings.py:994
 #: ui_dialogs/gcode_settings.py:1005 ui_dialogs/gcode_settings.py:1025
 #: ui_dialogs/gcode_settings.py:1034 ui_dialogs/gcode_settings.py:1057
@@ -983,7 +983,7 @@ msgstr ""
 msgid "Invalid Input"
 msgstr "Saisie invalide"
 
-#: machine_control.py:1265 tooling_tab.py:1848
+#: machine_control.py:1265 tooling_tab.py:1875
 msgid "Pad Maker > Options > G-code Settings"
 msgstr "Fabrication de tampons > Options > Paramètres G-code"
 
@@ -999,8 +999,8 @@ msgstr ""
 "Encadrer et couper fonctionne avec un seul matériau à la fois. "
 "Sélectionne exactement un matériau (pas Taille exacte)."
 
-#: machine_control.py:1325 main.py:2317 main.py:2516 tooling_tab.py:1185
-#: tooling_tab.py:1230
+#: machine_control.py:1325 main.py:2317 main.py:2516 tooling_tab.py:1214
+#: tooling_tab.py:1258
 msgid "Nesting Error"
 msgstr "Erreur d'imbrication"
 
@@ -1009,7 +1009,7 @@ msgstr "Erreur d'imbrication"
 msgid "Could not fit all '{m}' pieces in the available area."
 msgstr "Impossible de placer toutes les pièces '{m}' dans la zone disponible."
 
-#: machine_control.py:1339 tooling_tab.py:2457
+#: machine_control.py:1339 tooling_tab.py:2484
 msgid "Continue →"
 msgstr "Continuer →"
 
@@ -1284,8 +1284,8 @@ msgstr "Aucun"
 msgid "Custom:"
 msgstr "Personnalisé :"
 
-#: main.py:1045 tooling_tab.py:239 tooling_tab.py:333 tooling_tab.py:427
-#: tooling_tab.py:632
+#: main.py:1045 tooling_tab.py:241 tooling_tab.py:335 tooling_tab.py:429
+#: tooling_tab.py:634
 msgid "Sheet Size"
 msgstr "Taille de feuille"
 
@@ -1299,11 +1299,11 @@ msgstr "Largeur ({units}) :"
 msgid "Height ({units}):"
 msgstr "Hauteur ({units}) :"
 
-#: main.py:1072 main.py:1476 tooling_tab.py:264 ui_dialogs/guide.py:799
+#: main.py:1072 main.py:1476 tooling_tab.py:266 ui_dialogs/guide.py:799
 msgid "Scrap Mode"
 msgstr "Mode chutes"
 
-#: main.py:1083 tooling_tab.py:267 ui_dialogs/machine.py:195
+#: main.py:1083 tooling_tab.py:269 ui_dialogs/machine.py:195
 msgid "Clear"
 msgstr "Effacer"
 
@@ -1335,23 +1335,23 @@ msgstr "Décharger"
 msgid "Output filename base (no extension):"
 msgstr "Nom de fichier de sortie (sans extension) :"
 
-#: main.py:1179 tooling_tab.py:286 tooling_tab.py:363 tooling_tab.py:457
-#: tooling_tab.py:517 tooling_tab.py:883 ui_dialogs/guide.py:682
+#: main.py:1179 tooling_tab.py:288 tooling_tab.py:365 tooling_tab.py:459
+#: tooling_tab.py:519 tooling_tab.py:885 ui_dialogs/guide.py:682
 msgid "Generate SVG"
 msgstr "Générer le SVG"
 
-#: main.py:1180 tooling_tab.py:288 tooling_tab.py:365 tooling_tab.py:459
-#: tooling_tab.py:519 tooling_tab.py:719 tooling_tab.py:887
+#: main.py:1180 tooling_tab.py:290 tooling_tab.py:367 tooling_tab.py:461
+#: tooling_tab.py:521 tooling_tab.py:721 tooling_tab.py:889
 #: ui_dialogs/guide.py:681
 msgid "Generate G-code"
 msgstr "Générer le G-code"
 
-#: main.py:1182 tooling_tab.py:76 ui_dialogs/guide.py:683
+#: main.py:1182 tooling_tab.py:78 ui_dialogs/guide.py:683
 #: ui_dialogs/guide.py:921 ui_dialogs/guide.py:1045
 msgid "Frame & Cut"
 msgstr "Encadrer et couper"
 
-#: main.py:1198 tooling_tab.py:725
+#: main.py:1198 tooling_tab.py:727
 msgid "Preview before saving"
 msgstr "Aperçu avant enregistrement"
 
@@ -1451,7 +1451,7 @@ msgstr "off"
 msgid "Please select exactly one material to use Scrap Mode."
 msgstr "Veuillez sélectionner un seul matériau pour utiliser le mode chutes."
 
-#: main.py:1485 main.py:1547 tooling_tab.py:1460 tooling_tab.py:1485
+#: main.py:1485 main.py:1547 tooling_tab.py:1488 tooling_tab.py:1513
 msgid "Clear Session?"
 msgstr "Effacer la session ?"
 
@@ -1493,7 +1493,7 @@ msgstr ""
 "\n"
 "Effacer la session ?"
 
-#: main.py:1689 main.py:1706 main.py:2529 tooling_tab.py:1639
+#: main.py:1689 main.py:1706 main.py:2529 tooling_tab.py:1666
 msgid "Select Folder to Save G-code"
 msgstr "Sélectionner le dossier d'enregistrement du G-code"
 
@@ -1510,7 +1510,7 @@ msgstr ""
 "La session en cours est pour {material}.\n"
 "Effacez la session pour changer de matériau."
 
-#: main.py:1717 main.py:2408 tooling_tab.py:1579
+#: main.py:1717 main.py:2408 tooling_tab.py:1606
 msgid "Session Complete"
 msgstr "Session terminée"
 
@@ -1535,7 +1535,7 @@ msgstr ""
 msgid "Scrap Mode Progress"
 msgstr "Progression du mode chutes"
 
-#: main.py:1771 tooling_tab.py:1715
+#: main.py:1771 tooling_tab.py:1742
 msgid "Remaining"
 msgstr "Restants"
 
@@ -1544,23 +1544,23 @@ msgid "On this scrap"
 msgstr "Sur cette chute"
 
 #: main.py:1787 main.py:2344 main.py:2571 main.py:2574 main.py:2577
-#: toner_tab.py:4115 tooling_tab.py:1206 tooling_tab.py:1268
-#: tooling_tab.py:1722 tooling_tab.py:2041 tooling_tab.py:2599
-#: tooling_tab.py:2685 tooling_tab.py:2714 tooling_tab.py:2820
-#: tooling_tab.py:2877 tooling_tab.py:3067 tooling_tab.py:3139
+#: toner_tab.py:4115 tooling_tab.py:1235 tooling_tab.py:1296
+#: tooling_tab.py:1749 tooling_tab.py:2068 tooling_tab.py:2626
+#: tooling_tab.py:2712 tooling_tab.py:2741 tooling_tab.py:2847
+#: tooling_tab.py:2904 tooling_tab.py:3094 tooling_tab.py:3166
 #: ui_dialogs/machine.py:3326
 msgid "Done"
 msgstr "Terminé"
 
 #: main.py:1798 toner_tab.py:2447 toner_tab.py:6182 toner_tab.py:6490
-#: tooling_tab.py:1731 tuner_tab.py:1404 ui_dialogs/guide.py:191
+#: tooling_tab.py:1758 tuner_tab.py:1404 ui_dialogs/guide.py:191
 #: ui_dialogs/guide.py:1407 ui_dialogs/guide.py:1461 ui_dialogs/history.py:116
 #: ui_dialogs/machine.py:934 ui_dialogs/machine.py:2683
 #: ui_dialogs/machine.py:3222 ui_dialogs/machine.py:3430
 msgid "Close"
 msgstr "Fermer"
 
-#: main.py:1843 tooling_tab.py:1763
+#: main.py:1843 tooling_tab.py:1790
 msgid "All done!"
 msgstr "Tout est terminé !"
 
@@ -1592,13 +1592,12 @@ msgid "Custom hole size must be greater than zero."
 msgstr "La taille de trou personnalisée doit être supérieure à zéro."
 
 #: main.py:1978 main.py:1984 main.py:2002 main.py:2061 main.py:2066
-#: toner_tab.py:6695 tooling_tab.py:1174 tooling_tab.py:1210
-#: tooling_tab.py:1219 tooling_tab.py:1273 tooling_tab.py:1554
-#: tooling_tab.py:1634 tooling_tab.py:1678 tooling_tab.py:1953
-#: tooling_tab.py:2045 tooling_tab.py:2550 tooling_tab.py:2603
-#: tooling_tab.py:2690 tooling_tab.py:2718 tooling_tab.py:2766
-#: tooling_tab.py:2825 tooling_tab.py:2861 tooling_tab.py:2881
-#: tooling_tab.py:3070 tooling_tab.py:3142
+#: toner_tab.py:6695 tooling_tab.py:944 tooling_tab.py:947 tooling_tab.py:1239
+#: tooling_tab.py:1301 tooling_tab.py:1661 tooling_tab.py:1705
+#: tooling_tab.py:1980 tooling_tab.py:2072 tooling_tab.py:2577
+#: tooling_tab.py:2630 tooling_tab.py:2717 tooling_tab.py:2745
+#: tooling_tab.py:2793 tooling_tab.py:2852 tooling_tab.py:2888
+#: tooling_tab.py:2908 tooling_tab.py:3097 tooling_tab.py:3169
 msgid "Error"
 msgstr "Erreur"
 
@@ -1682,7 +1681,7 @@ msgstr ""
 msgid "Engraving Size Warning"
 msgstr "Avertissement de taille de gravure"
 
-#: main.py:2047 tooling_tab.py:989 tooling_tab.py:1136 tooling_tab.py:2735
+#: main.py:2047 tooling_tab.py:1019 tooling_tab.py:1166 tooling_tab.py:2762
 msgid "Sheet width and height must be valid numbers."
 msgstr "La largeur et la hauteur de la feuille doivent être des nombres valides."
 
@@ -1760,7 +1759,7 @@ msgstr ""
 "Impossible de placer toutes les pièces « {material} » sur le format "
 "{size_desc} spécifié."
 
-#: main.py:2330 main.py:2379 main.py:2396 tooling_tab.py:1597
+#: main.py:2330 main.py:2379 main.py:2396 tooling_tab.py:1624
 msgid "Select Folder to Save SVGs"
 msgstr "Sélectionner le dossier d'enregistrement des SVG"
 
@@ -2048,17 +2047,17 @@ msgstr ""
 "Impossible d'importer les paramètres :\n"
 "{error}"
 
-#: main.py:3035 main.py:3832 tooling_tab.py:483 tooling_tab.py:551
+#: main.py:3035 main.py:3832 tooling_tab.py:485 tooling_tab.py:553
 #: ui_dialogs/sizing.py:776 ui_dialogs/sizing.py:2231
 msgid "Felt"
 msgstr "Feutre"
 
-#: main.py:3035 main.py:3832 tooling_tab.py:483 tooling_tab.py:551
+#: main.py:3035 main.py:3832 tooling_tab.py:485 tooling_tab.py:553
 #: ui_dialogs/sizing.py:777 ui_dialogs/sizing.py:2232
 msgid "Card"
 msgstr "Carton"
 
-#: main.py:3035 main.py:3832 tooling_tab.py:483 tooling_tab.py:551
+#: main.py:3035 main.py:3832 tooling_tab.py:485 tooling_tab.py:553
 #: ui_dialogs/guide.py:832 ui_dialogs/sizing.py:774 ui_dialogs/sizing.py:2230
 msgid "Leather"
 msgstr "Cuir"
@@ -4033,7 +4032,7 @@ msgstr "Format invalide"
 msgid "Imported {count} new presets/sessions."
 msgstr "{count} nouveaux préréglages/sessions importés."
 
-#: tooling_tab.py:80
+#: tooling_tab.py:82
 msgid ""
 "Send this job straight to the laser: position the head, frame the area, "
 "then cut."
@@ -4041,11 +4040,11 @@ msgstr ""
 "Envoie ce travail directement au laser : positionner la tête, encadrer la"
 " zone, puis couper."
 
-#: tooling_tab.py:104
+#: tooling_tab.py:106
 msgid " method of making saxophone pads."
 msgstr " méthode de fabrication de tampons de saxophone."
 
-#: tooling_tab.py:108
+#: tooling_tab.py:110
 msgid ""
 "They are engraved \"DESIGNED BY PHIL NOY\" because Phil gave away this "
 "knowledge for free."
@@ -4053,126 +4052,126 @@ msgstr ""
 "Ils portent la gravure « DESIGNED BY PHIL NOY » car Phil a partagé "
 "gratuitement ce savoir."
 
-#: tooling_tab.py:113
+#: tooling_tab.py:115
 msgid "Please pay him the respect of including this in your tooling."
 msgstr ""
 "Merci de lui rendre hommage en conservant cette gravure sur votre "
 "outillage."
 
-#: tooling_tab.py:131 ui_dialogs/guide.py:969 ui_dialogs/history.py:19
+#: tooling_tab.py:133 ui_dialogs/guide.py:969 ui_dialogs/history.py:19
 msgid "Die Inserts"
 msgstr "Matrices"
 
-#: tooling_tab.py:132 ui_dialogs/guide.py:983 ui_dialogs/history.py:20
+#: tooling_tab.py:134 ui_dialogs/guide.py:983 ui_dialogs/history.py:20
 msgid "Die Holders"
 msgstr "Porte-matrices"
 
-#: tooling_tab.py:133 ui_dialogs/guide.py:991 ui_dialogs/history.py:21
+#: tooling_tab.py:135 ui_dialogs/guide.py:991 ui_dialogs/history.py:21
 msgid "Die Organizer"
 msgstr "Rangement de matrices"
 
-#: tooling_tab.py:134 ui_dialogs/guide.py:999 ui_dialogs/history.py:22
+#: tooling_tab.py:136 ui_dialogs/guide.py:999 ui_dialogs/history.py:22
 msgid "Kerf Test"
 msgstr "Test de saignée"
 
-#: tooling_tab.py:135 ui_dialogs/guide.py:1012 ui_dialogs/history.py:23
+#: tooling_tab.py:137 ui_dialogs/guide.py:1012 ui_dialogs/history.py:23
 msgid "Speed & Power Test"
 msgstr "Test vitesse et puissance"
 
-#: tooling_tab.py:136 ui_dialogs/guide.py:1025
+#: tooling_tab.py:138 ui_dialogs/guide.py:1025
 msgid "Pad Press Spacers"
 msgstr "Cales de presse à tampons"
 
-#: tooling_tab.py:137 ui_dialogs/guide.py:1030 ui_dialogs/history.py:24
+#: tooling_tab.py:139 ui_dialogs/guide.py:1030 ui_dialogs/history.py:24
 msgid "Tonehole Crescent"
 msgstr "Croissant de trou"
 
-#: tooling_tab.py:195
+#: tooling_tab.py:197
 msgid "Die inserts are for the"
 msgstr "Les inserts de matrice sont pour la"
 
-#: tooling_tab.py:201
+#: tooling_tab.py:203
 msgid "Enter sizes (mm):"
 msgstr "Saisissez les tailles (mm) :"
 
-#: tooling_tab.py:205
+#: tooling_tab.py:207
 msgid "e.g. \"7, 8.5, 15-30\" or \"7-39.5\""
 msgstr "ex. « 7, 8.5, 15-30 » ou « 7-39.5 »"
 
-#: tooling_tab.py:213
+#: tooling_tab.py:215
 msgid "Full Set (S)"
 msgstr "Jeu complet (S)"
 
-#: tooling_tab.py:215
+#: tooling_tab.py:217
 msgid "Full Set (L)"
 msgstr "Jeu complet (L)"
 
-#: tooling_tab.py:217
+#: tooling_tab.py:219
 msgid "Full Set (All)"
 msgstr "Jeu complet (Tous)"
 
-#: tooling_tab.py:220
+#: tooling_tab.py:222
 msgid "Step:"
 msgstr "Pas :"
 
-#: tooling_tab.py:231
+#: tooling_tab.py:233
 msgid "Engrave size on ring"
 msgstr "Graver la taille sur la bague"
 
-#: tooling_tab.py:235
+#: tooling_tab.py:237
 msgid "Engrave size on cutout"
 msgstr "Graver la taille sur la découpe"
 
-#: tooling_tab.py:245 tooling_tab.py:339 tooling_tab.py:433 tooling_tab.py:638
+#: tooling_tab.py:247 tooling_tab.py:341 tooling_tab.py:435 tooling_tab.py:640
 msgid "Width:"
 msgstr "Largeur :"
 
-#: tooling_tab.py:249 tooling_tab.py:343 tooling_tab.py:437 tooling_tab.py:642
+#: tooling_tab.py:251 tooling_tab.py:345 tooling_tab.py:439 tooling_tab.py:644
 msgid "Height:"
 msgstr "Hauteur :"
 
-#: tooling_tab.py:254 tooling_tab.py:348 tooling_tab.py:442 tooling_tab.py:647
+#: tooling_tab.py:256 tooling_tab.py:350 tooling_tab.py:444 tooling_tab.py:649
 #: ui_dialogs/sizing.py:1411
 msgid "in"
 msgstr "po"
 
-#: tooling_tab.py:278 tooling_tab.py:356 tooling_tab.py:450 tooling_tab.py:702
+#: tooling_tab.py:280 tooling_tab.py:358 tooling_tab.py:452 tooling_tab.py:704
 msgid "Output filename:"
 msgstr "Nom du fichier de sortie :"
 
-#: tooling_tab.py:301
+#: tooling_tab.py:303
 msgid "Die holders are for the"
 msgstr "Les porte-matrices sont pour la"
 
-#: tooling_tab.py:313
+#: tooling_tab.py:315
 msgid "Layers:"
 msgstr "Couches :"
 
-#: tooling_tab.py:315 tooling_tab.py:1313
+#: tooling_tab.py:317 tooling_tab.py:1341
 msgid "5-layer (2× pin)"
 msgstr "5 couches (2× tige)"
 
-#: tooling_tab.py:317 tooling_tab.py:1313
+#: tooling_tab.py:319 tooling_tab.py:1341
 msgid "6-layer (3× pin)"
 msgstr "6 couches (3× tige)"
 
-#: tooling_tab.py:323 tooling_tab.py:400
+#: tooling_tab.py:325 tooling_tab.py:402
 msgid "Generate:"
 msgstr "Générer :"
 
-#: tooling_tab.py:325
+#: tooling_tab.py:327
 msgid "Large (40–60mm pads)"
 msgstr "Grand (tampons 40–60 mm)"
 
-#: tooling_tab.py:327
+#: tooling_tab.py:329
 msgid "Small (7–39.5mm pads)"
 msgstr "Petit (tampons 7–39,5 mm)"
 
-#: tooling_tab.py:329 ui_dialogs/sizing.py:996
+#: tooling_tab.py:331 ui_dialogs/sizing.py:996
 msgid "Both"
 msgstr "Les deux"
 
-#: tooling_tab.py:380
+#: tooling_tab.py:382
 msgid ""
 "Plate: 230 × 330 mm. Generate G-code to cut it with this app, or open the"
 " SVG in LightBurn or your laser software."
@@ -4180,7 +4179,7 @@ msgstr ""
 "Plaque : 230 × 330 mm. Générez le G-code pour la découper avec cette "
 "application, ou ouvrez le SVG dans LightBurn ou votre logiciel laser."
 
-#: tooling_tab.py:386
+#: tooling_tab.py:388
 msgid ""
 "Cut three of the upper and one of the lower. Use the locating holes in "
 "the corners to align the layers and glue them together (a book press "
@@ -4194,26 +4193,26 @@ msgstr ""
 "dont vous disposez. Le bois convient parfaitement ; l'acrylique "
 "également."
 
-#: tooling_tab.py:402 tooling_tab.py:1318 tooling_tab.py:2713
-#: tooling_tab.py:2819
+#: tooling_tab.py:404 tooling_tab.py:1346 tooling_tab.py:2740
+#: tooling_tab.py:2846
 msgid "Upper (slotted)"
 msgstr "Supérieure (à fentes)"
 
-#: tooling_tab.py:405 tooling_tab.py:1318 tooling_tab.py:2713
-#: tooling_tab.py:2819
+#: tooling_tab.py:407 tooling_tab.py:1346 tooling_tab.py:2740
+#: tooling_tab.py:2846
 msgid "Lower (base)"
 msgstr "Inférieure (base)"
 
-#: tooling_tab.py:413 tooling_tab.py:481 tooling_tab.py:547 tooling_tab.py:866
+#: tooling_tab.py:415 tooling_tab.py:483 tooling_tab.py:549 tooling_tab.py:868
 #: ui_dialogs/previews.py:106
 msgid "Material:"
 msgstr "Matériau :"
 
-#: tooling_tab.py:421 tooling_tab.py:874
+#: tooling_tab.py:423 tooling_tab.py:876
 msgid "(for G-code and Frame & Cut)"
 msgstr "(pour le G-code et Encadrer et couper)"
 
-#: tooling_tab.py:424
+#: tooling_tab.py:426
 msgid ""
 "What the plate is cut from. The G-code takes its cut speed, power, passes"
 " and kerf from this material in Options > Settings."
@@ -4222,39 +4221,39 @@ msgstr ""
 "de coupe, la puissance, les passes et la saignée de ce matériau dans "
 "Options > Paramètres."
 
-#: tooling_tab.py:473
+#: tooling_tab.py:475
 msgid "Pattern size: 110 × 54 mm (4.3 × 2.1 in)"
 msgstr "Taille du motif : 110 × 54 mm (4,3 × 2,1 po)"
 
-#: tooling_tab.py:483 tooling_tab.py:551
+#: tooling_tab.py:485 tooling_tab.py:553
 msgid "Acrylic"
 msgstr "Acrylique"
 
-#: tooling_tab.py:483 tooling_tab.py:552 tools/test_cork_material.py:190
+#: tooling_tab.py:485 tooling_tab.py:554 tools/test_cork_material.py:190
 msgid "Cork"
 msgstr "Liège"
 
-#: tooling_tab.py:493
+#: tooling_tab.py:495
 msgid "Use existing G-code settings for this material"
 msgstr "Utiliser les paramètres G-code existants pour ce matériau"
 
-#: tooling_tab.py:503
+#: tooling_tab.py:505
 msgid "Cut speed:"
 msgstr "Vitesse de découpe :"
 
-#: tooling_tab.py:506 tooling_tab.py:691 ui_dialogs/gcode_settings.py:159
+#: tooling_tab.py:508 tooling_tab.py:693 ui_dialogs/gcode_settings.py:159
 msgid "mm/min"
 msgstr "mm/min"
 
-#: tooling_tab.py:508
+#: tooling_tab.py:510
 msgid "Cut power:"
 msgstr "Puissance de découpe :"
 
-#: tooling_tab.py:532
+#: tooling_tab.py:534
 msgid "BETA"
 msgstr "BETA"
 
-#: tooling_tab.py:537
+#: tooling_tab.py:539
 msgid ""
 "Generate a sheet of small test discs, each cut at a different combination"
 " of speed/power/passes. Each disc is engraved with its ID; a legend.txt "
@@ -4267,31 +4266,31 @@ msgstr ""
 "ID aux paramètres. Examine quels disques se sont coupés proprement pour "
 "trouver tes réglages."
 
-#: tooling_tab.py:552
+#: tooling_tab.py:554
 msgid "Basswood"
 msgstr "Tilleul"
 
-#: tooling_tab.py:555
+#: tooling_tab.py:557
 msgid "Apply material defaults"
 msgstr "Appliquer les valeurs par défaut du matériau"
 
-#: tooling_tab.py:561
+#: tooling_tab.py:563
 msgid "Disc diameter:"
 msgstr "Diamètre du disque :"
 
-#: tooling_tab.py:567
+#: tooling_tab.py:569
 msgid "Hole diameter:"
 msgstr "Diamètre du trou :"
 
-#: tooling_tab.py:572
+#: tooling_tab.py:574
 msgid "mm  (0 = solid disc)"
 msgstr "mm  (0 = disque plein)"
 
-#: tooling_tab.py:579
+#: tooling_tab.py:581
 msgid "Sweep Variables"
 msgstr "Variables de balayage"
 
-#: tooling_tab.py:585
+#: tooling_tab.py:587
 msgid ""
 "\"Sweep\" checked → test \"Stops\" evenly-spaced values from Start to "
 "End. Unchecked → held constant at \"Value\"."
@@ -4299,55 +4298,55 @@ msgstr ""
 "\"Sweep\" coché → teste \"Stops\" valeurs équiréparties de Début à Fin. "
 "Décoché → maintenu constant à \"Valeur\"."
 
-#: tooling_tab.py:590 ui_dialogs/gcode_settings.py:406
+#: tooling_tab.py:592 ui_dialogs/gcode_settings.py:406
 msgid "Speed (mm/min)"
 msgstr "Vitesse (mm/min)"
 
-#: tooling_tab.py:591 ui_dialogs/gcode_settings.py:408
+#: tooling_tab.py:593 ui_dialogs/gcode_settings.py:408
 msgid "Power (%)"
 msgstr "Puissance (%)"
 
-#: tooling_tab.py:592 ui_dialogs/gcode_settings.py:410
+#: tooling_tab.py:594 ui_dialogs/gcode_settings.py:410
 msgid "Passes"
 msgstr "Passes"
 
-#: tooling_tab.py:602
+#: tooling_tab.py:604
 msgid "Value:"
 msgstr "Valeur :"
 
-#: tooling_tab.py:615
+#: tooling_tab.py:617
 msgid "Start:"
 msgstr "Début :"
 
-#: tooling_tab.py:617
+#: tooling_tab.py:619
 msgid "End:"
 msgstr "Fin :"
 
-#: tooling_tab.py:619
+#: tooling_tab.py:621
 msgid "Stops:"
 msgstr "Stops :"
 
-#: tooling_tab.py:664
+#: tooling_tab.py:666
 msgid "Engrave ID on each disc"
 msgstr "Graver l'ID sur chaque disque"
 
-#: tooling_tab.py:669
+#: tooling_tab.py:671
 msgid "Air assist"
 msgstr "Assistance air"
 
-#: tooling_tab.py:677
+#: tooling_tab.py:679
 msgid "Also test with air off (doubles disc count)"
 msgstr "Tester aussi sans air (double le nombre de disques)"
 
-#: tooling_tab.py:686
+#: tooling_tab.py:688
 msgid "Engraving speed:"
 msgstr "Vitesse de gravure :"
 
-#: tooling_tab.py:692
+#: tooling_tab.py:694
 msgid "Engraving power:"
 msgstr "Puissance de gravure :"
 
-#: tooling_tab.py:742
+#: tooling_tab.py:744
 msgid ""
 "3D-printable spacer biscuits for pad pressing. 1.75″ (44.45 mm) square. "
 "Each biscuit has its thickness engraved on top. PLA or PETG works well; "
@@ -4358,23 +4357,23 @@ msgstr ""
 "dessus. PLA ou PETG conviennent ; les cales s'empilent pour régler la "
 "profondeur de pressage."
 
-#: tooling_tab.py:753
+#: tooling_tab.py:755
 msgid "Half-step set — 3.0 / 3.5 / 4.0 / 4.5 mm (4 of each, 16 total)"
 msgstr "Jeu demi-pas — 3,0 / 3,5 / 4,0 / 4,5 mm (4 de chaque, 16 au total)"
 
-#: tooling_tab.py:755 tooling_tab.py:765 tooling_tab.py:775
+#: tooling_tab.py:757 tooling_tab.py:767 tooling_tab.py:777
 msgid "Save STL…"
 msgstr "Enregistrer STL…"
 
-#: tooling_tab.py:763
+#: tooling_tab.py:765
 msgid "Quarter-step set — 3.25 / 3.75 / 4.25 mm (4 of each, 12 total)"
 msgstr "Jeu quart-de-pas — 3,25 / 3,75 / 4,25 mm (4 de chaque, 12 au total)"
 
-#: tooling_tab.py:773
+#: tooling_tab.py:775
 msgid "Organizer rack — 7 compartments for all 28 spacers (3.0 – 4.5 mm)"
 msgstr "Support organiseur — 7 compartiments pour les 28 cales (3,0 – 4,5 mm)"
 
-#: tooling_tab.py:787
+#: tooling_tab.py:789
 msgid ""
 "The outer edge is the tonehole ID exactly. G-code allows for the "
 "material's kerf; for SVG and STL allow for kerf or print tolerance "
@@ -4384,51 +4383,51 @@ msgstr ""
 " G-code tient compte de la saignée du matériau ; pour le SVG et le STL, "
 "prévoyez vous-même la saignée ou la tolérance d'impression."
 
-#: tooling_tab.py:793
+#: tooling_tab.py:795
 msgid "Tonehole ID:"
 msgstr "Ø intérieur du trou :"
 
-#: tooling_tab.py:797
+#: tooling_tab.py:799
 msgid "Reduce open area by:"
 msgstr "Réduire la surface ouverte de :"
 
-#: tooling_tab.py:804
+#: tooling_tab.py:806
 msgid "Inner edge:"
 msgstr "Bord intérieur :"
 
-#: tooling_tab.py:805
+#: tooling_tab.py:807
 msgid "Flatter"
 msgstr "Plus plat"
 
-#: tooling_tab.py:814
+#: tooling_tab.py:816
 msgid "Rounder"
 msgstr "Plus rond"
 
-#: tooling_tab.py:815
+#: tooling_tab.py:817
 msgid "Match tonehole curve"
 msgstr "Suivre la courbe du trou"
 
-#: tooling_tab.py:837
+#: tooling_tab.py:839
 msgid "Quantity:"
 msgstr "Quantité :"
 
-#: tooling_tab.py:840
+#: tooling_tab.py:842
 msgid "Add to list"
 msgstr "Ajouter à la liste"
 
-#: tooling_tab.py:842
+#: tooling_tab.py:844
 msgid "Remove"
 msgstr "Retirer"
 
-#: tooling_tab.py:860
+#: tooling_tab.py:862
 msgid "Print thickness:"
 msgstr "Épaisseur d'impression :"
 
-#: tooling_tab.py:863
+#: tooling_tab.py:865
 msgid "mm  (STL only)"
 msgstr "mm  (STL uniquement)"
 
-#: tooling_tab.py:877
+#: tooling_tab.py:879
 msgid ""
 "What the crescents are cut from. The G-code takes its cut speed, power, "
 "passes and kerf from this material, and cuts half a kerf outside the "
@@ -4439,15 +4438,43 @@ msgstr ""
 "et coupe une demi-saignée à l'extérieur du contour pour que la pièce "
 "sorte à la bonne taille."
 
-#: tooling_tab.py:885
+#: tooling_tab.py:887
 msgid "Generate STL"
 msgstr "Générer le STL"
 
-#: tooling_tab.py:993 tooling_tab.py:1140 tooling_tab.py:2738
+#: tooling_tab.py:944
+#, python-brace-format
+msgid "A die insert cannot be made for {size} mm."
+msgstr "Impossible de fabriquer une matrice pour {size} mm."
+
+#: tooling_tab.py:947
+msgid "No valid die sizes entered."
+msgstr "Aucune taille de matrice valide saisie."
+
+#: tooling_tab.py:950
+msgid "Some sizes skipped"
+msgstr "Certaines tailles ignorées"
+
+#: tooling_tab.py:951
+#, python-brace-format
+msgid ""
+"These sizes couldn't be read and won't be cut:\n"
+"\n"
+"{sizes}\n"
+"\n"
+"Continue without them?"
+msgstr ""
+"Ces tailles n'ont pas pu être lues et ne seront pas découpées :\n"
+"\n"
+"{sizes}\n"
+"\n"
+"Continuer sans elles ?"
+
+#: tooling_tab.py:1023 tooling_tab.py:1170 tooling_tab.py:2765
 msgid "Sheet dimensions must be positive."
 msgstr "Les dimensions de la feuille doivent être positives."
 
-#: tooling_tab.py:1038
+#: tooling_tab.py:1068
 msgid ""
 "Camera calibration needs OpenCV (opencv-python):\n"
 "\n"
@@ -4457,11 +4484,11 @@ msgstr ""
 "\n"
 "    pip install opencv-python Pillow"
 
-#: tooling_tab.py:1048
+#: tooling_tab.py:1078
 msgid "Old Calibration Detected"
 msgstr "Ancien calibrage détecté"
 
-#: tooling_tab.py:1049
+#: tooling_tab.py:1079
 msgid ""
 "An older calibration file is on disk that uses the pre-v3.0 board-frame "
 "format. It will be OVERWRITTEN by this new calibration.\n"
@@ -4481,15 +4508,15 @@ msgstr ""
 "\n"
 "Continuer ?"
 
-#: tooling_tab.py:1063 ui_dialogs/machine.py:237 ui_dialogs/machine.py:351
+#: tooling_tab.py:1093 ui_dialogs/machine.py:237 ui_dialogs/machine.py:351
 msgid "No Camera"
 msgstr "Pas de caméra"
 
-#: tooling_tab.py:1064
+#: tooling_tab.py:1094
 msgid "No cameras were detected. Plug in the laser camera and try again."
 msgstr "Aucune caméra détectée. Branche la caméra du laser et réessaie."
 
-#: tooling_tab.py:1127
+#: tooling_tab.py:1157
 #, python-brace-format
 msgid ""
 "{n}-layer holder: base, magnet (6.5mm), {pin}× pin (3.5mm), retaining "
@@ -4498,11 +4525,7 @@ msgstr ""
 "Porte-matrice {n} couches : base, aimant (6,5 mm), {pin}× tige (3,5 mm), "
 "bague de maintien."
 
-#: tooling_tab.py:1174 tooling_tab.py:1219 tooling_tab.py:1554
-msgid "No valid die sizes entered."
-msgstr "Aucune taille de matrice valide saisie."
-
-#: tooling_tab.py:1186 tooling_tab.py:1231
+#: tooling_tab.py:1215 tooling_tab.py:1259
 #, python-brace-format
 msgid ""
 "Could not fit all {n} dies on the specified sheet.\n"
@@ -4512,16 +4535,16 @@ msgstr ""
 "Essayez une feuille plus grande, moins de tailles, ou utilisez le mode "
 "chutes."
 
-#: tooling_tab.py:1192
+#: tooling_tab.py:1221
 msgid "Save Die Insert SVG"
 msgstr "Enregistrer le SVG des matrices"
 
-#: tooling_tab.py:1194 tooling_tab.py:1938 tooling_tab.py:2576
-#: tooling_tab.py:2701 tooling_tab.py:3123
+#: tooling_tab.py:1223 tooling_tab.py:1965 tooling_tab.py:2603
+#: tooling_tab.py:2728 tooling_tab.py:3150
 msgid "SVG files"
 msgstr "Fichiers SVG"
 
-#: tooling_tab.py:1207
+#: tooling_tab.py:1236
 #, python-brace-format
 msgid ""
 "Generated {n} die rings.\n"
@@ -4532,11 +4555,11 @@ msgstr ""
 "\n"
 "Enregistrées dans : {path}"
 
-#: tooling_tab.py:1210 tooling_tab.py:1273 tooling_tab.py:1634
-#: tooling_tab.py:1678 tooling_tab.py:1953 tooling_tab.py:2045
-#: tooling_tab.py:2551 tooling_tab.py:2603 tooling_tab.py:2690
-#: tooling_tab.py:2718 tooling_tab.py:2825 tooling_tab.py:2881
-#: tooling_tab.py:3070 tooling_tab.py:3142
+#: tooling_tab.py:1239 tooling_tab.py:1301 tooling_tab.py:1661
+#: tooling_tab.py:1705 tooling_tab.py:1980 tooling_tab.py:2072
+#: tooling_tab.py:2578 tooling_tab.py:2630 tooling_tab.py:2717
+#: tooling_tab.py:2745 tooling_tab.py:2852 tooling_tab.py:2908
+#: tooling_tab.py:3097 tooling_tab.py:3169
 #, python-brace-format
 msgid ""
 "Something went wrong:\n"
@@ -4547,16 +4570,16 @@ msgstr ""
 "\n"
 "{e}"
 
-#: tooling_tab.py:1250
+#: tooling_tab.py:1278
 msgid "Save Die Insert G-code"
 msgstr "Enregistrer le G-code des matrices"
 
-#: tooling_tab.py:1252 tooling_tab.py:2019 tooling_tab.py:2521
-#: tooling_tab.py:2660 tooling_tab.py:2804 tooling_tab.py:3048
+#: tooling_tab.py:1280 tooling_tab.py:2046 tooling_tab.py:2548
+#: tooling_tab.py:2687 tooling_tab.py:2831 tooling_tab.py:3075
 msgid "G-code files"
 msgstr "Fichiers G-code"
 
-#: tooling_tab.py:1269
+#: tooling_tab.py:1297
 #, python-brace-format
 msgid ""
 "Generated G-code for {n} die rings.\n"
@@ -4567,29 +4590,29 @@ msgstr ""
 "\n"
 "Enregistré dans : {path}"
 
-#: tooling_tab.py:1311 tooling_tab.py:2596 tooling_tab.py:2682
+#: tooling_tab.py:1339 tooling_tab.py:2623 tooling_tab.py:2709
 msgid "Large (40–60mm)"
 msgstr "Grand (40–60 mm)"
 
-#: tooling_tab.py:1311 tooling_tab.py:2597 tooling_tab.py:2683
+#: tooling_tab.py:1339 tooling_tab.py:2624 tooling_tab.py:2710
 msgid "Small (7–39.5mm)"
 msgstr "Petit (7–39,5 mm)"
 
-#: tooling_tab.py:1312 tooling_tab.py:2598 tooling_tab.py:2684
+#: tooling_tab.py:1340 tooling_tab.py:2625 tooling_tab.py:2711
 msgid "Both (Small + Large)"
 msgstr "Les deux (Petit + Grand)"
 
-#: tooling_tab.py:1331 tooling_tab.py:2392
+#: tooling_tab.py:1359 tooling_tab.py:2419
 #, python-brace-format
 msgid "Disc diameter: {d:.1f} mm"
 msgstr "Diamètre du disque : {d:.1f} mm"
 
-#: tooling_tab.py:1340 tooling_tab.py:2972
+#: tooling_tab.py:1368 tooling_tab.py:2999
 #, python-brace-format
 msgid "{n}.  {d} mm, {pct}%, inner edge radius {r} mm, × {qty}"
 msgstr "{n}.  {d} mm, {pct} %, rayon du bord intérieur {r} mm, × {qty}"
 
-#: tooling_tab.py:1430
+#: tooling_tab.py:1458
 #, python-brace-format
 msgid ""
 "Cut {placed_count} dies on sheet #{scrap_num}.\n"
@@ -4600,11 +4623,11 @@ msgstr ""
 "\n"
 "Toutes les matrices sont coupées ! Session terminée."
 
-#: tooling_tab.py:1434
+#: tooling_tab.py:1462
 msgid "Sheet Cut"
 msgstr "Feuille coupée"
 
-#: tooling_tab.py:1435
+#: tooling_tab.py:1463
 #, python-brace-format
 msgid ""
 "Cut {placed_count} dies on sheet #{scrap_num}.\n"
@@ -4619,7 +4642,7 @@ msgstr ""
 "Placez la feuille suivante, ajustez la taille de la feuille si besoin et "
 "cliquez à nouveau sur Encadrer et couper."
 
-#: tooling_tab.py:1461
+#: tooling_tab.py:1489
 #, python-brace-format
 msgid ""
 "You have {remaining} dies remaining.\n"
@@ -4632,7 +4655,7 @@ msgstr ""
 "\n"
 "Continuer ?"
 
-#: tooling_tab.py:1486
+#: tooling_tab.py:1514
 #, python-brace-format
 msgid ""
 "You have {remaining} dies remaining.\n"
@@ -4643,15 +4666,15 @@ msgstr ""
 "\n"
 "Effacer la session ?"
 
-#: tooling_tab.py:1579
+#: tooling_tab.py:1606
 msgid "All dies have been placed!"
 msgstr "Toutes les matrices ont été placées !"
 
-#: tooling_tab.py:1587
+#: tooling_tab.py:1614
 msgid "No Dies Fit"
 msgstr "Aucune matrice ne tient"
 
-#: tooling_tab.py:1588
+#: tooling_tab.py:1615
 #, python-brace-format
 msgid ""
 "No dies could be placed on this sheet.\n"
@@ -4664,7 +4687,7 @@ msgstr ""
 "Plus petite matrice restante : {min_size} mm\n"
 "Essayez une feuille plus grande."
 
-#: tooling_tab.py:1624
+#: tooling_tab.py:1651
 #, python-brace-format
 msgid ""
 "Placed {placed_count} dies on sheet #{scrap_num}.\n"
@@ -4677,11 +4700,11 @@ msgstr ""
 "Toutes les matrices placées ! Session terminée.\n"
 "Fichiers enregistrés dans : {save_dir}"
 
-#: tooling_tab.py:1628 tooling_tab.py:1671
+#: tooling_tab.py:1655 tooling_tab.py:1698
 msgid "Sheet Generated"
 msgstr "Feuille générée"
 
-#: tooling_tab.py:1629
+#: tooling_tab.py:1656
 #, python-brace-format
 msgid ""
 "Placed {placed_count} dies on sheet #{scrap_num}.\n"
@@ -4690,55 +4713,55 @@ msgid ""
 "Adjust sheet size if needed and generate again."
 msgstr ""
 "{placed_count} matrices placées sur la feuille n°{scrap_num}.\n"
-"\n"
-"Il reste {remaining_count} matrices.\n"
-"Ajustez la taille de la feuille si besoin et générez à nouveau."
-
-#: tooling_tab.py:1666
-#, python-brace-format
-msgid ""
-"Generated G-code for {placed_count} dies on sheet #{scrap_num}.\n"
-"\n"
-"All dies placed! Session complete.\n"
-"Files saved to: {save_dir}"
-msgstr ""
-"G-code généré pour {placed_count} matrices sur la feuille n°{scrap_num}.\n"
-"\n"
-"Toutes les matrices placées ! Session terminée.\n"
-"Fichiers enregistrés dans : {save_dir}"
-
-#: tooling_tab.py:1672
-#, python-brace-format
-msgid ""
-"Generated G-code for {placed_count} dies on sheet #{scrap_num}.\n"
-"\n"
-"{remaining_count} dies remaining.\n"
-"Adjust sheet size if needed and generate again."
-msgstr ""
-"G-code généré pour {placed_count} matrices sur la feuille n°{scrap_num}.\n"
 "\n"
 "Il reste {remaining_count} matrices.\n"
 "Ajustez la taille de la feuille si besoin et générez à nouveau."
 
 #: tooling_tab.py:1693
+#, python-brace-format
+msgid ""
+"Generated G-code for {placed_count} dies on sheet #{scrap_num}.\n"
+"\n"
+"All dies placed! Session complete.\n"
+"Files saved to: {save_dir}"
+msgstr ""
+"G-code généré pour {placed_count} matrices sur la feuille n°{scrap_num}.\n"
+"\n"
+"Toutes les matrices placées ! Session terminée.\n"
+"Fichiers enregistrés dans : {save_dir}"
+
+#: tooling_tab.py:1699
+#, python-brace-format
+msgid ""
+"Generated G-code for {placed_count} dies on sheet #{scrap_num}.\n"
+"\n"
+"{remaining_count} dies remaining.\n"
+"Adjust sheet size if needed and generate again."
+msgstr ""
+"G-code généré pour {placed_count} matrices sur la feuille n°{scrap_num}.\n"
+"\n"
+"Il reste {remaining_count} matrices.\n"
+"Ajustez la taille de la feuille si besoin et générez à nouveau."
+
+#: tooling_tab.py:1720
 msgid "Die Scrap Mode Progress"
 msgstr "Progression du mode chutes (matrices)"
 
-#: tooling_tab.py:1766
+#: tooling_tab.py:1793
 #, python-brace-format
 msgid "{done} / {total} dies complete"
 msgstr "{done} / {total} matrices réalisées"
 
-#: tooling_tab.py:1784
+#: tooling_tab.py:1811
 #, python-brace-format
 msgid "die_ring | {scraps} sheet(s) used"
 msgstr "bague_matrice | {scraps} feuille(s) utilisée(s)"
 
-#: tooling_tab.py:1847
+#: tooling_tab.py:1874
 msgid "Tooling > Options > Settings"
 msgstr "Outillage > Options > Paramètres"
 
-#: tooling_tab.py:1859
+#: tooling_tab.py:1886
 msgid ""
 "The engraving speed and power are 0, so the disc IDs will not be "
 "engraved. Fill in the Engraving fields to label the discs."
@@ -4747,7 +4770,7 @@ msgstr ""
 "seront donc pas gravés. Renseignez les champs Gravure pour étiqueter les "
 "disques."
 
-#: tooling_tab.py:1864
+#: tooling_tab.py:1891
 #, python-brace-format
 msgid ""
 "{material} has no engraving speed and power set ({where}), so the "
@@ -4756,7 +4779,7 @@ msgstr ""
 "{material} n'a ni vitesse ni puissance de gravure réglées ({where}), les "
 "croissants ne seront donc pas numérotés."
 
-#: tooling_tab.py:1866
+#: tooling_tab.py:1893
 #, python-brace-format
 msgid ""
 "{material} has no engraving speed and power set ({where}), so the "
@@ -4765,40 +4788,40 @@ msgstr ""
 "{material} n'a ni vitesse ni puissance de gravure réglées ({where}), le "
 "titre et les cotes du motif ne seront donc pas gravés."
 
-#: tooling_tab.py:1872
+#: tooling_tab.py:1899
 msgid "Engraving Not Set"
 msgstr "Gravure non réglée"
 
-#: tooling_tab.py:1888
+#: tooling_tab.py:1915
 msgid "Tooling > Options > Settings > Acrylic > Kerf Width"
 msgstr "Outillage > Options > Paramètres > Acrylique > Largeur de saignée"
 
-#: tooling_tab.py:1890
+#: tooling_tab.py:1917
 #, python-brace-format
 msgid "Tooling > Options > Settings > {material_name} > Kerf Width"
 msgstr "Outillage > Options > Paramètres > {material_name} > Largeur de saignée"
 
-#: tooling_tab.py:1892
+#: tooling_tab.py:1919
 #, python-brace-format
 msgid "Pad Maker > Options > G-code Settings > {material_name} > Kerf Width"
 msgstr ""
 "Fabrication de tampons > Options > Paramètres G-code > {material_name} > "
 "Largeur de saignée"
 
-#: tooling_tab.py:1895 tooling_tab.py:1903
+#: tooling_tab.py:1922 tooling_tab.py:1930
 #, python-brace-format
 msgid "Kerf Test — {material_name}"
 msgstr "Test de saignée — {material_name}"
 
-#: tooling_tab.py:1907
+#: tooling_tab.py:1934
 msgid "1.  Cut the pattern on your material"
 msgstr "1.  Découpez le motif sur votre matériau"
 
-#: tooling_tab.py:1908
+#: tooling_tab.py:1935
 msgid "2.  Pop out the 3 discs (10mm, 20mm, 30mm)"
 msgstr "2.  Extrayez les 3 disques (10 mm, 20 mm, 30 mm)"
 
-#: tooling_tab.py:1909
+#: tooling_tab.py:1936
 msgid ""
 "3.  For each circle, measure the hole ID\n"
 "     and disc OD with calipers"
@@ -4806,15 +4829,15 @@ msgstr ""
 "3.  Pour chaque cercle, mesurez le diamètre intérieur\n"
 "     du trou et le diamètre extérieur du disque au pied à coulisse"
 
-#: tooling_tab.py:1911
+#: tooling_tab.py:1938
 msgid "4.  Kerf = hole ID − disc OD"
 msgstr "4.  Saignée = diam. int. trou − diam. ext. disque"
 
-#: tooling_tab.py:1912
+#: tooling_tab.py:1939
 msgid "5.  Average the 3 results for best accuracy"
 msgstr "5.  Faites la moyenne des 3 résultats pour plus de précision"
 
-#: tooling_tab.py:1913
+#: tooling_tab.py:1940
 #, python-brace-format
 msgid ""
 "6.  Enter the full kerf value in:\n"
@@ -4823,82 +4846,82 @@ msgstr ""
 "6.  Saisissez la valeur totale de saignée dans :\n"
 "     {settings_path}"
 
-#: tooling_tab.py:1920
+#: tooling_tab.py:1947
 msgid "Don't show this again"
 msgstr "Ne plus afficher"
 
-#: tooling_tab.py:1936
+#: tooling_tab.py:1963
 msgid "Save Kerf Test SVG"
 msgstr "Enregistrer le SVG du test de saignée"
 
-#: tooling_tab.py:1981
+#: tooling_tab.py:2008
 msgid "Speed and power must be valid numbers."
 msgstr "La vitesse et la puissance doivent être des nombres valides."
 
-#: tooling_tab.py:2017
+#: tooling_tab.py:2044
 msgid "Save Kerf Test G-code"
 msgstr "Enregistrer le G-code du test de saignée"
 
-#: tooling_tab.py:2037 tooling_tab.py:3063 tooling_tab.py:3139
+#: tooling_tab.py:2064 tooling_tab.py:3090 tooling_tab.py:3166
 #: ui_dialogs/history.py:345
 #, python-brace-format
 msgid "Saved to: {d}"
 msgstr "Enregistré dans : {d}"
 
-#: tooling_tab.py:2183
+#: tooling_tab.py:2210
 msgid "  ✓ fits sheet"
 msgstr "  ✓ tient sur la feuille"
 
-#: tooling_tab.py:2187
+#: tooling_tab.py:2214
 msgid "  → sheet will grow to fit"
 msgstr "  → la feuille sera agrandie pour tenir"
 
-#: tooling_tab.py:2189
+#: tooling_tab.py:2216
 #, python-brace-format
 msgid "{n} discs — need at least {w:.0f} × {h:.0f} mm{note}"
 msgstr "{n} disques — il faut au moins {w:.0f} × {h:.0f} mm{note}"
 
-#: tooling_tab.py:2249
+#: tooling_tab.py:2276
 msgid "Sheet width and height must be positive numbers."
 msgstr "La largeur et la hauteur de la feuille doivent être des nombres positifs."
 
-#: tooling_tab.py:2255
+#: tooling_tab.py:2282
 msgid "Disc diameter must be a valid number."
 msgstr "Le diamètre du disque doit être un nombre valide."
 
-#: tooling_tab.py:2259
+#: tooling_tab.py:2286
 msgid "Disc diameter must be greater than zero."
 msgstr "Le diamètre du disque doit être supérieur à zéro."
 
-#: tooling_tab.py:2266
+#: tooling_tab.py:2293
 msgid "Hole diameter must be a valid number (use 0 for a solid disc)."
 msgstr ""
 "Le diamètre du trou doit être un nombre valide (utilisez 0 pour un disque"
 " plein)."
 
-#: tooling_tab.py:2270
+#: tooling_tab.py:2297
 msgid "Hole diameter can't be negative (use 0 for a solid disc)."
 msgstr ""
 "Le diamètre du trou ne peut pas être négatif (utilisez 0 pour un disque "
 "plein)."
 
-#: tooling_tab.py:2274
+#: tooling_tab.py:2301
 msgid "Hole diameter must be smaller than the disc diameter."
 msgstr "Le diamètre du trou doit être inférieur au diamètre du disque."
 
-#: tooling_tab.py:2282
+#: tooling_tab.py:2309
 msgid "Engraving speed and power must be valid numbers."
 msgstr "La vitesse et la puissance de gravure doivent être des nombres valides."
 
-#: tooling_tab.py:2289
+#: tooling_tab.py:2316
 msgid "Engraving speed must be > 0 and power must be 1-100%."
 msgstr "La vitesse de gravure doit être > 0 et la puissance entre 1 et 100 %."
 
-#: tooling_tab.py:2338
+#: tooling_tab.py:2365
 msgid "Thin Ring"
 msgstr "Anneau étroit"
 
-#: tooling_tab.py:2339
+#: tooling_tab.py:2366
 #, python-brace-format
 msgid ""
 "With a {hole:.1f} mm hole in a {dia:.1f} mm disc, the ring is too narrow "
@@ -4913,63 +4936,63 @@ msgstr ""
 "\n"
 "Générer quand même ?"
 
-#: tooling_tab.py:2376
+#: tooling_tab.py:2403
 #, python-brace-format
 msgid "Speed & Power Test — {fname}"
 msgstr "Test vitesse et puissance — {fname}"
 
-#: tooling_tab.py:2381
+#: tooling_tab.py:2408
 #, python-brace-format
 msgid "Speed & Power Test — sent to the laser with Frame & Cut, {when}"
 msgstr ""
 "Test vitesse et puissance — envoyé au laser avec Encadrer et couper, "
 "{when}"
 
-#: tooling_tab.py:2391 ui_dialogs/history.py:317
+#: tooling_tab.py:2418 ui_dialogs/history.py:317
 #, python-brace-format
 msgid "Material: {m}"
 msgstr "Matériau : {m}"
 
-#: tooling_tab.py:2395
+#: tooling_tab.py:2422
 #, python-brace-format
 msgid "Hole diameter: {d:.1f} mm (washer / shim)"
 msgstr "Diamètre du trou : {d:.1f} mm (rondelle / cale)"
 
-#: tooling_tab.py:2396
+#: tooling_tab.py:2423
 #, python-brace-format
 msgid "Engraving (labels): {s:.0f} mm/min @ {p:.0f}%"
 msgstr "Gravure (étiquettes) : {s:.0f} mm/min @ {p:.0f} %"
 
-#: tooling_tab.py:2399
+#: tooling_tab.py:2426
 msgid "Air assist: varies per disc (see Air column)"
 msgstr "Assistance air : varie selon le disque (voir colonne Air)"
 
-#: tooling_tab.py:2401
+#: tooling_tab.py:2428
 #, python-brace-format
 msgid "Air assist: {state}"
 msgstr "Assistance air : {state}"
 
-#: tooling_tab.py:2402
+#: tooling_tab.py:2429
 msgid "ON"
 msgstr "ON"
 
-#: tooling_tab.py:2402
+#: tooling_tab.py:2429
 msgid "OFF"
 msgstr "OFF"
 
-#: tooling_tab.py:2468
+#: tooling_tab.py:2495
 msgid "Save Speed & Power Test Legend"
 msgstr "Enregistrer la légende du test vitesse et puissance"
 
-#: tooling_tab.py:2470
+#: tooling_tab.py:2497
 msgid "Text files"
 msgstr "Fichiers texte"
 
-#: tooling_tab.py:2519
+#: tooling_tab.py:2546
 msgid "Save Speed & Power Test G-code"
 msgstr "Enregistrer le G-code du test vitesse et puissance"
 
-#: tooling_tab.py:2542
+#: tooling_tab.py:2569
 #, python-brace-format
 msgid ""
 "Wrote {n} test discs to:\n"
@@ -4984,20 +5007,20 @@ msgstr ""
 "Légende enregistrée dans :\n"
 "{l}"
 
-#: tooling_tab.py:2547
+#: tooling_tab.py:2574
 msgid "G-code Generated"
 msgstr "G-code généré"
 
-#: tooling_tab.py:2570 tooling_tab.py:2589 tooling_tab.py:2618
-#: tooling_tab.py:2637 tooling_tab.py:2675 tooling_tab.py:2746
+#: tooling_tab.py:2597 tooling_tab.py:2616 tooling_tab.py:2645
+#: tooling_tab.py:2664 tooling_tab.py:2702 tooling_tab.py:2773
 msgid "Sheet too small"
 msgstr "Feuille trop petite"
 
-#: tooling_tab.py:2574
+#: tooling_tab.py:2601
 msgid "Save Die Holder SVG"
 msgstr "Enregistrer le SVG du porte-matrice"
 
-#: tooling_tab.py:2600
+#: tooling_tab.py:2627
 #, python-brace-format
 msgid ""
 "Generated {layer_count}-layer {variant_label} die holder.\n"
@@ -5008,11 +5031,11 @@ msgstr ""
 "\n"
 "Enregistré dans : {path}"
 
-#: tooling_tab.py:2658
+#: tooling_tab.py:2685
 msgid "Save Die Holder G-code"
 msgstr "Enregistrer le G-code du porte-matrice"
 
-#: tooling_tab.py:2686
+#: tooling_tab.py:2713
 #, python-brace-format
 msgid ""
 "Generated {layer_count}-layer {variant_label} die holder G-code.\n"
@@ -5023,11 +5046,11 @@ msgstr ""
 "\n"
 "Enregistré dans : {path}"
 
-#: tooling_tab.py:2699
+#: tooling_tab.py:2726
 msgid "Save Die Organizer SVG"
 msgstr "Enregistrer le SVG du rangement de matrices"
 
-#: tooling_tab.py:2715 tooling_tab.py:2821
+#: tooling_tab.py:2742 tooling_tab.py:2848
 #, python-brace-format
 msgid ""
 "Generated {variant_label} die organizer.\n"
@@ -5038,7 +5061,7 @@ msgstr ""
 "\n"
 "Enregistré dans : {path}"
 
-#: tooling_tab.py:2747
+#: tooling_tab.py:2774
 #, python-brace-format
 msgid ""
 "The organizer plate needs a sheet at least {w} × {h} mm ({w_in} × {h_in} "
@@ -5047,14 +5070,14 @@ msgstr ""
 "La plaque du rangement nécessite une feuille d'au moins {w} × {h} mm "
 "({w_in} × {h_in} in), en hauteur, comme dessinée."
 
-#: tooling_tab.py:2782
+#: tooling_tab.py:2809
 #, python-brace-format
 msgid "The {material} kerf is negative ({kerf} mm). Check it in {where}."
 msgstr ""
 "La saignée de {material} est négative ({kerf} mm). Vérifiez-la dans "
 "{where}."
 
-#: tooling_tab.py:2784
+#: tooling_tab.py:2811
 #, python-brace-format
 msgid ""
 "The {material} kerf ({kerf} mm) is too wide for an opening of {opening} "
@@ -5064,29 +5087,29 @@ msgstr ""
 " {opening} mm dans la plaque du rangement de matrices. Vérifiez-la dans "
 "{where}."
 
-#: tooling_tab.py:2789
+#: tooling_tab.py:2816
 #, python-brace-format
 msgid "{material} has no cut speed and power set ({where})."
 msgstr "{material} n'a ni vitesse ni puissance de coupe réglées ({where})."
 
-#: tooling_tab.py:2802
+#: tooling_tab.py:2829
 msgid "Save Die Organizer G-code"
 msgstr "Enregistrer le G-code du rangement de matrices"
 
-#: tooling_tab.py:2862
+#: tooling_tab.py:2889
 #, python-brace-format
 msgid "Could not find bundled STL: {path}"
 msgstr "Impossible de trouver le STL fourni : {path}"
 
-#: tooling_tab.py:2866
+#: tooling_tab.py:2893
 msgid "Save Pad Press Spacer STL"
 msgstr "Enregistrer le STL de cale"
 
-#: tooling_tab.py:2868 tooling_tab.py:3123
+#: tooling_tab.py:2895 tooling_tab.py:3150
 msgid "STL files"
 msgstr "Fichiers STL"
 
-#: tooling_tab.py:2878
+#: tooling_tab.py:2905
 #, python-brace-format
 msgid ""
 "Saved {filename} to:\n"
@@ -5097,53 +5120,53 @@ msgstr ""
 "\n"
 "{path}"
 
-#: tooling_tab.py:2896
+#: tooling_tab.py:2923
 msgid "Enter the tonehole ID and the percentage as numbers."
 msgstr ""
 "Saisissez le diamètre intérieur du trou et le pourcentage sous forme de "
 "nombres."
 
-#: tooling_tab.py:2898
+#: tooling_tab.py:2925
 #, python-brace-format
 msgid "Tonehole ID must be more than 0 and at most {max} mm."
 msgstr "Le diamètre intérieur du trou doit être supérieur à 0 et au plus {max} mm."
 
-#: tooling_tab.py:2901
+#: tooling_tab.py:2928
 #, python-brace-format
 msgid "The percentage must be more than 0 and at most {max}."
 msgstr "Le pourcentage doit être supérieur à 0 et au plus {max}."
 
-#: tooling_tab.py:2924
+#: tooling_tab.py:2951
 #, python-brace-format
 msgid "Widest point {w} mm, inner edge radius {r} mm"
 msgstr "Point le plus large {w} mm, rayon du bord intérieur {r} mm"
 
-#: tooling_tab.py:2927
+#: tooling_tab.py:2954
 #, python-brace-format
 msgid "Open area left {pct}%, same as a {d} mm round hole"
 msgstr "Surface ouverte restante {pct} %, comme un trou rond de {d} mm"
 
-#: tooling_tab.py:2936
+#: tooling_tab.py:2963
 #, python-brace-format
 msgid "Quantity must be a whole number from 1 to {max}."
 msgstr "La quantité doit être un nombre entier de 1 à {max}."
 
-#: tooling_tab.py:2976
+#: tooling_tab.py:3003
 msgid "The list is empty, so Generate makes the crescent above."
 msgstr "La liste est vide : la génération produit le croissant ci-dessus."
 
-#: tooling_tab.py:2979
+#: tooling_tab.py:3006
 #, python-brace-format
 msgid "Generate makes the list: {n} crescent."
 msgid_plural "Generate makes the list: {n} crescents."
 msgstr[0] "La génération produit la liste : {n} croissant."
 msgstr[1] "La génération produit la liste : {n} croissants."
 
-#: tooling_tab.py:2982
+#: tooling_tab.py:3009
 msgid "The SVG engraves each one's list number on the scrap beside it."
 msgstr "Le SVG grave le numéro de liste de chacun sur la chute, à côté."
 
-#: tooling_tab.py:3020
+#: tooling_tab.py:3047
 #, python-brace-format
 msgid ""
 "The opening between this crescent's horns ({gap} mm) is narrower than the"
@@ -5155,7 +5178,7 @@ msgstr ""
 "découper. Utilisez un pourcentage plus faible ou un bord intérieur plus "
 "plat."
 
-#: tooling_tab.py:3025
+#: tooling_tab.py:3052
 #, python-brace-format
 msgid ""
 "The {material} kerf ({kerf} mm) is too large for this crescent. Check it "
@@ -5164,11 +5187,11 @@ msgstr ""
 "La saignée de {material} ({kerf} mm) est trop grande pour ce croissant. "
 "Vérifiez-la dans {where}."
 
-#: tooling_tab.py:3046 tooling_tab.py:3121
+#: tooling_tab.py:3073 tooling_tab.py:3148
 msgid "Save Tonehole Crescent"
 msgstr "Enregistrer le croissant de trou"
 
-#: tooling_tab.py:3111
+#: tooling_tab.py:3138
 #, python-brace-format
 msgid "Print thickness must be more than 0 and at most {max} mm."
 msgstr "L'épaisseur d'impression doit être supérieure à 0 et au plus {max} mm."

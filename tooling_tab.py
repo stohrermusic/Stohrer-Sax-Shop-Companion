@@ -7,6 +7,7 @@ Provides die insert and die holder generation for laser-cutting acrylic tooling.
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 import logging
+import math
 import os
 import sys
 import tempfile
@@ -14,6 +15,7 @@ import webbrowser
 from collections import Counter
 
 from svg_engine import (
+    get_disc_diameter,
     _nest_discs, try_nest_partial, can_all_pads_fit,
     generate_die_svg, generate_die_svg_from_placed,
     generate_holder_svg, generate_kerf_test_svg, check_holder_sheet,
@@ -932,11 +934,33 @@ class ToolingTabMixin:
         self.die_size_entry.delete("1.0", tk.END)
         self.die_size_entry.insert("1.0", range_text)
 
-    def _parse_die_sizes(self):
-        """Parse die size input text into a sorted list of float sizes."""
+    def _die_sizes_to_make(self):
+        """The Die Inserts list as sizes, or None once what is wrong with it has been shown: nothing
+        in it, a size no ring can have, or an entry that cannot be read (left out only on a yes)."""
+        rejected = []
+        sizes = self._parse_die_sizes(rejected)
+        impossible = [s for s in sizes if not 0 < s < get_disc_diameter(s, 'die_ring', self.settings)]
+        if impossible:
+            messagebox.showerror(_("Error"), _("A die insert cannot be made for {size} mm.").format(size=f"{impossible[0]:g}"))
+            return None
+        if not sizes:
+            messagebox.showerror(_("Error"), _("No valid die sizes entered."))
+            return None
+        if rejected and not messagebox.askyesno(
+                _("Some sizes skipped"),
+                _("These sizes couldn't be read and won't be cut:\n\n{sizes}\n\nContinue without them?").format(
+                    sizes="\n".join(f"  • {part}" for part in rejected[:10]))):
+            return None
+        return sizes
+
+    def _parse_die_sizes(self, rejected=None):
+        """Parse die size input text into a sorted list of float sizes. What cannot be read goes
+        into `rejected`, when a list is given."""
         text = self.die_size_entry.get("1.0", tk.END).strip()
         if not text:
             return []
+        if rejected is None:
+            rejected = []
 
         try:
             step = float(self.die_step_var.get())
@@ -956,7 +980,10 @@ class ToolingTabMixin:
                 try:
                     lo = float(parts[0].strip())
                     hi = float(parts[1].strip())
+                    if not (math.isfinite(lo) and math.isfinite(hi)):
+                        raise ValueError(part)
                 except ValueError:
+                    rejected.append(part)
                     continue
                 if lo > hi:
                     lo, hi = hi, lo
@@ -966,9 +993,12 @@ class ToolingTabMixin:
                     current += step
             else:
                 try:
-                    sizes.add(float(part))
+                    size = float(part)
+                    if not math.isfinite(size):
+                        raise ValueError(part)
+                    sizes.add(size)
                 except ValueError:
-                    continue
+                    rejected.append(part)
 
         return sorted(sizes)
 
@@ -1169,9 +1199,8 @@ class ToolingTabMixin:
             return
 
         try:
-            sizes = self._parse_die_sizes()
-            if not sizes:
-                messagebox.showerror(_("Error"), _("No valid die sizes entered."))
+            sizes = self._die_sizes_to_make()
+            if sizes is None:
                 return
 
             width_mm, height_mm = self._get_die_sheet_mm()
@@ -1214,9 +1243,8 @@ class ToolingTabMixin:
         settings), or None once the error has been shown. Generate G-code
         and Frame & Cut both start here, so they refuse the same input in
         the same words."""
-        sizes = self._parse_die_sizes()
-        if not sizes:
-            messagebox.showerror(_("Error"), _("No valid die sizes entered."))
+        sizes = self._die_sizes_to_make()
+        if sizes is None:
             return None
 
         width_mm, height_mm = self._get_die_sheet_mm()
@@ -1549,9 +1577,8 @@ class ToolingTabMixin:
 
         if not self.tooling_scrap_session['active']:
             # Starting new session
-            sizes = self._parse_die_sizes()
-            if not sizes:
-                messagebox.showerror(_("Error"), _("No valid die sizes entered."))
+            sizes = self._die_sizes_to_make()
+            if sizes is None:
                 return None
             pads = self._sizes_to_pads(sizes)
 

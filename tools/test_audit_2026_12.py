@@ -606,6 +606,36 @@ def a_center_hole_bigger_than_the_pad_is_refused():
         app.hole_var.set("No center holes")
 
 
+def die_sizes_that_cannot_be_read_or_made_are_said():
+    die_sheet_300_mm()
+    folder = tempfile.mkdtemp(dir=TMP)
+    path = os.path.join(folder, "dies.svg")
+
+    def run(text, generate):
+        app.die_scrap_var.set(False)
+        app.die_size_entry.delete("1.0", "end")
+        app.die_size_entry.insert("1.0", text)
+        if os.path.exists(path):
+            os.remove(path)
+        with standing_in(filedialog, "asksaveasfilename", lambda **k: path):
+            generate()
+        shown = boxes()
+        guard.shown.clear()
+        return shown, os.path.exists(path)
+    for generate in (app._on_generate_die_svg, app._on_generate_die_gcode):
+        for text in ("18mm, 20", "10-12-14, 20", "nan, 20", "1-inf, 20"):
+            guard.expect("Some sizes skipped", answer=False)
+            shown, made = run(text, generate)
+            assert shown == ["Some sizes skipped"] and not made, (text, shown, made)
+        guard.expect("Some sizes skipped", answer=True)
+        shown, made = run("18mm, 20", generate)
+        assert made and shown == ["Some sizes skipped", "Done"], (shown, made)
+        for text in ("75", "0", "18, 70"):
+            shown, made = run(text, generate)
+            assert shown == ["Error"] and not made, (text, shown, made)
+        assert run("18, 19.5-20.5, 42", generate) == (["Done"], True)                       # an ordinary list
+
+
 def main():
     global root, app
     try:
@@ -662,6 +692,8 @@ def main():
           an_svg_scrap_after_frame_and_cut_asks_for_its_folder)
     check('Pad Maker: a center hole bigger than the pad is refused (it was cut, with no pad left)',
           a_center_hole_bigger_than_the_pad_is_refused)
+    check('Die Inserts: a size that cannot be read or made is said (18mm was left out silently, 75 cut a hole larger than its ring)',
+          die_sizes_that_cannot_be_read_or_made_are_said)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
