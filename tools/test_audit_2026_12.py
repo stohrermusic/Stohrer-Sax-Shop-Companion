@@ -779,6 +779,42 @@ def a_pad_preset_named_load_can_be_deleted():
     config.save_presets(app.pad_presets, config.PAD_PRESET_FILE)
 
 
+class Question(tk.Toplevel):
+    """Stands in for a window opened from another: takes the grab, and is closed with this answer."""
+    answer = None
+
+    def __init__(self, parent, *a, **k):
+        super().__init__(parent)
+        self.update()
+        self.grab_set()
+        self.result = type(self).answer
+        self.destroy()
+
+
+def the_main_window_stays_out_of_reach():
+    w = open_gcode_settings()
+    w.gcode_presets["felt"] = {"Mine": w._capture_material_to_dict("felt")}
+    w._refresh_gcode_preset_combo("felt", select="Mine")
+    w.top.update()
+    assert root.grab_current() == w.top
+    with standing_in(ui_dialogs, "SaveSizingPresetDialog", Question):
+        for Question.answer in (None, {"name": "Second"}):
+            w._on_save_gcode_preset("felt")
+            assert root.grab_current() == w.top, "Save as preset let the main window go"
+    for answer in (None, "Third"):
+        with standing_in(simpledialog, "askstring", lambda *a, **k: (Question(w.top), answer)[1]):
+            w._on_rename_gcode_preset("felt")
+        assert root.grab_current() == w.top, "Rename let the main window go"
+    w.top.destroy()
+    position = tk.Toplevel(root)                                                        # the laser's position window
+    position.update()
+    position.grab_set()
+    with standing_in(ui_dialogs, "LidClosedDialog", Question):
+        Question.answer = False
+        assert ui_dialogs.FalconRunDialog._remind_lid_closed(position) is False
+    assert root.grab_current() == position, "No on the lid question let the main window go"
+
+
 def main():
     global root, app
     try:
@@ -849,6 +885,8 @@ def main():
           the_center_button_says_ctr_at_start_when_it_is)
     check('Pad presets: one whose name starts with Load can be deleted (it only said to load a set)',
           a_pad_preset_named_load_can_be_deleted)
+    check('G-code Settings and the lid question: the main window stays out of reach after Save, Rename or No (it came back to life)',
+          the_main_window_stays_out_of_reach)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

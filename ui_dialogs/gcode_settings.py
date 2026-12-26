@@ -799,6 +799,7 @@ class GcodeSettingsWindow:
             title=_("Save {label} Preset").format(label=mat_label),
             intro=_("Save the current {label} fields as a preset.").format(label=mat_label),
         )
+        self._take_input_back()
         result = dlg.result
         if result is None:
             return
@@ -818,6 +819,12 @@ class GcodeSettingsWindow:
         self._set_material_baseline(mat_key)
         self._refresh_gcode_preset_combo(mat_key, select=target)
 
+    def _take_input_back(self):
+        """After a window opened from this one: closing it lets the grab go, and the main window
+        behind could be used, a second G-code Settings opened over this one."""
+        if self.top.winfo_exists():
+            self.top.grab_set()
+
     def _on_rename_gcode_preset(self, mat_key):
         combo = self.preset_combos[mat_key]
         old = combo.get().strip()
@@ -833,6 +840,7 @@ class GcodeSettingsWindow:
             initialvalue=old,
             parent=self.top,
         )
+        self._take_input_back()
         if new is None:
             return
         new = new.strip()

@@ -3737,6 +3737,8 @@ class FalconRunDialog(tk.Toplevel):
         """
         dlg = _pkg.LidClosedDialog(self, _("Lid Closed?"), _("Is the lid closed?"),
                               _("Yes, Start Frame"), _("No, Cancel"))
+        if self.winfo_exists():
+            self.grab_set()         # the question's own went with it; on a No this window stays
         return bool(dlg.result)
 
     def _on_cut_clicked(self):
