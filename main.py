@@ -1447,6 +1447,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
 
         # Center button label shows its internal state (off/ctr)
         center_btn = self._edge_bias_buttons.get("center")
+        if active in ("off", "center"):             # at start too, where nothing has been pressed yet
+            self._last_center_mode = active
         if center_btn:
             last_center = getattr(self, '_last_center_mode', 'off')
             center_btn.configure(text=_("off") if last_center == "off" else _("ctr"))

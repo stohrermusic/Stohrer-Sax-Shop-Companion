@@ -746,6 +746,22 @@ def only_tone_presets_are_imported_as_such():
         app._toner_presets.update(keep)
 
 
+def the_center_button_says_ctr_at_start_when_it_is():
+    keep = app.edge_bias_var.get()
+    if hasattr(app, "_last_center_mode"):                                               # as when the program has just started
+        del app._last_center_mode
+    try:
+        app.edge_bias_var.set("center")
+        app._update_edge_bias_display()
+        assert app._edge_bias_buttons["center"].cget("text") == "ctr", app._edge_bias_buttons["center"].cget("text")
+        app._set_edge_bias("nw")
+        assert app._edge_bias_buttons["center"].cget("text") == "ctr"                    # a direction leaves the label
+        app._set_edge_bias("off")
+        assert app._edge_bias_buttons["center"].cget("text") == "off"
+    finally:
+        app._set_edge_bias(keep)
+
+
 def main():
     global root, app
     try:
@@ -812,6 +828,8 @@ def main():
           a_height_with_a_comma_is_converted_too)
     check('Import presets: a whole-library file gives its presets and a file with none is refused (a blank preset was added)',
           a_whole_library_file_imports_its_presets)
+    check('Edge Bias: the center button reads ctr after a restart when center is what is set (it read off)',
+          the_center_button_says_ctr_at_start_when_it_is)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
