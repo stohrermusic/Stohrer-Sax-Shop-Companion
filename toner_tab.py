@@ -3156,9 +3156,8 @@ class TonerTabMixin:
             save_tone_presets(self._toner_presets, TONER_DATA_FILE)
             if (self._toner_active_library == lib_name and
                     self._toner_active_preset == preset_name):
-                self._toner_active_library = None
-                self._toner_active_preset = None
-                self._toner_active_session = None
+                self._toner_unload_preset()
+            self._toner_chart_changed()             # it may have been in a comparison too
             self._toner_refresh_preset_list()
             self._preset_info_text.configure(state="normal")
             self._preset_info_text.delete("1.0", tk.END)

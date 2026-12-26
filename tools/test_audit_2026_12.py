@@ -12,6 +12,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import tkinter as tk
 import traceback
 from tkinter import filedialog, simpledialog, ttk
@@ -815,6 +816,31 @@ def the_main_window_stays_out_of_reach():
     assert root.grab_current() == position, "No on the lid question let the main window go"
 
 
+def deleting_the_loaded_preset_unloads_it():
+    fresh_analyzer(Conn=tone_preset(sessions=[{"date": "2026-12-01 10:00:00", "horn_type": "Alto", "captures": [capture()]}]))
+    app.notebook.select(app.toner_tab_frame)            # the chart is drawn while it is on the page
+    root.update()
+    app._toner_load_preset("My Presets", "Conn")
+    app._toner_draw_chart()
+
+    def texts():
+        c = app._toner_chart_canvas
+        return [c.itemcget(i, "text") for i in c.find_all() if c.type(i) == "text"]
+    assert app._toner_preset_label.cget("text") == "Conn" and "Conn" in texts(), texts()
+    app._toner_open_preset_dialog()
+    app._preset_listbox.selection_set(0)
+    app._toner_on_preset_selected()
+    guard.expect("Delete Preset", answer=True)
+    app._toner_delete_preset()
+    assert app._toner_preset_label.cget("text") == "no preset", app._toner_preset_label.cget("text")
+    deadline = time.monotonic() + 5
+    while "Conn" in texts() and time.monotonic() < deadline:
+        root.update()
+        time.sleep(0.02)
+    assert "Conn" not in texts(), "the chart still shows the deleted preset"
+    app.notebook.select(0)
+
+
 def main():
     global root, app
     try:
@@ -853,6 +879,8 @@ def main():
               an_import_is_what_the_program_goes_on_with)
         check('Analyzer: Import presets refuses a file with no tone preset in it (its contents were added as presets)',
               only_tone_presets_are_imported_as_such)
+        check('Analyzer: deleting the loaded preset takes it off the chart and the strip (both went on showing it)',
+              deleting_the_loaded_preset_unloads_it)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     check('Tooling: a refused G-code export leaves the file it was to replace alone (it deleted it)',
