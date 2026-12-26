@@ -568,6 +568,22 @@ def a_file_name_with_a_colon_or_slash_still_gives_the_file():
         assert asked and not set(asked[0]) & set("/" if sys.platform != "win32" else '<>:"/\\|?*'), (name, asked, guard.shown)
 
 
+def an_svg_scrap_after_frame_and_cut_asks_for_its_folder():
+    folder = pad_job(pads="18.0 x 3")
+    app.scrap_mode_var.set(True)
+    here = files_in(os.getcwd())
+    try:
+        app._start_scrap_session([{"size": 18.0, "qty": 3}], "felt", "", 0)      # as Frame & Cut starts one: no folder
+        with standing_in(filedialog, "askdirectory", lambda **k: folder):
+            app.on_generate_svg()
+        assert not boxes("showerror"), guard.shown
+        assert files_in(os.getcwd()).keys() == here.keys(), "the scrap's file went into the program's own folder"
+        assert list(files_in(folder)) == ["job_felt_scrap1.svg"], (files_in(folder), guard.shown)
+    finally:
+        app._clear_scrap_session()
+        app.scrap_mode_var.set(False)
+
+
 def main():
     global root, app
     try:
@@ -620,6 +636,8 @@ def main():
           a_job_with_such_numbers_writes_no_file)
     check('Pad Maker and Tooling: a file name with a colon or a slash still gives the file (it gave an empty one, or an error)',
           a_file_name_with_a_colon_or_slash_still_gives_the_file)
+    check('Scrap Mode: Generate SVG in a session Frame & Cut began asks for a folder (Something went wrong, or a stray file)',
+          an_svg_scrap_after_frame_and_cut_asks_for_its_folder)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

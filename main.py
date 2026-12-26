@@ -2380,6 +2380,15 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                         _("Current session is for {material}.\n"
                         "Clear session to switch materials.").format(material=self.scrap_session['material']))
                     return
+                # A session started by Frame & Cut has no folder yet (as in _scrap_begin_partial)
+                if not self.scrap_session.get('save_dir'):
+                    save_dir = filedialog.askdirectory(
+                        title=_("Select Folder to Save SVGs"),
+                        initialdir=self.settings.get("last_output_dir", ""))
+                    if not save_dir:
+                        return
+                    self.settings["last_output_dir"] = save_dir
+                    self.scrap_session['save_dir'] = save_dir
                 hole_dia = self.scrap_session['hole_dia']
 
             # The box is live: nest what it says now, minus what's already cut.
