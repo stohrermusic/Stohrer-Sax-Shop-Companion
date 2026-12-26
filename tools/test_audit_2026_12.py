@@ -285,6 +285,17 @@ def the_analyzer_settings_keep_the_microphone_picked():
     with_two_microphones(app._toner_open_settings, "Analyzer Settings", use)
 
 
+def the_tuner_settings_show_the_microphone_in_use():
+    import gc
+
+    def use(dlg):
+        gc.collect()
+        root.update()
+        shown = [w.get() for w in walk(dlg) if isinstance(w, ttk.Combobox)]
+        assert "USB Audio" in shown, shown
+    with_two_microphones(app._tuner_open_settings, "Tuner Settings", use)
+
+
 def main():
     global root, app
     try:
@@ -317,6 +328,8 @@ def main():
               accents_reach_the_exported_picture)
         check('Analyzer Settings: the microphone picked stays picked while another field is edited',
               the_analyzer_settings_keep_the_microphone_picked)
+        check('Tuner Settings: the Input Device box shows the microphone in use (it was always blank)',
+              the_tuner_settings_show_the_microphone_in_use)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     print("=" * 60)
