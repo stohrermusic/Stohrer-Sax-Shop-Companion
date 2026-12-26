@@ -292,6 +292,26 @@ def main_test():
     check("A pass that ends while Stop? is on screen waits for the answer: yes never cuts, no goes on",
           the_question_and_the_pass_that_ends_under_it)
 
+    def a_nudge_during_the_cut_is_not_sent():
+        # 2026-12-26: Grbl refuses a jog while a job runs (error:8), and the refusal ended the
+        # cut. Between and during framing passes, on the position step and after the cut the
+        # arrows still go out.
+        class StepVar:
+            def get(self):
+                return 5.0
+        for loop, jog_only, finished, goes in ((False, False, False, False), (True, False, False, True),
+                                               (False, True, True, True), (False, False, True, True)):
+            sender = FakeSender(streaming=not finished)
+            sender.jogs = []
+            sender.jog = lambda **k: sender.jogs.append(k) or True
+            d, _queue = make_framing_dialog(sender)
+            d._loop, d._is_jog_only_mode, d._finished = loop, jog_only, finished
+            d._jog_step_var = StepVar()
+            d._on_jog_clicked(1, 0)
+            assert bool(sender.jogs) is goes, (loop, jog_only, finished, sender.jogs)
+    check("A nudge arrow during the cut sends nothing (it used to end the job half cut); framing is unchanged",
+          a_nudge_during_the_cut_is_not_sent)
+
     def home_uses_the_same_stop():
         src = inspect.getsource(FalconRunDialog._on_home_clicked)
         assert "self._stop_stream()" in src and "self._sender.stop()" not in src, \

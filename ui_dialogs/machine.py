@@ -3758,10 +3758,12 @@ class FalconRunDialog(tk.Toplevel):
 
     def _on_jog_clicked(self, dx_sign, dy_sign):
         """Send a relative jog via Grbl's ``$J=`` real-time command.
-        Works during streaming — Grbl handles jog requests outside
-        the planner queue. Useful for nudging the head while a
-        framing pass is running so the user can fine-tune alignment.
+        For the framing steps, to fine-tune alignment. Not during the
+        cut: Grbl takes a jog only while idle, answers one in a running
+        job with error:8, and that ended the job with the piece half cut.
         """
+        if not (self._finished or self._loop or self._is_jog_only_mode):
+            return
         try:
             step = float(self._jog_step_var.get())
         except Exception:
