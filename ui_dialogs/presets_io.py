@@ -308,11 +308,12 @@ class ImportPresetsWindow(tk.Toplevel):
                         new_name = new_name.split("] ", 1)[1]
                     except Exception:
                         pass 
+                wanted = new_name
                         
                 while new_name in self.local_presets_lib:
                     new_name += "*"
                 
-                if new_name != name:
+                if new_name != wanted:              # not for the export's own "[library] " in front
                     renamed_count += 1
                 
                 self.local_presets_lib[new_name] = preset_data

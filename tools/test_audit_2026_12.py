@@ -916,6 +916,24 @@ def capture_stays_on_the_page_with_a_preset_loaded():
     assert after == before, f"the window stayed at {after}, it was {before}"
 
 
+def an_import_counts_only_real_conflicts():
+    keep = {k: dict(v) for k, v in app.pad_presets.items()}
+    try:
+        app.pad_presets.clear()
+        file = {"[Horns] Alto": {"pads": "18.0 x 2", "notes": ""}, "[Horns] Tenor": {"pads": "20.0 x 2", "notes": ""}}
+        for renamed in (0, 2):                          # as the program exports them; then once more over themselves
+            import_file(app.on_import_pad_presets, file)
+            said = [args[-1] for args in guard.shown if args[1] == "Import Successful"]
+            assert said and f"Renamed due to conflicts: {renamed} " in said[0], (renamed, said)
+            guard.shown.clear()
+        assert sorted(app.pad_presets["My Presets"]) == ["Alto", "Alto*", "Tenor", "Tenor*"]
+    finally:
+        app.pad_presets.clear()
+        app.pad_presets.update(keep)
+        config.save_presets(app.pad_presets, config.PAD_PRESET_FILE)
+        app.update_pad_library_dropdown()
+
+
 def main():
     global root, app
     try:
@@ -996,6 +1014,8 @@ def main():
           the_main_window_stays_out_of_reach)
     check("Import Settings from Folder: a damaged file does not replace the user's good one (the library was lost)",
           a_damaged_file_does_not_replace_the_users_library)
+    check('Import presets: only real conflicts are counted as renamed (every preset of an export was)',
+          an_import_counts_only_real_conflicts)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
