@@ -3125,6 +3125,9 @@ class TonerTabMixin:
                 return
 
             data = self._toner_collect_preset_data(fields, notes_text)
+            for key in data:                        # a field Settings hides is copied, not emptied
+                if key in source and key not in fields and key not in ('notes', 'created', 'sessions', 'key_heights'):
+                    data[key] = source[key]
             if is_sandbox:
                 data['sandbox'] = True
             self._toner_presets[lib][name] = data

@@ -841,6 +841,32 @@ def deleting_the_loaded_preset_unloads_it():
     app.notebook.select(0)
 
 
+def a_mutated_preset_keeps_the_fields_settings_hides():
+    source = tone_preset(serial="12345", reed="Java 3", ligature="Rovner", room="shop", mic_position="bell", preamp="Focusrite",
+                         notes="n", key_heights=None)
+    fresh_analyzer(Conn=source)
+    keep = app.settings.get("visible_preset_fields")
+    app.settings["visible_preset_fields"] = {k: False for k in ("serial", "reed", "ligature", "room", "mic_position", "preamp", "notes")}
+    try:
+        app._toner_open_preset_dialog()
+        rows = app._preset_listbox.get(0, "end")
+        app._preset_listbox.selection_set(next(i for i, text in enumerate(rows) if "Conn" in text))
+        app._toner_on_preset_selected()
+        app._toner_mutate_preset()
+        dlg = window("Mutate Preset")
+        entries = [w for w in walk(dlg) if w.winfo_class() == "Entry"]
+        next(w for w in entries if not w.get()).insert(0, "Conn other mouthpiece")
+        next(w for w in entries if w.get() == "S80").delete(0, "end")
+        next(w for w in entries if not w.get()).insert(0, "Link 6")
+        button(dlg, "Save as New").invoke()
+        made = app._toner_presets["My Presets"]["Conn other mouthpiece"]
+        assert made["mouthpiece"] == "Link 6" and made["sessions"] == []
+        lost = [k for k in ("serial", "reed", "ligature", "room", "mic_position", "preamp") if made[k] != source[k]]
+        assert not lost, f"lost: {lost}"
+    finally:
+        app.settings["visible_preset_fields"] = keep if keep is not None else dict(config.DEFAULT_SETTINGS["visible_preset_fields"])
+
+
 def main():
     global root, app
     try:
@@ -881,6 +907,8 @@ def main():
               only_tone_presets_are_imported_as_such)
         check('Analyzer: deleting the loaded preset takes it off the chart and the strip (both went on showing it)',
               deleting_the_loaded_preset_unloads_it)
+        check('Analyzer: Mutate copies the fields Settings hides too (serial, reed, room and the rest came out empty)',
+              a_mutated_preset_keeps_the_fields_settings_hides)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     check('Tooling: a refused G-code export leaves the file it was to replace alone (it deleted it)',
