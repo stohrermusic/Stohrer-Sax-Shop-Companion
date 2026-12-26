@@ -1088,6 +1088,41 @@ def the_user_is_told_which_file_is_damaged():
     assert ".corrupt.bak" not in guard.shown[0][2], guard.shown
 
 
+def the_kerf_steps_give_the_number_the_program_needs():
+    import copy
+    import re
+    from gcode_engine import generate_gcode_from_placed, generate_kerf_test_gcode
+    s = copy.deepcopy(config.DEFAULT_SETTINGS)
+    path = os.path.join(tempfile.mkdtemp(dir=TMP), "cut.gcode")
+
+    def circles():
+        """The diameters of the round cuts in the file, smallest first."""
+        found = []
+        with open(path) as f:
+            for stroke in re.split(r"^G0 .*$", f.read().split("; return to origin")[0], flags=re.M):
+                pts = [(float(x), float(y)) for x, y in re.findall(r"^G1 X(-?[\d.]+)Y(-?[\d.]+)", stroke, re.M)]
+                wide, tall = (max(v) - min(v) if v else 0 for v in (list(p[0] for p in pts), list(p[1] for p in pts)))
+                if len(pts) > 30 and abs(wide - tall) < 0.05:
+                    found.append(round(wide, 2))
+        return sorted(found)
+    beam = 0.4                                              # what this laser burns away
+    generate_kerf_test_gcode("Felt", path, s, 600, 65, 2000, 20)
+    assert circles() == [10.0, 20.0, 30.0], circles()       # the test is cut on the line itself
+    hole, disc = 30 + beam, 30 - beam
+    kerf = (hole - disc) / 2                                # as the steps say
+    s["gcode_settings"]["felt"]["kerf_width"] = kerf
+    generate_gcode_from_placed([(30.0, 40, 40, (30.0 - s["felt_offset"]) / 2)], "felt", 80, 80, path, 3.5, s)
+    small, big = circles()
+    want = 30.0 - s["felt_offset"]
+    assert abs(big - beam - want) < 0.02 and abs(small + beam - 3.5) < 0.02, (big - beam, want, small + beam)
+
+    app.settings["seen_kerf_test_tutorial"] = False
+    app._show_kerf_instructions("Felt")
+    said = [str(w.cget("text")) for w in walk(window("Kerf Test — Felt")) if w.winfo_class() == "Label"]
+    assert any("÷ 2" in t and "hole ID" in t for t in said), said
+    assert not any("full kerf" in t for t in said), said
+
+
 def main():
     global root, app
     try:
@@ -1182,6 +1217,8 @@ def main():
           a_damaged_preset_file_is_kept_and_named)
     check('Damaged preset files: one message at launch names them (none without damage)',
           the_user_is_told_which_file_is_damaged)
+    check('Kerf Test: the steps give the kerf the program needs, (hole - disc) / 2, so a disc comes out at size',
+          the_kerf_steps_give_the_number_the_program_needs)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

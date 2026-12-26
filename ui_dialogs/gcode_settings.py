@@ -487,11 +487,10 @@ class GcodeSettingsWindow:
         kerf_unit = tk.Label(frame, text=_("mm"), bg=DIALOG_BG)
         kerf_unit.grid(row=kerf_row, column=2, sticky="w", padx=5, pady=(8, 2))
         add_tooltips(
-            _("Full kerf width measured from a calibration cut on this "
-            "material (hole ID minus disc OD). The app splits this in half "
-            "automatically — outer cuts expand by half-kerf, hole "
-            "cuts shrink by half-kerf. Note: LightBurn asks for half-kerf; "
-            "this dialog wants the full measured width."),
+            _("The width the beam removes. From the Kerf Test: (hole diameter "
+            "− disc diameter) ÷ 2. The app moves every cut by half of it, "
+            "discs outward and holes inward. LightBurn asks for half of this "
+            "number."),
             kerf_lbl, kerf_entry, kerf_unit,
         )
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SaxShopCompanion VERSION\n"
 "Report-Msgid-Bugs-To: stohrermusic@gmail.com\n"
-"POT-Creation-Date: 2026-12-26 12:08-0500\n"
+"POT-Creation-Date: 2026-12-26 12:12-0500\n"
 "PO-Revision-Date: 2026-05-13 11:58-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -200,8 +200,8 @@ msgstr "Unités :"
 #: library_features.py:270 toner_tab.py:2981 tooling_tab.py:226
 #: tooling_tab.py:258 tooling_tab.py:352 tooling_tab.py:446 tooling_tab.py:568
 #: tooling_tab.py:652 tooling_tab.py:798 ui_dialogs/gcode_settings.py:487
-#: ui_dialogs/gcode_settings.py:533 ui_dialogs/gcode_settings.py:546
-#: ui_dialogs/gcode_settings.py:571 ui_dialogs/sizing.py:819
+#: ui_dialogs/gcode_settings.py:532 ui_dialogs/gcode_settings.py:545
+#: ui_dialogs/gcode_settings.py:570 ui_dialogs/sizing.py:819
 #: ui_dialogs/sizing.py:875 ui_dialogs/sizing.py:942 ui_dialogs/sizing.py:980
 #: ui_dialogs/sizing.py:1059 ui_dialogs/sizing.py:1413
 #: ui_dialogs/sizing.py:2288
@@ -920,7 +920,7 @@ msgid "Inset must be a number 0-50."
 msgstr "La marge doit être un nombre entre 0 et 50."
 
 #: machine_control.py:1082 toner_tab.py:2691 toner_tab.py:3025
-#: toner_tab.py:3466 ui_dialogs/gcode_settings.py:607
+#: toner_tab.py:3466 ui_dialogs/gcode_settings.py:606
 #: ui_dialogs/presets_io.py:34 ui_dialogs/presets_io.py:544
 #: ui_dialogs/sizing.py:2751 ui_dialogs/sizing.py:2879
 msgid "Save"
@@ -975,11 +975,11 @@ msgstr ""
 #: tooling_tab.py:2762 tooling_tab.py:2765 tooling_tab.py:2791
 #: tooling_tab.py:2800 tooling_tab.py:2982 tooling_tab.py:3056
 #: tooling_tab.py:3059 tooling_tab.py:3068 tooling_tab.py:3106
-#: tooling_tab.py:3141 ui_dialogs/gcode_settings.py:912
-#: ui_dialogs/gcode_settings.py:990 ui_dialogs/gcode_settings.py:1005
-#: ui_dialogs/gcode_settings.py:1016 ui_dialogs/gcode_settings.py:1036
-#: ui_dialogs/gcode_settings.py:1045 ui_dialogs/gcode_settings.py:1068
-#: ui_dialogs/gcode_settings.py:1080
+#: tooling_tab.py:3141 ui_dialogs/gcode_settings.py:911
+#: ui_dialogs/gcode_settings.py:989 ui_dialogs/gcode_settings.py:1004
+#: ui_dialogs/gcode_settings.py:1015 ui_dialogs/gcode_settings.py:1035
+#: ui_dialogs/gcode_settings.py:1044 ui_dialogs/gcode_settings.py:1067
+#: ui_dialogs/gcode_settings.py:1079
 msgid "Invalid Input"
 msgstr "Saisie invalide"
 
@@ -1261,8 +1261,8 @@ msgstr "Enregistrer comme préréglage"
 msgid "View Notes"
 msgstr "Voir les notes"
 
-#: main.py:1004 main.py:2752 toner_tab.py:3153 ui_dialogs/gcode_settings.py:874
-#: ui_dialogs/gcode_settings.py:880 ui_dialogs/gcode_settings.py:886
+#: main.py:1004 main.py:2752 toner_tab.py:3153 ui_dialogs/gcode_settings.py:873
+#: ui_dialogs/gcode_settings.py:879 ui_dialogs/gcode_settings.py:885
 #: ui_dialogs/sizing.py:2120 ui_dialogs/sizing.py:2124
 #: ui_dialogs/sizing.py:2130
 msgid "Delete Preset"
@@ -2880,7 +2880,7 @@ msgstr ""
 msgid "Saved {path}"
 msgstr "Enregistré : {path}"
 
-#: toner_tab.py:2426 ui_dialogs/gcode_settings.py:604 ui_dialogs/sizing.py:1170
+#: toner_tab.py:2426 ui_dialogs/gcode_settings.py:603 ui_dialogs/sizing.py:1170
 msgid "Load"
 msgstr "Charger"
 
@@ -2904,7 +2904,7 @@ msgstr "Nouveau préréglage…"
 msgid "Mutate..."
 msgstr "Dériver…"
 
-#: toner_tab.py:2437 toner_tab.py:2628 ui_dialogs/gcode_settings.py:610
+#: toner_tab.py:2437 toner_tab.py:2628 ui_dialogs/gcode_settings.py:609
 #: ui_dialogs/sizing.py:1186
 msgid "Rename"
 msgstr "Renommer"
@@ -2913,7 +2913,7 @@ msgstr "Renommer"
 msgid "Edit Notes..."
 msgstr "Modifier les notes…"
 
-#: toner_tab.py:2439 ui_dialogs/gcode_settings.py:613 ui_dialogs/sizing.py:420
+#: toner_tab.py:2439 ui_dialogs/gcode_settings.py:612 ui_dialogs/sizing.py:420
 #: ui_dialogs/sizing.py:623 ui_dialogs/sizing.py:726 ui_dialogs/sizing.py:893
 #: ui_dialogs/sizing.py:1188
 msgid "Delete"
@@ -2949,9 +2949,9 @@ msgstr "Session {date}"
 msgid "{n} selected"
 msgstr "{n} sélectionnés"
 
-#: toner_tab.py:2590 ui_dialogs/gcode_settings.py:836
-#: ui_dialogs/gcode_settings.py:841 ui_dialogs/gcode_settings.py:851
-#: ui_dialogs/gcode_settings.py:858 ui_dialogs/sizing.py:2085
+#: toner_tab.py:2590 ui_dialogs/gcode_settings.py:835
+#: ui_dialogs/gcode_settings.py:840 ui_dialogs/gcode_settings.py:850
+#: ui_dialogs/gcode_settings.py:857 ui_dialogs/sizing.py:2085
 #: ui_dialogs/sizing.py:2088 ui_dialogs/sizing.py:2100
 #: ui_dialogs/sizing.py:2106
 msgid "Rename Preset"
@@ -4856,8 +4856,8 @@ msgstr ""
 "     du trou et le diamètre extérieur du disque au pied à coulisse"
 
 #: tooling_tab.py:1938
-msgid "4.  Kerf = hole ID − disc OD"
-msgstr "4.  Saignée = diam. int. trou − diam. ext. disque"
+msgid "4.  Kerf = (hole ID − disc OD) ÷ 2"
+msgstr "4.  Saignée = (diam. int. trou − diam. ext. disque) ÷ 2"
 
 #: tooling_tab.py:1939
 msgid "5.  Average the 3 results for best accuracy"
@@ -4866,10 +4866,10 @@ msgstr "5.  Faites la moyenne des 3 résultats pour plus de précision"
 #: tooling_tab.py:1940
 #, python-brace-format
 msgid ""
-"6.  Enter the full kerf value in:\n"
+"6.  Enter that number in:\n"
 "     {settings_path}"
 msgstr ""
-"6.  Saisissez la valeur totale de saignée dans :\n"
+"6.  Saisissez ce nombre dans :\n"
 "     {settings_path}"
 
 #: tooling_tab.py:1947
@@ -5746,35 +5746,32 @@ msgstr "Largeur de saignée :"
 
 #: ui_dialogs/gcode_settings.py:490
 msgid ""
-"Full kerf width measured from a calibration cut on this material (hole ID"
-" minus disc OD). The app splits this in half automatically — outer cuts "
-"expand by half-kerf, hole cuts shrink by half-kerf. Note: LightBurn asks "
-"for half-kerf; this dialog wants the full measured width."
+"The width the beam removes. From the Kerf Test: (hole diameter − disc "
+"diameter) ÷ 2. The app moves every cut by half of it, discs outward and "
+"holes inward. LightBurn asks for half of this number."
 msgstr ""
-"Largeur totale de saignée mesurée à partir d'une découpe d'étalonnage sur"
-" ce matériau (diamètre intérieur du trou moins diamètre extérieur du "
-"disque). L'application divise cette valeur en deux automatiquement : les "
-"découpes extérieures s'agrandissent d'une demi-saignée, les trous se "
-"réduisent d'une demi-saignée. Remarque : LightBurn demande la demi-"
-"saignée ; cette boîte de dialogue attend la largeur totale mesurée."
+"La largeur que le faisceau enlève. D'après le Test de saignée : (diamètre"
+" du trou − diamètre du disque) ÷ 2. L'application décale chaque coupe de "
+"la moitié, les disques vers l'extérieur et les trous vers l'intérieur. "
+"LightBurn demande la moitié de ce nombre."
 
-#: ui_dialogs/gcode_settings.py:502
+#: ui_dialogs/gcode_settings.py:501
 msgid "Die Engraving"
 msgstr "Gravure des matrices"
 
-#: ui_dialogs/gcode_settings.py:509
+#: ui_dialogs/gcode_settings.py:508
 msgid "Engraving:"
 msgstr "Gravure :"
 
-#: ui_dialogs/gcode_settings.py:511
+#: ui_dialogs/gcode_settings.py:510
 msgid "Filled"
 msgstr "Pleine"
 
-#: ui_dialogs/gcode_settings.py:514
+#: ui_dialogs/gcode_settings.py:513
 msgid "Line"
 msgstr "Trait"
 
-#: ui_dialogs/gcode_settings.py:518
+#: ui_dialogs/gcode_settings.py:517
 msgid ""
 "Solid raster fill of the size labels on dies. More legible on dark "
 "acrylic but slower."
@@ -5782,7 +5779,7 @@ msgstr ""
 "Remplissage trame plein des étiquettes de taille sur les matrices. Plus "
 "lisible sur acrylique foncé, mais plus lent."
 
-#: ui_dialogs/gcode_settings.py:521
+#: ui_dialogs/gcode_settings.py:520
 msgid ""
 "Single-stroke outline of the size labels on dies. Fastest; readable on "
 "light acrylic."
@@ -5790,11 +5787,11 @@ msgstr ""
 "Tracé d'un seul trait des étiquettes de taille sur les matrices. Le plus "
 "rapide ; lisible sur acrylique clair."
 
-#: ui_dialogs/gcode_settings.py:528
+#: ui_dialogs/gcode_settings.py:527
 msgid "Ring font size:"
 msgstr "Taille de police de l'anneau :"
 
-#: ui_dialogs/gcode_settings.py:536
+#: ui_dialogs/gcode_settings.py:535
 msgid ""
 "Font size in millimeters for the size label engraved on the die ring (the"
 " outer annulus that stays in the holder)."
@@ -5803,11 +5800,11 @@ msgstr ""
 "l'anneau de la matrice (la couronne extérieure qui reste dans le "
 "support)."
 
-#: ui_dialogs/gcode_settings.py:541
+#: ui_dialogs/gcode_settings.py:540
 msgid "Cutout font size:"
 msgstr "Taille de police du disque central :"
 
-#: ui_dialogs/gcode_settings.py:549
+#: ui_dialogs/gcode_settings.py:548
 msgid ""
 "Font size in millimeters for the actual-size label engraved on the inner "
 "cutout disc (the piece that drops out of the ring — useful as a pad-cup "
@@ -5817,25 +5814,25 @@ msgstr ""
 "sur le disque central (la pièce qui tombe de l'anneau — utile comme outil"
 " de cuvette de tampon)."
 
-#: ui_dialogs/gcode_settings.py:559
+#: ui_dialogs/gcode_settings.py:558
 msgid "Ring engraving placement:"
 msgstr "Placement de la gravure sur l'anneau :"
 
-#: ui_dialogs/gcode_settings.py:562
+#: ui_dialogs/gcode_settings.py:561
 msgid "Centered"
 msgstr "Centré"
 
-#: ui_dialogs/gcode_settings.py:565
+#: ui_dialogs/gcode_settings.py:564
 msgid "From outside"
 msgstr "Depuis l'extérieur"
 
-#: ui_dialogs/gcode_settings.py:574
+#: ui_dialogs/gcode_settings.py:573
 msgid "Where the size label sits on the die ring annulus."
 msgstr ""
 "Position de l'étiquette de taille sur la couronne de l'anneau de la "
 "matrice."
 
-#: ui_dialogs/gcode_settings.py:576
+#: ui_dialogs/gcode_settings.py:575
 msgid ""
 "Place the label centered between the inner hole and the outer edge of the"
 " ring."
@@ -5843,7 +5840,7 @@ msgstr ""
 "Place l'étiquette centrée entre le trou intérieur et le bord extérieur de"
 " l'anneau."
 
-#: ui_dialogs/gcode_settings.py:579
+#: ui_dialogs/gcode_settings.py:578
 msgid ""
 "Place the label a fixed distance inward from the outer edge of the ring "
 "(set the distance below)."
@@ -5851,7 +5848,7 @@ msgstr ""
 "Place l'étiquette à une distance fixe vers l'intérieur depuis le bord "
 "extérieur de l'anneau (réglez la distance ci-dessous)."
 
-#: ui_dialogs/gcode_settings.py:582
+#: ui_dialogs/gcode_settings.py:581
 msgid ""
 "Distance from the ring's outer edge, in millimeters (used only with the "
 "From outside option)."
@@ -5859,18 +5856,18 @@ msgstr ""
 "Distance depuis le bord extérieur de l'anneau, en millimètres (utilisée "
 "uniquement avec l'option « Depuis l'extérieur »)."
 
-#: ui_dialogs/gcode_settings.py:599 ui_dialogs/sizing.py:1167
+#: ui_dialogs/gcode_settings.py:598 ui_dialogs/sizing.py:1167
 msgid "Preset:"
 msgstr "Préréglage :"
 
-#: ui_dialogs/gcode_settings.py:617
+#: ui_dialogs/gcode_settings.py:616
 #, python-brace-format
 msgid "Saved laser settings for {label}. Pick one and click Load."
 msgstr ""
 "Réglages laser enregistrés pour {label}. Choisissez-en un et cliquez sur "
 "Charger."
 
-#: ui_dialogs/gcode_settings.py:619
+#: ui_dialogs/gcode_settings.py:618
 #, python-brace-format
 msgid ""
 "Fill the {label} fields below from the selected preset. Click Apply at "
@@ -5879,7 +5876,7 @@ msgstr ""
 "Remplit les champs {label} ci-dessous à partir du préréglage sélectionné."
 " Cliquez en bas sur Appliquer pour le valider dans l'application."
 
-#: ui_dialogs/gcode_settings.py:622
+#: ui_dialogs/gcode_settings.py:621
 #, python-brace-format
 msgid ""
 "Save the current {label} fields as a preset — overwrite an existing one "
@@ -5888,12 +5885,12 @@ msgstr ""
 "Enregistre les champs {label} actuels comme préréglage – écrase un "
 "préréglage existant ou en crée un nouveau."
 
-#: ui_dialogs/gcode_settings.py:624
+#: ui_dialogs/gcode_settings.py:623
 #, python-brace-format
 msgid "Rename the selected {label} preset."
 msgstr "Renomme le préréglage {label} sélectionné."
 
-#: ui_dialogs/gcode_settings.py:626
+#: ui_dialogs/gcode_settings.py:625
 #, python-brace-format
 msgid ""
 "Delete the selected {label} preset (cannot be undone). At least one "
@@ -5902,31 +5899,31 @@ msgstr ""
 "Supprime le préréglage {label} sélectionné (irréversible). Au moins un "
 "préréglage doit rester."
 
-#: ui_dialogs/gcode_settings.py:773 ui_dialogs/gcode_settings.py:778
+#: ui_dialogs/gcode_settings.py:772 ui_dialogs/gcode_settings.py:777
 #: ui_dialogs/sizing.py:2039 ui_dialogs/sizing.py:2042
 msgid "Load Preset"
 msgstr "Charger un préréglage"
 
-#: ui_dialogs/gcode_settings.py:774 ui_dialogs/gcode_settings.py:837
-#: ui_dialogs/gcode_settings.py:875 ui_dialogs/sizing.py:2039
+#: ui_dialogs/gcode_settings.py:773 ui_dialogs/gcode_settings.py:836
+#: ui_dialogs/gcode_settings.py:874 ui_dialogs/sizing.py:2039
 #: ui_dialogs/sizing.py:2085 ui_dialogs/sizing.py:2120
 msgid "Pick a preset from the dropdown first."
 msgstr "Choisissez d'abord un préréglage dans la liste."
 
-#: ui_dialogs/gcode_settings.py:779 ui_dialogs/sizing.py:2042
+#: ui_dialogs/gcode_settings.py:778 ui_dialogs/sizing.py:2042
 #, python-brace-format
 msgid "Preset '{name}' not found."
 msgstr "Préréglage « {name} » introuvable."
 
-#: ui_dialogs/gcode_settings.py:783
+#: ui_dialogs/gcode_settings.py:782
 msgid "the current values"
 msgstr "les valeurs actuelles"
 
-#: ui_dialogs/gcode_settings.py:785 ui_dialogs/sizing.py:2048
+#: ui_dialogs/gcode_settings.py:784 ui_dialogs/sizing.py:2048
 msgid "Discard unsaved changes?"
 msgstr "Abandonner les modifications non enregistrées ?"
 
-#: ui_dialogs/gcode_settings.py:786 ui_dialogs/sizing.py:2049
+#: ui_dialogs/gcode_settings.py:785 ui_dialogs/sizing.py:2049
 #, python-brace-format
 msgid ""
 "You have unsaved edits to {label}.\n"
@@ -5937,23 +5934,23 @@ msgstr ""
 "\n"
 "Charger « {name} » les abandonnera. Continuer ?"
 
-#: ui_dialogs/gcode_settings.py:802
+#: ui_dialogs/gcode_settings.py:801
 #, python-brace-format
 msgid "Save {label} Preset"
 msgstr "Enregistrer le préréglage {label}"
 
-#: ui_dialogs/gcode_settings.py:803
+#: ui_dialogs/gcode_settings.py:802
 #, python-brace-format
 msgid "Save the current {label} fields as a preset."
 msgstr "Enregistre les champs {label} actuels comme préréglage."
 
-#: ui_dialogs/gcode_settings.py:812 ui_dialogs/sizing.py:1172
+#: ui_dialogs/gcode_settings.py:811 ui_dialogs/sizing.py:1172
 #: ui_dialogs/sizing.py:2784 ui_dialogs/sizing.py:2798
 #: ui_dialogs/sizing.py:2802
 msgid "Save Preset"
 msgstr "Enregistrer le préréglage"
 
-#: ui_dialogs/gcode_settings.py:813
+#: ui_dialogs/gcode_settings.py:812
 #, python-brace-format
 msgid ""
 "One or more {label} fields has an invalid value. Fix it before saving as "
@@ -5962,22 +5959,22 @@ msgstr ""
 "Un ou plusieurs champs {label} ont une valeur invalide. Corrigez-la avant"
 " d'enregistrer comme préréglage."
 
-#: ui_dialogs/gcode_settings.py:842 ui_dialogs/sizing.py:2089
+#: ui_dialogs/gcode_settings.py:841 ui_dialogs/sizing.py:2089
 #, python-brace-format
 msgid "New name for '{old}':"
 msgstr "Nouveau nom pour « {old} » :"
 
-#: ui_dialogs/gcode_settings.py:852 ui_dialogs/sizing.py:2100
+#: ui_dialogs/gcode_settings.py:851 ui_dialogs/sizing.py:2100
 #: ui_dialogs/sizing.py:2798
 msgid "Preset name cannot be empty."
 msgstr "Le nom du préréglage ne peut pas être vide."
 
-#: ui_dialogs/gcode_settings.py:859 ui_dialogs/sizing.py:2107
+#: ui_dialogs/gcode_settings.py:858 ui_dialogs/sizing.py:2107
 #, python-brace-format
 msgid "A preset named '{new}' already exists."
 msgstr "Un préréglage nommé « {new} » existe déjà."
 
-#: ui_dialogs/gcode_settings.py:881
+#: ui_dialogs/gcode_settings.py:880
 #, python-brace-format
 msgid ""
 "At least one {label} preset must remain. Save another preset before "
@@ -5986,17 +5983,17 @@ msgstr ""
 "Au moins un préréglage {label} doit rester. Enregistrez un autre "
 "préréglage avant de supprimer celui-ci."
 
-#: ui_dialogs/gcode_settings.py:887 ui_dialogs/sizing.py:2130
+#: ui_dialogs/gcode_settings.py:886 ui_dialogs/sizing.py:2130
 #, python-brace-format
 msgid "Delete preset '{name}'?"
 msgstr "Supprimer le préréglage « {name} » ?"
 
-#: ui_dialogs/gcode_settings.py:938 ui_dialogs/gcode_settings.py:947
+#: ui_dialogs/gcode_settings.py:937 ui_dialogs/gcode_settings.py:946
 #: ui_dialogs/sizing.py:1715
 msgid "Unsaved changes"
 msgstr "Modifications non enregistrées"
 
-#: ui_dialogs/gcode_settings.py:940
+#: ui_dialogs/gcode_settings.py:939
 #, python-brace-format
 msgid ""
 "You have edits to {labels} that aren't saved as a preset.\n"
@@ -6017,7 +6014,7 @@ msgstr ""
 " mais pas comme préréglage).\n"
 "• Annuler — continuer à modifier."
 
-#: ui_dialogs/gcode_settings.py:949
+#: ui_dialogs/gcode_settings.py:948
 #, python-brace-format
 msgid ""
 "You have edits to {labels} that aren't saved as a preset.\n"
@@ -6038,35 +6035,35 @@ msgstr ""
 "• Non — abandonner les modifications et fermer.\n"
 "• Annuler — continuer à modifier."
 
-#: ui_dialogs/gcode_settings.py:991 ui_dialogs/gcode_settings.py:1037
+#: ui_dialogs/gcode_settings.py:990 ui_dialogs/gcode_settings.py:1036
 #, python-brace-format
 msgid "Invalid value for {mat} {op}. Please enter valid numbers."
 msgstr "Valeur invalide pour {op} sur {mat}. Veuillez saisir des nombres valides."
 
-#: ui_dialogs/gcode_settings.py:1006
+#: ui_dialogs/gcode_settings.py:1005
 #, python-brace-format
 msgid "Invalid value for {mat} line engraving. Please enter valid numbers."
 msgstr ""
 "Valeur invalide pour la gravure au trait sur {mat}. Veuillez saisir des "
 "nombres valides."
 
-#: ui_dialogs/gcode_settings.py:1017
+#: ui_dialogs/gcode_settings.py:1016
 #, python-brace-format
 msgid "Invalid value for {mat} filled engraving. Please enter valid numbers."
 msgstr ""
 "Valeur invalide pour la gravure pleine sur {mat}. Veuillez saisir des "
 "nombres valides."
 
-#: ui_dialogs/gcode_settings.py:1046
+#: ui_dialogs/gcode_settings.py:1045
 #, python-brace-format
 msgid "Invalid kerf width for {mat}. Please enter a valid number."
 msgstr "Largeur de saignée invalide pour {mat}. Veuillez saisir un nombre valide."
 
-#: ui_dialogs/gcode_settings.py:1068
+#: ui_dialogs/gcode_settings.py:1067
 msgid "Font sizes must be valid numbers."
 msgstr "Les tailles de police doivent être des nombres valides."
 
-#: ui_dialogs/gcode_settings.py:1080
+#: ui_dialogs/gcode_settings.py:1079
 msgid "Return speed must be a valid number."
 msgstr "La vitesse de retour doit être un nombre valide."
 
@@ -6143,8 +6140,8 @@ msgid "disc: measure its diameter"
 msgstr "disque : mesurez son diamètre"
 
 #: ui_dialogs/guide.py:652
-msgid "kerf = hole − disc"
-msgstr "saignée = trou − disque"
+msgid "kerf = (hole − disc) ÷ 2"
+msgstr "saignée = (trou − disque) ÷ 2"
 
 #: ui_dialogs/guide.py:654
 msgid "(the gap is drawn wider than it really is)"
@@ -6677,15 +6674,15 @@ msgstr ""
 
 #: ui_dialogs/guide.py:865
 msgid ""
-"Kerf width: enter the full measured kerf (LightBurn asks for half). When "
-"outputting G-code or using Frame & Cut, the app compensates every cut, in"
-" the appropriate direction, automatically. Measure it with Tooling > Kerf"
-" Test."
+"Kerf width: enter the number the Kerf Test gives you (LightBurn asks for "
+"half of it). When outputting G-code or using Frame & Cut, the app "
+"compensates every cut, in the appropriate direction, automatically. "
+"Measure it with Tooling > Kerf Test."
 msgstr ""
-"Largeur de saignée : saisissez la saignée complète mesurée (LightBurn en "
-"demande la moitié). En sortie G-code ou avec Encadrer et couper, "
-"l'application compense chaque coupe, dans le bon sens, automatiquement. "
-"Mesurez-la avec Outillage > Test de saignée."
+"Largeur de saignée : saisissez le nombre obtenu avec le Test de saignée "
+"(LightBurn en demande la moitié). En sortie G-code ou avec Encadrer et "
+"couper, l'application compense chaque coupe, dans le bon sens, "
+"automatiquement. Mesurez-la avec Outillage > Test de saignée."
 
 #: ui_dialogs/guide.py:869
 msgid ""
@@ -7111,16 +7108,16 @@ msgstr ""
 "coulisse."
 
 #: ui_dialogs/guide.py:1005
-msgid "Kerf = hole diameter minus disc diameter."
-msgstr "Saignée = diamètre du trou moins diamètre du disque."
+msgid "Kerf = (hole diameter − disc diameter) ÷ 2."
+msgstr "Saignée = (diamètre du trou − diamètre du disque) ÷ 2."
 
 #: ui_dialogs/guide.py:1006
 msgid ""
-"Enter that full kerf in G-code Settings (LightBurn asks for half). The "
-"app compensates every cut."
+"Enter that number in G-code Settings. The app does the rest. (LightBurn "
+"asks for half of it.)"
 msgstr ""
-"Saisissez cette saignée complète dans Réglages G-code (LightBurn en "
-"demande la moitié). L'application compense chaque coupe."
+"Saisissez ce nombre dans Réglages G-code. L'application fait le reste. "
+"(LightBurn en demande la moitié.)"
 
 #: ui_dialogs/guide.py:1009
 msgid ""
@@ -11683,4 +11680,28 @@ msgstr "Ferme sans modifier les couleurs de calques."
 
 #~ msgid "Please select a specific library to save to."
 #~ msgstr "Veuillez sélectionner une bibliothèque dans laquelle enregistrer."
+
+#~ msgid ""
+#~ "Full kerf width measured from a "
+#~ "calibration cut on this material (hole"
+#~ " ID minus disc OD). The app "
+#~ "splits this in half automatically — "
+#~ "outer cuts expand by half-kerf, "
+#~ "hole cuts shrink by half-kerf. "
+#~ "Note: LightBurn asks for half-kerf; "
+#~ "this dialog wants the full measured "
+#~ "width."
+#~ msgstr ""
+#~ "Largeur totale de saignée mesurée à "
+#~ "partir d'une découpe d'étalonnage sur ce"
+#~ " matériau (diamètre intérieur du trou "
+#~ "moins diamètre extérieur du disque). "
+#~ "L'application divise cette valeur en "
+#~ "deux automatiquement : les découpes "
+#~ "extérieures s'agrandissent d'une demi-saignée,"
+#~ " les trous se réduisent d'une "
+#~ "demi-saignée. Remarque : LightBurn demande"
+#~ " la demi-saignée ; cette boîte "
+#~ "de dialogue attend la largeur totale "
+#~ "mesurée."
 

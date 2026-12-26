@@ -1935,9 +1935,9 @@ class ToolingTabMixin:
             _("2.  Pop out the 3 discs (10mm, 20mm, 30mm)"),
             _("3.  For each circle, measure the hole ID\n"
               "     and disc OD with calipers"),
-            _("4.  Kerf = hole ID \u2212 disc OD"),
+            _("4.  Kerf = (hole ID \u2212 disc OD) \u00f7 2"),
             _("5.  Average the 3 results for best accuracy"),
-            _("6.  Enter the full kerf value in:\n     {settings_path}").format(settings_path=settings_path),
+            _("6.  Enter that number in:\n     {settings_path}").format(settings_path=settings_path),
         ]
         for step in steps:
             tk.Label(dlg, text=step, bg=theme_bg, font=("Helvetica", 10),
