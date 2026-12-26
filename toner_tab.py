@@ -2429,7 +2429,7 @@ class TonerTabMixin:
         # row 2: the presets
         row2 = tk.Frame(frame, bg=bg)
         row2.pack(fill="x", pady=(0, 5))
-        button(row2, _("New Preset..."), lambda: self._toner_new_preset(dlg))
+        b_new = button(row2, _("New Preset..."), lambda: self._toner_new_preset(dlg))
         button(row2, _("Mutate..."), self._toner_mutate_preset, one=True)
         button(row2, _("Rename"), self._toner_rename_preset, one=True)
         button(row2, _("Edit Notes..."), self._toner_edit_preset_notes, one=True)
@@ -2437,7 +2437,8 @@ class TonerTabMixin:
         # row 3: files
         row3 = tk.Frame(frame, bg=bg)
         row3.pack(fill="x")
-        button(row3, _("Import Audio File..."), lambda: [self._toner_library_close(), self._toner_import_audio_file()])
+        b_audio = button(row3, _("Import Audio File..."), lambda: [self._toner_library_close(), self._toner_import_audio_file()])
+        self._lib_idle_btns = [b_record, b_new, b_audio]
         button(row3, _("Import presets..."), lambda: [self._toner_import_presets(), self._toner_refresh_preset_list()])
         button(row3, _("Export presets..."), self._toner_export_presets)
         tk.Button(row3, text=_("Close"), command=self._toner_library_close).pack(side="right")
@@ -2459,10 +2460,14 @@ class TonerTabMixin:
             return
         try:
             keys = self._toner_library_selected()
-            one = len(keys) == 1
+            # While a capture runs, everything that would take its preset or its run away waits
+            idle = self._toner_capture_state is None
+            one = idle and len(keys) == 1
             for b in self._lib_one_btns:
                 b.configure(state="normal" if one else "disabled")
-            ok = 2 <= len(keys) <= len(intonation_chart.LINE_STYLES)
+            for b in self._lib_idle_btns:
+                b.configure(state="normal" if idle else "disabled")
+            ok = idle and 2 <= len(keys) <= len(intonation_chart.LINE_STYLES)
             self._lib_compare_btn.configure(state="normal" if ok else "disabled")
             self._lib_export_btn.configure(state="normal" if self._toner_chart_has_data() else "disabled")
         except tk.TclError:
@@ -3238,6 +3243,7 @@ class TonerTabMixin:
             is_sb = (self._toner_active_session or {}).get('sandbox')
             label_text = "[sandbox] Play anything..." if is_sb else "Play anything..."
 
+        self._toner_library_refresh_buttons()        # the library may be open: its buttons wait
         self._toner_stable_note = ""
         self._toner_stable_count = 0
         self._toner_capture_btn.configure(text=_("Stop"))
@@ -3784,6 +3790,7 @@ class TonerTabMixin:
                 self._toner_save_active_session()
 
         self._toner_capture_state = None
+        self._toner_library_refresh_buttons()
         # the slider is free again unless a preset holds it (a preset's horn type is its own)
         self._toner_lock_sax_selector(bool(self._toner_active_preset))
         self._toner_capture_frames = []

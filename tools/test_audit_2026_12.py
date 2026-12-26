@@ -165,6 +165,34 @@ def a_new_preset_asks_about_an_unsaved_run():
                 [w.destroy() for w in root.winfo_children() if isinstance(w, tk.Toplevel)]
 
 
+def the_library_waits_while_a_capture_runs():
+    takes_away = ("Load", "Capture", "Record first", "New Preset...", "Mutate...", "Delete", "Import Audio File...")
+    fresh_analyzer(Alto_A=tone_preset(), Alto_B=tone_preset())
+    app._toner_load_preset("My Presets", "Alto A")
+    app._toner_open_preset_dialog()
+    app._preset_listbox.selection_set(1)
+    app._toner_on_preset_selected()
+    lib = window("Preset Library")
+
+    def states():
+        return {t: str(button(lib, t).cget("state")) for t in takes_away + ("Close",)}
+    assert set(states().values()) == {"normal"}, states()
+    app._toner_toggle_capture()                 # the strip's Capture, the library still open behind it
+    assert app._toner_capture_state is not None
+    during = states()
+    app._toner_library_close()
+    app._toner_open_preset_dialog()             # and opened while it runs
+    lib = window("Preset Library")
+    app._preset_listbox.selection_set(1)
+    app._toner_on_preset_selected()
+    opened = states()
+    app._toner_stop_capture()
+    after = states()
+    for s in (during, opened):
+        assert all(s[t] == "disabled" for t in takes_away) and s["Close"] == "normal", s
+    assert set(after.values()) == {"normal"}, after
+
+
 def main():
     global root, app
     try:
@@ -183,6 +211,8 @@ def main():
               the_summary_keeps_a_run_kept_for_now)
         check('Analyzer: New Preset and Mutate ask where an unsaved run goes first (they dropped it)',
               a_new_preset_asks_about_an_unsaved_run)
+        check('Analyzer: Load, Delete and the like wait while a capture runs (the rest of the take was lost)',
+              the_library_waits_while_a_capture_runs)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     print("=" * 60)
