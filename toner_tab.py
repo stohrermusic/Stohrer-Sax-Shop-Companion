@@ -3347,6 +3347,8 @@ class TonerTabMixin:
                 btn.pack(side="left", padx=(0, 10), **({"before": mode} if mode is not None else {}))
         else:
             btn.pack_forget()
+        if hasattr(self, '_analyzer_strip_changed'):
+            self._analyzer_strip_changed()
 
     def _toner_unload_preset(self):
         """Unload the active preset."""

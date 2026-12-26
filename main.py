@@ -654,8 +654,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         and Linux, 2026-11-11)."""
         try:
             dropped = self._cancel_width_restore("superseded: the Analyzer was selected again")
-            if getattr(self, '_analyzer_widened', None):
-                return
+            widened = getattr(self, '_analyzer_widened', None)
             screen_w = self.root.winfo_screenwidth()
             # the decision is by what ONE row needs, whatever the strip stands at now
             self._toner_strip_two_rows(False)
@@ -676,9 +675,20 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
             if new_w <= cur_w:
                 return
             self.root.geometry(f"{new_w}x{h}")
-            self._analyzer_widened = (cur_w, new_w)
+            # widened before, and still that wide: leaving goes back to the width it had at first
+            self._analyzer_widened = (widened[0] if widened and widened[1] == cur_w else cur_w, new_w)
         except tk.TclError:
             pass
+
+    def _analyzer_strip_changed(self):
+        """The strip shows more or less than it did (a loaded preset's name, its microphone and
+        Unload): make room for it, as on selecting the tab. Until 2026-12-26 only selecting did,
+        and with a preset loaded Capture was off the page at the window's own size."""
+        try:
+            if self.notebook.select() == str(self.toner_tab_frame):
+                self._widen_for_analyzer()
+        except (AttributeError, tk.TclError):
+            pass            # the tabs are still being built
 
     def _unwiden_after_analyzer(self):
         """On leaving the Analyzer tab: the width goes back to what it was

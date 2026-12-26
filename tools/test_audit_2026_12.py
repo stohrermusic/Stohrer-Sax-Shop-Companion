@@ -883,6 +883,39 @@ def a_damaged_file_does_not_replace_the_users_library():
         guard.shown.clear()
 
 
+def capture_stays_on_the_page_with_a_preset_loaded():
+    fresh_analyzer(**{"Selmer_Mark_VI_tenor_1965": tone_preset(mic_model="Audio-Technica AT2020")})
+    if root.state() == "zoomed":
+        return
+
+    def width_settles():        # the window goes back to its own width a moment after the tab is left
+        deadline = time.monotonic() + 5
+        while (getattr(app, "_analyzer_restore", None) or {}).get("outcome") == "pending" and time.monotonic() < deadline:
+            root.update()
+            time.sleep(0.02)
+        return root.winfo_width()
+    app.notebook.select(0)
+    root.update()
+    before = width_settles()
+    app.notebook.select(app.toner_tab_frame)
+    root.update()
+    app._toner_load_preset("My Presets", "Selmer Mark VI tenor 1965")
+
+    def seen():
+        root.update()
+        b = app._toner_capture_btn
+        return b.winfo_ismapped() and b.winfo_rootx() + b.winfo_width() <= root.winfo_rootx() + root.winfo_width()
+    deadline = time.monotonic() + 5
+    while not seen() and time.monotonic() < deadline:
+        time.sleep(0.02)
+    assert seen(), f"no Capture button on the page: window {root.winfo_width()} px, the strip needs {app._analyzer_strip_need_px()}"
+    app._toner_unload_preset()
+    app.notebook.select(0)
+    root.update()
+    after = width_settles()
+    assert after == before, f"the window stayed at {after}, it was {before}"
+
+
 def main():
     global root, app
     try:
@@ -925,6 +958,8 @@ def main():
               deleting_the_loaded_preset_unloads_it)
         check('Analyzer: Mutate copies the fields Settings hides too (serial, reed, room and the rest came out empty)',
               a_mutated_preset_keeps_the_fields_settings_hides)
+        check("Analyzer: Capture stays on the page once a preset is loaded (it fell off at the window's own size)",
+              capture_stays_on_the_page_with_a_preset_loaded)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     check('Tooling: a refused G-code export leaves the file it was to replace alone (it deleted it)',
