@@ -143,6 +143,28 @@ def the_summary_keeps_a_run_kept_for_now():
     assert app._toner_active_session is None
 
 
+def a_new_preset_asks_about_an_unsaved_run():
+    for what in ("New Preset...", "Mutate..."):
+        for answer in ("keep", "discard"):
+            fresh_analyzer(Alto_A=tone_preset())
+            unsaved_run()
+            app._toner_open_preset_dialog()
+            app._preset_listbox.selection_set(0)
+            app._toner_on_preset_selected()
+            asked = []
+            with standing_in(app, "_toner_ask_unsaved_run", lambda reason: asked.append(reason) or answer):
+                if answer == "discard":
+                    guard.expect("Discard run", answer=True)
+                button(window("Preset Library"), what).invoke()
+            assert asked, f"{what} did not ask where the unsaved run goes"
+            forms = [w.title() for w in walk(root) if isinstance(w, tk.Toplevel) and w.title() != "Preset Library"]
+            if answer == "keep":
+                assert app._toner_has_unsaved_run() and not forms, (what, forms)
+            else:
+                assert forms, f"{what}: the form did not open after the run was discarded"
+                [w.destroy() for w in root.winfo_children() if isinstance(w, tk.Toplevel)]
+
+
 def main():
     global root, app
     try:
@@ -159,6 +181,8 @@ def main():
     if getattr(app, "_toner_engine", None) is not None:
         check("Analyzer: 'Keep for now', then Done on the summary, keeps the run (it was thrown away)",
               the_summary_keeps_a_run_kept_for_now)
+        check('Analyzer: New Preset and Mutate ask where an unsaved run goes first (they dropped it)',
+              a_new_preset_asks_about_an_unsaved_run)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     print("=" * 60)

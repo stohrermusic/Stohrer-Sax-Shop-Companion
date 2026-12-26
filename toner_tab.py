@@ -3020,6 +3020,8 @@ class TonerTabMixin:
 
     def _toner_new_preset(self, parent_dlg):
         """Create a new horn preset via guided dialog."""
+        if not self._toner_settle_unsaved_run("load"):       # the new preset becomes the loaded one
+            return
         dlg = tk.Toplevel(parent_dlg)
         dlg.title(_("New Tone Preset"))
         dlg.resizable(False, False)
@@ -3071,7 +3073,7 @@ class TonerTabMixin:
     def _toner_mutate_preset(self):
         """Duplicate selected preset with editable fields, save as new."""
         key = self._toner_selected_preset_key()
-        if key is None:
+        if key is None or not self._toner_settle_unsaved_run("load"):
             return
         lib_name, preset_name = key
         source = self._toner_presets[lib_name][preset_name]
