@@ -29,7 +29,10 @@ from config import (
 from i18n import init_translation
 init_translation(load_settings().get("language", "en"))
 
-from svg_engine import check_for_oversized_engravings, try_nest_partial, generate_svg_from_placed, nest_with_zones  # noqa: E402
+from svg_engine import (  # noqa: E402
+    check_for_oversized_engravings, try_nest_partial, generate_svg_from_placed, nest_with_zones,
+    should_have_center_hole, get_disc_diameter,
+)
 from gcode_engine import generate_gcode_from_placed  # noqa: E402
 import tkinter.font as tkfont  # noqa: E402
 from ui_dialogs import (  # noqa: E402
@@ -1974,6 +1977,13 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         if not pads:
             messagebox.showerror(_("Error"), _("No valid pad sizes entered."))
             return None
+
+        for material in (m for m, v in self.material_vars.items() if v.get() and m != 'adhesive_ring'):
+            for size in sorted(p['size'] for p in pads):
+                if should_have_center_hole(size, hole_dia, self.settings) and hole_dia >= get_disc_diameter(size, material, self.settings):
+                    messagebox.showerror(_("Error"), _("A {hole} mm center hole is too big for the {size} mm pad.").format(
+                        hole=f"{hole_dia:g}", size=f"{size:g}"))
+                    return None
 
         if rejected:
             shown = "\n".join(f"  • {ln}" for ln in rejected[:10])

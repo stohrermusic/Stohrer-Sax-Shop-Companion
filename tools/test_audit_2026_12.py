@@ -584,6 +584,28 @@ def an_svg_scrap_after_frame_and_cut_asks_for_its_folder():
         app.scrap_mode_var.set(False)
 
 
+def a_center_hole_bigger_than_the_pad_is_refused():
+    def run(hole, generate, material="felt"):
+        folder = pad_job(material=material)
+        app.hole_var.set("Custom")
+        app.custom_hole_entry.config(state="normal")
+        app.custom_hole_entry.delete(0, "end")
+        app.custom_hole_entry.insert(0, hole)
+        with standing_in(filedialog, "askdirectory", lambda **k: folder):
+            generate()
+        return list(files_in(folder))
+    try:
+        for generate in (app.on_generate_svg, app.on_generate_gcode):
+            for material in ("felt", "card"):
+                made = run("35", generate, material)
+                assert not made and boxes() == ["Error"], f"a 35 mm hole in an 18 mm {material} disc was written: {made} {guard.shown}"
+                guard.shown.clear()
+            assert len(run("5", generate)) == 1 and not boxes("showerror"), guard.shown          # an ordinary custom hole
+            guard.shown.clear()
+    finally:
+        app.hole_var.set("No center holes")
+
+
 def main():
     global root, app
     try:
@@ -638,6 +660,8 @@ def main():
           a_file_name_with_a_colon_or_slash_still_gives_the_file)
     check('Scrap Mode: Generate SVG in a session Frame & Cut began asks for a folder (Something went wrong, or a stray file)',
           an_svg_scrap_after_frame_and_cut_asks_for_its_folder)
+    check('Pad Maker: a center hole bigger than the pad is refused (it was cut, with no pad left)',
+          a_center_hole_bigger_than_the_pad_is_refused)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
