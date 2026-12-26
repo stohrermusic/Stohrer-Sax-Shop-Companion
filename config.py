@@ -603,6 +603,13 @@ GCODE_CUT_ONLY_KEYS = (
 )
 
 
+def file_name_part(text):
+    """`text` as part of a file name: what the system does not allow in one becomes "-". Windows took
+    "Bari: low" as an empty file called "Bari" and a stream nobody sees, and "a/b" is a folder."""
+    bad = '<>:"/\\|?*' if sys.platform == "win32" else "/"
+    return "".join("-" if c in bad or ord(c) < 32 else c for c in text)
+
+
 def unusable_laser_operations(mat_settings, operations=("engraving", "filled_engraving", "hole", "cut")):
     """The operations of a material's G-code settings whose numbers no laser can run: a speed of 0
     or less (written as F0 or F-100, which stops the job with an error) or a power outside 0-100."""

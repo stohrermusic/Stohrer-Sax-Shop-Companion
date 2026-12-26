@@ -30,7 +30,7 @@ from gcode_engine import (
     generate_feeds_speeds_test_gcode,
     generate_tonehole_crescent_gcode, generate_die_organizer_gcode, NoCutSettingsError,
 )
-from config import engraving_is_set, unusable_laser_operations, TOOLING_GCODE_MATERIALS
+from config import engraving_is_set, file_name_part, unusable_laser_operations, TOOLING_GCODE_MATERIALS
 from ui_dialogs import GcodeSettingsWindow, SpeedPowerTestPreview, add_tooltip, gcode_file_note, laser_values_message
 
 IS_MACOS = sys.platform == 'darwin'
@@ -1187,7 +1187,7 @@ class ToolingTabMixin:
                       "Try a larger sheet or fewer sizes, or use Scrap Mode.").format(n=len(sizes)))
                 return
 
-            base = self.die_filename_var.get().strip() or "my_dies"
+            base = file_name_part(self.die_filename_var.get().strip()) or "my_dies"
             save_path = filedialog.asksaveasfilename(
                 title=_("Save Die Insert SVG"),
                 defaultextension=".svg",
@@ -1245,7 +1245,7 @@ class ToolingTabMixin:
                 return
             pads, width_mm, height_mm, settings = job
 
-            base = self.die_filename_var.get().strip() or "my_dies"
+            base = file_name_part(self.die_filename_var.get().strip()) or "my_dies"
             save_path = filedialog.asksaveasfilename(
                 title=_("Save Die Insert G-code"),
                 defaultextension=".gcode",
@@ -1602,7 +1602,7 @@ class ToolingTabMixin:
             self.tooling_scrap_session['scrap_count'] += 1
             scrap_num = self.tooling_scrap_session['scrap_count']
             save_dir = self.tooling_scrap_session['save_dir']
-            base = self.die_filename_var.get().strip() or "my_dies"
+            base = file_name_part(self.die_filename_var.get().strip()) or "my_dies"
             filename = os.path.join(save_dir, f"{base}_scrap{scrap_num}.svg")
 
             generate_die_svg_from_placed(placed, width_mm, height_mm, filename, settings)
@@ -1644,7 +1644,7 @@ class ToolingTabMixin:
             self.tooling_scrap_session['scrap_count'] += 1
             scrap_num = self.tooling_scrap_session['scrap_count']
             save_dir = self.tooling_scrap_session['save_dir']
-            base = self.die_filename_var.get().strip() or "my_dies"
+            base = file_name_part(self.die_filename_var.get().strip()) or "my_dies"
             filename = os.path.join(save_dir, f"{base}_scrap{scrap_num}.gcode")
 
             generate_die_gcode_from_placed(placed, width_mm, height_mm, filename, settings)
@@ -2462,7 +2462,7 @@ class ToolingTabMixin:
                     self._engraving_not_set_notice(None, 'ids')):
                 return None
 
-            base = self.fs_filename_var.get().strip() or "speed_power_test"
+            base = file_name_part(self.fs_filename_var.get().strip()) or "speed_power_test"
             mat_name = self.fs_material_var.get().lower()
             legend_path = filedialog.asksaveasfilename(
                 title=_("Save Speed & Power Test Legend"),
@@ -2511,7 +2511,7 @@ class ToolingTabMixin:
                 if preview.result != "save":
                     return
 
-            base = self.fs_filename_var.get().strip() or "speed_power_test"
+            base = file_name_part(self.fs_filename_var.get().strip()) or "speed_power_test"
             # Named from what the dropdown shows, so the file name a
             # translated app suggests stays what it was.
             mat_name = self.fs_material_var.get().lower()
@@ -2559,7 +2559,7 @@ class ToolingTabMixin:
         try:
             variant = self.holder_variant_var.get()
             layer_count = int(self.holder_layer_count_var.get())
-            base = self.holder_filename_var.get().strip() or "die_holder"
+            base = file_name_part(self.holder_filename_var.get().strip()) or "die_holder"
 
             sheet_w, sheet_h = self._get_holder_sheet_mm()
             if sheet_w is None:
@@ -2652,7 +2652,7 @@ class ToolingTabMixin:
             if job is None:
                 return
             variant, layer_count, sheet_w, sheet_h = job
-            base = self.holder_filename_var.get().strip() or "die_holder"
+            base = file_name_part(self.holder_filename_var.get().strip()) or "die_holder"
 
             save_path = filedialog.asksaveasfilename(
                 title=_("Save Die Holder G-code"),
@@ -2693,7 +2693,7 @@ class ToolingTabMixin:
         """Generate SVG for the die organizer (upper or lower plate)."""
         try:
             variant = self.organizer_variant_var.get()
-            base = self.organizer_filename_var.get().strip() or "die_organizer"
+            base = file_name_part(self.organizer_filename_var.get().strip()) or "die_organizer"
 
             save_path = filedialog.asksaveasfilename(
                 title=_("Save Die Organizer SVG"),
@@ -2797,7 +2797,7 @@ class ToolingTabMixin:
             if job is None:
                 return
             variant = job[0]
-            base = self.organizer_filename_var.get().strip() or "die_organizer"
+            base = file_name_part(self.organizer_filename_var.get().strip()) or "die_organizer"
             save_path = filedialog.asksaveasfilename(
                 title=_("Save Die Organizer G-code"),
                 defaultextension=".gcode",

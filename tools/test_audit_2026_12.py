@@ -534,6 +534,40 @@ def a_job_with_such_numbers_writes_no_file():
     assert not [ln for ln in generate_gcode_footer(return_speed=0) + generate_gcode_footer(return_speed=-5) if "F0" in ln or "F-" in ln]
 
 
+def files_in(folder):
+    return {f: os.path.getsize(os.path.join(folder, f)) for f in sorted(os.listdir(folder))}
+
+
+def die_sheet_300_mm():
+    for var, value in ((app.die_units_var, "mm"), (app.die_width_var, "300"), (app.die_height_var, "300")):
+        var.set(value)
+
+
+def a_file_name_with_a_colon_or_slash_still_gives_the_file():
+    die_sheet_300_mm()
+    names = ["a/b"] + (["Bari: low", "what?", "..\\up"] if sys.platform == "win32" else [])
+    for name in names:
+        for generate, ext in ((app.on_generate_svg, "svg"), (app.on_generate_gcode, "gcode")):
+            folder = pad_job()
+            app.filename_entry.delete(0, "end")
+            app.filename_entry.insert(0, name)
+            with standing_in(filedialog, "askdirectory", lambda **k: folder):
+                generate()
+            made = files_in(folder)
+            assert boxes("showerror") == [], (name, guard.shown)
+            shown = app.filename_entry.get()
+            assert list(made) == [f"{shown}_felt.{ext}"] and made[f"{shown}_felt.{ext}"] > 500, f"{name!r} gave {made}"
+            guard.shown.clear()
+        # the Tooling tab's names go to the save dialog as a suggestion, which fails on such a name
+        app.die_filename_var.set(name)
+        app.die_size_entry.delete("1.0", "end")
+        app.die_size_entry.insert("1.0", "18")
+        asked = []
+        with standing_in(filedialog, "asksaveasfilename", lambda **k: asked.append(k["initialfile"]) or ""):
+            app._on_generate_die_svg()
+        assert asked and not set(asked[0]) & set("/" if sys.platform != "win32" else '<>:"/\\|?*'), (name, asked, guard.shown)
+
+
 def main():
     global root, app
     try:
@@ -584,6 +618,8 @@ def main():
           numbers_no_laser_can_run_are_refused)
     check('G-code: a job whose saved speed is 0 or less writes no file (it wrote F0, which stops the laser)',
           a_job_with_such_numbers_writes_no_file)
+    check('Pad Maker and Tooling: a file name with a colon or a slash still gives the file (it gave an empty one, or an error)',
+          a_file_name_with_a_colon_or_slash_still_gives_the_file)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

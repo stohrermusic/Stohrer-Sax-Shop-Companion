@@ -20,7 +20,7 @@ from config import (
     get_ssl_context, get_input_devices, migrate_analyzer_tab,
     rescan_input_devices, set_input_device, input_device_for,
     setup_logging, get_log_file,
-    settings_to_sizing_preset, settings_to_gcode_presets,
+    settings_to_sizing_preset, settings_to_gcode_presets, file_name_part,
 )
 
 # Initialize translations BEFORE importing UI modules. Any module-level
@@ -2055,6 +2055,10 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         if not base:
             messagebox.showerror(_("Error"), _("Please enter a base filename."))
             return None
+        if file_name_part(base) != base:                # the name the files get, shown where it was typed
+            base = file_name_part(base)
+            self.filename_entry.delete(0, tk.END)
+            self.filename_entry.insert(0, base)
 
         card_paper_dims = self._get_card_paper_dimensions_mm()
 
