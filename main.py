@@ -2951,7 +2951,12 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         if not messagebox.askyesno(_("Confirm Import"), msg):
             return
 
+        # A recording not saved yet: where does it go? The Analyzer's library is about to be reloaded.
+        if not self._toner_settle_unsaved_run("load"):
+            return
+
         try:
+            self._toner_flush_save()
             import_config_files(folder, found_files)
 
             # Reload all data from the newly imported files
@@ -2972,6 +2977,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
 
             # Update UI elements that depend on settings
             self.refresh_widgets_from_settings()
+            self._rebuild_tabs_from_settings()
             self.apply_resonance_theme()
 
             messagebox.showinfo(_("Import Complete"),
@@ -3529,6 +3535,25 @@ $driveEject.Namespace(17).ParseName("{drive_letter}").InvokeVerb("Eject")
         self.height_label.config(text=_("Height ({units}):").format(units=self.settings['units']))
         # Sizing Rules can switch the adhesive ring material on or off.
         self._refresh_adhesive_ring_ui()
+
+    def _rebuild_tabs_from_settings(self):
+        """Build the Tooling, Tuner and Analyzer tabs again after an import. They read their
+        settings, and the Analyzer its tone library, only while being built, and write them back:
+        until 2026-12-26 the old values replaced the imported ones on exit, and the old tone
+        library replaced the imported one at the next capture. The import runs from the Pad Maker
+        tab, so neither audio tab is running."""
+        self._toner_library_close()
+        mic_checked = self._toner_mic_checked
+        for frame, init, create in (
+                (self.tooling_tab_frame, self._init_tooling_state, self.create_tooling_tab),
+                (self.tuner_tab_frame, self._init_tuner_state, self.create_tuner_tab),
+                (self.toner_tab_frame, self._init_toner_state, self.create_toner_tab)):
+            for child in frame.winfo_children():
+                child.destroy()
+            init()
+            create(frame)
+        self._toner_mic_checked = mic_checked        # its notice shows once per run of the app
+        self._refresh_machine_ui_state()             # the new Tooling buttons' Frame & Cut
 
     def refresh_widgets_from_settings(self):
         """Repopulate main-tab widgets from self.settings after an import.

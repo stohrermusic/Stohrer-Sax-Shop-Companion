@@ -296,6 +296,40 @@ def the_tuner_settings_show_the_microphone_in_use():
     with_two_microphones(app._tuner_open_settings, "Tuner Settings", use)
 
 
+def an_import_is_what_the_program_goes_on_with():
+    folder = tempfile.mkdtemp(dir=TMP)
+    config_dir = config.get_config_dir()
+    settings = {"tooling_settings": {"sheet_width": "17", "holder_layer_count": 5}, "units": "mm",
+                "tuner_settings": {"reference_pitch": 443.0, "sensitivity": 71}, "toner_settings": {"sax_type": "Baritone"}}
+    tones = {"Old Library": {"Bari": tone_preset(horn_type="Baritone", sessions=[{"date": "2026-11-01 09:00:00", "captures": [capture()]}])}}
+    for name, data in (("app_settings.json", settings), ("toner_data.json", tones)):
+        with open(os.path.join(folder, name), "w", encoding="utf-8") as f:
+            json.dump(data, f)
+    guard.expect("Confirm Import", answer=True)
+    with standing_in(filedialog, "askdirectory", lambda **k: folder):
+        app.on_import_settings_folder()
+    assert boxes() == ["Confirm Import", "Import Complete"], guard.shown
+    root.update()
+    # what leaving the program would write
+    with standing_in(root, "destroy", lambda: None):
+        app.on_exit()
+    with open(os.path.join(config_dir, "app_settings.json"), encoding="utf-8") as f:
+        after = json.load(f)
+    seen = (after["tooling_settings"]["sheet_width"], after["tooling_settings"]["holder_layer_count"],
+            after["tuner_settings"]["reference_pitch"], after["tuner_settings"]["sensitivity"], after["toner_settings"]["sax_type"])
+    assert seen == ("17", 5, 443.0, 71, "Baritone"), f"the imported settings were replaced: {seen}"
+    assert app.die_width_var.get() == "17", app.die_width_var.get()
+    # and a capture's save after it keeps the imported tones
+    app._toner_presets.setdefault("My Presets", {})["New"] = tone_preset()
+    app._toner_active_library, app._toner_active_preset = "My Presets", "New"
+    app._toner_active_session = {"date": "2026-12-26 11:00:00", "captures": [capture()]}
+    app._toner_save_active_session()
+    with open(os.path.join(config_dir, "toner_data.json"), encoding="utf-8") as f:
+        on_disk = json.load(f)
+    assert "Old Library" in on_disk and on_disk["Old Library"]["Bari"]["sessions"], f"the imported tones are gone: {list(on_disk)}"
+    app._toner_active_library = app._toner_active_preset = app._toner_active_session = None
+
+
 def main():
     global root, app
     try:
@@ -330,6 +364,8 @@ def main():
               the_analyzer_settings_keep_the_microphone_picked)
         check('Tuner Settings: the Input Device box shows the microphone in use (it was always blank)',
               the_tuner_settings_show_the_microphone_in_use)
+        check('Import Settings from Folder: the imported tone library and Tooling settings are kept (the old ones replaced them)',
+              an_import_is_what_the_program_goes_on_with)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     print("=" * 60)
