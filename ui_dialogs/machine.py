@@ -3477,6 +3477,16 @@ class FalconRunDialog(tk.Toplevel):
         self._state_var.set(_("ALARM: {m}").format(m=msg))
 
     def _on_done(self, reason):
+        # Stopped is final: a pass's own "complete" that was already on its
+        # way when the user said yes to Stop must not start the cut.
+        if self._finished and self._final_reason == "stopped":
+            return
+        # A framing pass that ends while a Stop / close / Home question is up
+        # waits for the answer (_ask_during_run); going on would start the
+        # cut, or the next pass, behind the question.
+        if self._loop and reason == "complete" and self._question_open:
+            self._done_held = True
+            return
         # Loop mode: if the pass completed cleanly and the user hasn't
         # clicked "Looks Good — Cut!" yet, restart the stream after
         # making sure Grbl is back in Idle. If we restart while a
@@ -3777,6 +3787,24 @@ class FalconRunDialog(tk.Toplevel):
                 except tk.TclError:
                     pass
 
+    # A framing pass that ended while a question was up (see _on_done).
+    _question_open = False
+    _done_held = False
+
+    def _ask_during_run(self, title, text):
+        """A yes/no question over a run in progress: True for yes. No, or a
+        box that closed by itself, lets a framing pass that ended meanwhile
+        go on to what it was going to do."""
+        self._question_open = True
+        try:
+            yes = messagebox.askyesno(title, text, parent=self)
+        finally:
+            self._question_open = False
+            held, self._done_held = self._done_held, False
+        if held and not yes:
+            self._on_done("complete")
+        return yes
+
     def _on_home_clicked(self):
         """Home Laser ($H). Reliable way to recover from drifted MPos —
         lid-open positioning, prior frame aborted mid-trace, the head
@@ -3784,10 +3812,9 @@ class FalconRunDialog(tk.Toplevel):
         the Tk loop stays responsive (Grbl's $H blocks until the cycle
         finishes — typically 15-30 seconds on a Falcon)."""
         if not self._finished:
-            if not messagebox.askyesno(
+            if not self._ask_during_run(
                     _("Home Laser?"),
-                    _("Homing will abort the run in progress. Continue?"),
-                    parent=self):
+                    _("Homing will abort the run in progress. Continue?")):
                 return
             self._stop_stream()
         try:
@@ -3924,12 +3951,11 @@ class FalconRunDialog(tk.Toplevel):
             return
         # Aggressive Stop path (cut context): confirm + soft-reset.
         if self._stop_needs_confirm:
-            if not messagebox.askyesno(
+            if not self._ask_during_run(
                     _("Stop?"),
                     _("Stop the job? This will soft-reset the laser "
                       "and clear the planner buffer immediately. "
-                      "Material in progress may be ruined."),
-                    parent=self):
+                      "Material in progress may be ruined.")):
                 return
         self._stop_stream()
 
@@ -3951,15 +3977,17 @@ class FalconRunDialog(tk.Toplevel):
 
     def _on_close_window(self):
         if not self._finished:
-            if not messagebox.askyesno(
+            if not self._ask_during_run(
                     _("Stop and close?"),
-                    _("A job is still running. Stop it and close the window?"),
-                    parent=self):
+                    _("A job is still running. Stop it and close the window?")):
                 return
             try:
                 self._sender.stop()
             except Exception:
                 mlog.exception("laser run: stopping the job on window close failed")
+            if self._loop:
+                self._finished = True
+                self._final_reason = "stopped"
         # In jog-only mode, the stream completed instantly (empty
         # gcode list), which set _final_reason = "complete" via
         # _on_done. If the user X's out NOW (or clicks Cancel), we

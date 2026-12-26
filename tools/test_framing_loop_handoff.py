@@ -27,6 +27,7 @@ import inspect
 import os
 import sys
 import traceback
+from tkinter import messagebox
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
@@ -251,6 +252,45 @@ def main_test():
         assert not d._finished, "mid-pass Stop must leave finishing to on_done"
     check("Stop mid-pass leaves finishing to the sender's on_done",
           stop_mid_pass_waits_for_sender)
+
+    def the_question_and_the_pass_that_ends_under_it():
+        # 2026-12-26: Cut clicked, then Stop (or the close box, or Home) while the last framing
+        # pass is still running. The box waits for an answer; the pass ends under it. The dialog
+        # used to close as "complete" there and the cut started, whatever the answer was.
+        real, seen = messagebox.askyesno, []
+        try:
+            for click in ("_on_stop_clicked", "_on_close_window"):
+                for cut, yes, late in ((True, True, False), (True, False, False), (False, True, False),
+                                       (False, False, False), (True, True, True)):
+                    sender = FakeSender(states=["Idle"], streaming=True)
+                    d, queue = make_framing_dialog(sender)
+                    d._stop_needs_confirm = True
+                    if cut:
+                        d._on_cut_clicked()
+
+                    def ask(*a, **k):
+                        sender.streaming = False
+                        if not late:
+                            d._on_done("complete")          # the pass ends while the box is up
+                            assert not d._finished and not d._destroyed, "went on behind the question"
+                        return yes
+                    messagebox.askyesno = ask
+                    getattr(d, click)()
+                    if late:
+                        d._on_done("complete")              # its report arrives just after the yes
+                    run_queue(queue)
+                    seen.append((click, cut, yes, late, d._final_reason))
+                    if yes:
+                        assert d._final_reason == "stopped", seen[-1]
+                        assert sender.started == 0, ("a pass started after a yes", seen[-1])
+                    elif cut:
+                        assert d._final_reason == "complete" and d._destroyed == 1, seen[-1]
+                    else:
+                        assert sender.started == 1 and not d._finished, ("No keeps framing", seen[-1])
+        finally:
+            messagebox.askyesno = real
+    check("A pass that ends while Stop? is on screen waits for the answer: yes never cuts, no goes on",
+          the_question_and_the_pass_that_ends_under_it)
 
     def home_uses_the_same_stop():
         src = inspect.getsource(FalconRunDialog._on_home_clicked)
