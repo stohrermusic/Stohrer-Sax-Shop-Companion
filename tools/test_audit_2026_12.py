@@ -14,7 +14,7 @@ import sys
 import tempfile
 import tkinter as tk
 import traceback
-from tkinter import filedialog, ttk
+from tkinter import filedialog, simpledialog, ttk
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -636,6 +636,26 @@ def die_sizes_that_cannot_be_read_or_made_are_said():
         assert run("18, 19.5-20.5, 42", generate) == (["Done"], True)                       # an ordinary list
 
 
+def a_key_height_set_can_be_saved_on_a_new_install():
+    keep = {k: dict(v) for k, v in app.key_presets.items()}
+    try:
+        app.key_presets.clear()
+        app.update_key_library_dropdown()
+        for field, text in (("make", "Conn"), ("model", "New Wonder"), ("size", "Alto")):
+            app.key_field_vars[field].set(text)
+        answers = iter(["My Conn", "My Presets"])
+        with standing_in(simpledialog, "askstring", lambda *a, **k: next(answers)):
+            app.on_save_key_preset()
+        assert boxes() == ["Preset Saved"], guard.shown
+        assert app.key_presets["My Presets"]["My Conn"]["make"] == "Conn"
+        assert app.key_library_var.get() == "My Presets" and list(app.key_preset_menu["values"]) == ["My Conn"]
+    finally:
+        app.key_presets.clear()
+        app.key_presets.update(keep)
+        config.save_presets(app.key_presets, config.KEY_PRESET_FILE)
+        app.update_key_library_dropdown()
+
+
 def main():
     global root, app
     try:
@@ -694,6 +714,8 @@ def main():
           a_center_hole_bigger_than_the_pad_is_refused)
     check('Die Inserts: a size that cannot be read or made is said (18mm was left out silently, 75 cut a hole larger than its ring)',
           die_sizes_that_cannot_be_read_or_made_are_said)
+    check('Key Heights: Save as Set works on a new install (there was no library to pick, so it never saved)',
+          a_key_height_set_can_be_saved_on_a_new_install)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

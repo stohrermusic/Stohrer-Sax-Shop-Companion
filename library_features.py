@@ -339,8 +339,11 @@ class LibraryFeaturesMixin:
             
         active_library = self.key_library_var.get()
         if not active_library or active_library == _("All Libraries"):
-            messagebox.showwarning(_("Save Error"), _("Please select a specific library to save to."))
-            return
+            # Nothing to select on a new install: ask for one, as Save as Preset does for pads
+            active_library = (simpledialog.askstring(_("Library Name"), _("Enter a library name to save to:"),
+                                                     initialvalue="My Presets") or "").strip()
+            if not active_library:
+                return
 
         make = self.key_field_vars['make'].get()
         model = self.key_field_vars['model'].get()
@@ -369,7 +372,9 @@ class LibraryFeaturesMixin:
         
         self.key_presets[active_library][name] = data
         if save_presets(self.key_presets, KEY_PRESET_FILE):
-            self.on_key_library_selected() 
+            self.update_key_library_dropdown()
+            self.key_library_var.set(active_library)
+            self.on_key_library_selected()
             messagebox.showinfo(_("Preset Saved"), _("Preset '{name}' saved successfully to '{active_library}'.").format(name=name, active_library=active_library))
 
     def on_load_key_preset(self, selected_name):
