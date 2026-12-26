@@ -960,6 +960,30 @@ def every_preset_field_tick_is_remembered():
         config.save_settings(keep)
 
 
+def the_group_table_stands_under_its_headings():
+    run = {"date": "2026-12-26 10:00:00", "horn_type": "Alto", "captures": [capture(), capture("C4", 261.63)]}
+    fresh_analyzer(One=tone_preset(sessions=[run]), Two=tone_preset(sessions=[run]))
+    app._toner_show_group_report([(n, p) for n, p in app._toner_presets["My Presets"].items()])
+    top = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][-1]
+    root.update()
+
+    def labels(w):
+        for c in w.winfo_children():
+            if isinstance(c, tk.Label):
+                yield c
+            yield from labels(c)
+    middle = {}
+    for c in labels(top):
+        middle.setdefault(c.cget("text"), []).append(c.winfo_rootx() + c.winfo_width() / 2)
+    heads = [middle[h][0] for h in ("Sess", "Caps", "Notes", "Cmpx", "Warm")]
+    below = next(c.winfo_rooty() for c in labels(top) if c.cget("text") == "Warm")
+    rows = [c for c in labels(top) if c.winfo_rooty() > below and c.cget("text").endswith("%")]
+    top_row = min(c.winfo_rooty() for c in rows)
+    cells = sorted(c.winfo_rootx() + c.winfo_width() / 2 for c in rows if c.winfo_rooty() == top_row)
+    top.destroy()
+    assert len(cells) == 2 and abs(cells[0] - heads[3]) < 3 and abs(cells[1] - heads[4]) < 3, (heads, cells)
+
+
 def main():
     global root, app
     try:
@@ -1004,6 +1028,8 @@ def main():
               a_mutated_preset_keeps_the_fields_settings_hides)
         check("Analyzer: Capture stays on the page once a preset is loaded (it fell off at the window's own size)",
               capture_stays_on_the_page_with_a_preset_loaded)
+        check("Harmonic Analysis: the Group Average table's numbers stand under their own headings",
+              the_group_table_stands_under_its_headings)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     check('Tooling: a refused G-code export leaves the file it was to replace alone (it deleted it)',

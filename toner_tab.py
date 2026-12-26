@@ -6397,17 +6397,13 @@ class TonerTabMixin:
         tbl_cv.pack(side="left", fill="both", expand=True, padx=5, pady=5)
         tbl_sb.pack(side="right", fill="y")
 
-        # Header
-        thdr = tk.Frame(tbl_inner, bg=bg)
-        thdr.pack(fill="x")
-        for text, w in [("Preset", 20), ("Sess", 5), ("Caps", 5),
-                        ("Notes", 5), ("Cmpx", 5), ("Warm", 5)]:
-            tk.Label(thdr, text=text, width=w, bg=bg, fg=fg,
-                     font=("Helvetica", 8, "bold")).pack(side="left")
+        # Header: one grid with the rows, since a width in characters is wider in bold
+        for col, (text, w) in enumerate([("Preset", 20), ("Sess", 5), ("Caps", 5),
+                                         ("Notes", 5), ("Cmpx", 5), ("Warm", 5)]):
+            tk.Label(tbl_inner, text=text, width=w, bg=bg, fg=fg,
+                     font=("Helvetica", 8, "bold")).grid(row=0, column=col)
 
-        for name, fp in grp['per_preset']:
-            trow = tk.Frame(tbl_inner, bg=bg)
-            trow.pack(fill="x")
+        for row, (name, fp) in enumerate(grp['per_preset'], start=1):
             # Find session count from preset_list
             n_sess = 0
             for pn, pd in preset_list:
@@ -6417,18 +6413,11 @@ class TonerTabMixin:
                     break
             disp_name = name[:20] + "\u2026" if len(name) > 20 else name
             td = fp.get('descriptors', {})
-            tk.Label(trow, text=disp_name, width=20, bg=bg, fg=fg,
-                     font=("Helvetica", 8), anchor="w").pack(side="left")
-            tk.Label(trow, text=str(n_sess), width=5, bg=bg, fg=fg,
-                     font=("Helvetica", 8)).pack(side="left")
-            tk.Label(trow, text=str(fp['capture_count']), width=5, bg=bg,
-                     fg=fg, font=("Helvetica", 8)).pack(side="left")
-            tk.Label(trow, text=str(fp['note_count']), width=5, bg=bg,
-                     fg=fg, font=("Helvetica", 8)).pack(side="left")
-            for key in ['richness', 'warmth']:
-                tk.Label(trow, text=f"{td.get(key, 0):.0%}", width=5,
-                         bg=bg, fg=fg,
-                         font=("Helvetica", 8)).pack(side="left")
+            cells = [disp_name, n_sess, fp['capture_count'], fp['note_count'],
+                     f"{td.get('richness', 0):.0%}", f"{td.get('warmth', 0):.0%}"]
+            for col, cell in enumerate(cells):
+                tk.Label(tbl_inner, text=str(cell), bg=bg, fg=fg,
+                         font=("Helvetica", 8)).grid(row=row, column=col, sticky="w" if col == 0 else "")
 
         # Context text
         ctx = (f"Group average across {grp['preset_count']} presets "
