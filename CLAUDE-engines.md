@@ -223,6 +223,7 @@ Tests: `test_tooling_frame_cut`, `test_tooling_e2e`, `test_release_3_0`, `test_f
 `cork` is a G-code material in `GCODE_PRESET_MATERIALS` and a Tooling material only (`config.TOOLING_GCODE_MATERIALS`). Its cut default is Matt's tested value; its kerf is not measured (no text may call it tested); its engraving ships at 0 and 0 on purpose.
 
 - A speed or power of 0 means "not set" (`config.engraving_is_set`), for any material. No generator may write `F0` or engrave at `S0`: leave the engraving out and write every cut.
+- **A cut or hole speed of 0 or less and a power outside 0 to 100 are refused** before a file is written, a stream starts or G-code Settings saves (`config.unusable_laser_operations`, `_laser_values_ok`; 2026-12-26).
 - Never silently: `_engraving_not_set_notice` in the Done box; Frame & Cut asks first (`_confirm_engraving_skipped`). The Speed & Power Test accepts 0 in its engraving fields.
 
 Tests: `test_cork_material`. History: `docs/decisions/tooling.md`.

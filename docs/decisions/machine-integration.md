@@ -234,3 +234,10 @@ Step 2 of the structural work (step 1, the `ui_dialogs` package: `user-interface
 
 **Reproducing it.** `tools/test_threads.py` builds, in child processes, Variables in cycles aged into the oldest generation and dropped, arms the collector with `gc.set_threshold(k, 1, 1)` for k = 1..12, starts a thread the old way, and bounds each child with 8 s; where a k hangs, the same k through `start_worker` must return. On Python 3.14 (Windows, the development machine) no k hangs: 3.14's collector is incremental and its `Thread.start` allocates differently from 3.11's, where CI saw the collection land in `_set_tstate_lock`; the check says so and passes on the scan and the unit checks (an AST scan: no `threading.Thread(` in a root module outside threads.py, no suite that owns a Tk root starting a raw thread; `start_worker` holds the collector off across `start()` and gives it back; holds nest and count across threads; a collector that was off stays off; `GcHeldRLock` is off while held, re-entrant, and a failed non-blocking acquire changes nothing). On the committed tree 01071f5 the suite is 1/7, naming the twelve sites. Only 3.14 was installed on the development machine; CI's 3.11 is where the reproduction can bite.
 
+## The audit's run-dialog fixes (2026-12-26)
+
+Read and driven with the simulated laser only; no machine was connected.
+
+- **Stop always stops.** After "Looks Good - Cut!", Stop, Home and the close box ask a question; a framing pass that ended while the question was up went on to the cut behind it, even after a Yes. A pass that ends then waits for the answer (`FalconRunDialog._ask_during_run`).
+- **A nudge arrow during the cut does nothing.** Grbl takes a jog only while idle and answers one in a running job with error:8, which ended the job with the piece half cut. Positioning and framing are as before.
+- **Speeds and powers no laser can run are refused before anything is written or streamed** (`config.unusable_laser_operations`: a cut or hole speed of 0 or less, a power outside 0 to 100; `_laser_values_ok` in machine_control.py and in G-code Settings). 0 in an engraving still means "not set". A speed of 0 used to go out as `F0`.
