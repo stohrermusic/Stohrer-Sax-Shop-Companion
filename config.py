@@ -603,6 +603,21 @@ GCODE_CUT_ONLY_KEYS = (
 )
 
 
+def presets_in_file(data, is_preset):
+    """The presets a preset file holds, by name. An export is flat; a copy of the program's own
+    library file has the libraries around them, and those come out as the export writes them,
+    "[library] name". What is not a preset is left out; a file with none raises TypeError."""
+    found = {}
+    for name, value in data.items() if isinstance(data, dict) else ():
+        if is_preset(value):
+            found[name] = value
+        elif isinstance(value, dict):
+            found.update({f"[{name}] {inner}": v for inner, v in value.items() if is_preset(v)})
+    if data and not found:
+        raise TypeError("File is not a valid preset dictionary.")
+    return found
+
+
 def file_name_part(text):
     """`text` as part of a file name: what the system does not allow in one becomes "-". Windows took
     "Bari: low" as an empty file called "Bari" and a stream nobody sees, and "a/b" is a folder."""

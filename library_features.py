@@ -4,6 +4,7 @@ import json
 import re
 
 from config import (
+    presets_in_file,
     read_json,
     ALL_KEY_HEIGHT_FIELDS, SCREW_SPECS_FILE, KEY_PRESET_FILE,
     save_presets, DEFAULT_SETTINGS, get_ssl_context
@@ -502,6 +503,8 @@ class LibraryFeaturesMixin:
             imported_presets = read_json(filepath)
             if not isinstance(imported_presets, dict):
                 raise TypeError("File is not a valid key height set file.")
+            imported_presets = presets_in_file(
+                imported_presets, lambda p: isinstance(p, dict) and ("heights" in p or "make" in p))
             
             target_lib = ImportTargetWindow(self.root, list(self.key_presets.keys())).get_target_library()
             if not target_lib:

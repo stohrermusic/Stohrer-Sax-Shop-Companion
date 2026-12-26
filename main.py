@@ -20,7 +20,7 @@ from config import (
     get_ssl_context, get_input_devices, migrate_analyzer_tab,
     rescan_input_devices, set_input_device, input_device_for,
     setup_logging, get_log_file,
-    settings_to_sizing_preset, settings_to_gcode_presets, file_name_part,
+    settings_to_sizing_preset, settings_to_gcode_presets, file_name_part, presets_in_file,
 )
 
 # Initialize translations BEFORE importing UI modules. Any module-level
@@ -2912,6 +2912,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
             imported_presets = read_json(filepath)
             if not isinstance(imported_presets, dict):
                 raise TypeError("File is not a valid preset dictionary.")
+            imported_presets = presets_in_file(
+                imported_presets, lambda p: isinstance(p, str) or (isinstance(p, dict) and isinstance(p.get("pads"), str)))
 
             target_lib = ImportTargetWindow(self.root, list(self.pad_presets.keys())).get_target_library()
             if not target_lib:

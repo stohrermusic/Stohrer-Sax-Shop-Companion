@@ -663,6 +663,60 @@ def a_height_with_a_comma_is_converted_too():
     assert convert_height("3,5", "mm", "mm") == "3,5"
 
 
+def import_file(run, data):
+    """What `run` (an import from a file) offers when the file holds `data`: the names in its window,
+    all of them then imported into the library My Presets; [] when it refuses the file."""
+    path = os.path.join(tempfile.mkdtemp(dir=TMP), "import.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f)
+
+    class Target:
+        def __init__(self, *a):
+            pass
+
+        def get_target_library(self):
+            return "My Presets"
+    offered = []
+    import library_features
+    import main
+    with standing_in(filedialog, "askopenfilename", lambda **k: path), standing_in(main, "ImportTargetWindow", Target), \
+            standing_in(library_features, "ImportTargetWindow", Target):
+        run()
+    for w in root.winfo_children():
+        if isinstance(w, ui_dialogs.ImportPresetsWindow):
+            offered = sorted(w.vars)
+            w.import_selected()
+    return offered
+
+
+def a_whole_library_file_imports_its_presets():
+    alto, flute = {"pads": "18.0 x 2\n", "notes": "mine"}, "7.0 x 4\n"
+    heights = {"make": "Conn", "model": "M", "size": "Alto", "units": "mm", "heights": {"low_b": "3.0"}}
+    for run, presets, good in ((app.on_import_pad_presets, app.pad_presets, {"Alto": alto, "Old": flute}),
+                               (app.on_import_key_sets, app.key_presets, {"Conn 1": heights})):
+        keep = {k: dict(v) for k, v in presets.items()}
+        try:
+            for wrap, names in ((False, sorted(good)), (True, sorted(f"[Horns] {n}" for n in good))):
+                presets.clear()
+                assert import_file(run, {"Horns": good} if wrap else good) == names, "the file's presets are not what is offered"
+                assert presets["My Presets"] == good, presets
+                assert boxes("showerror") == []
+                guard.shown.clear()
+            for data in ({"a": 5, "b": [1]}, {"a": {"b": 5}}, {"felt_offset": 0.75, "zones": {"on": True}}):
+                presets.clear()
+                assert import_file(run, data) == [] and boxes() == ["Import Error"], (data, guard.shown)
+                assert not any(presets.values()), presets
+                guard.shown.clear()
+            assert import_file(run, {**good, "junk": 7}) == sorted(good)                # one bad entry does not cost the rest
+            guard.shown.clear()
+        finally:
+            presets.clear()
+            presets.update(keep)
+            config.save_presets(presets, config.PAD_PRESET_FILE if presets is app.pad_presets else config.KEY_PRESET_FILE)
+            app.update_pad_library_dropdown()
+            app.update_key_library_dropdown()
+
+
 def main():
     global root, app
     try:
@@ -725,6 +779,8 @@ def main():
           a_key_height_set_can_be_saved_on_a_new_install)
     check('Key Heights: a height typed 3,5 is converted between mm and inches (it stayed 3,5 and became inches)',
           a_height_with_a_comma_is_converted_too)
+    check('Import presets: a whole-library file gives its presets and a file with none is refused (a blank preset was added)',
+          a_whole_library_file_imports_its_presets)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
