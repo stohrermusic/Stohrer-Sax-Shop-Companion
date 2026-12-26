@@ -343,7 +343,9 @@ def main():
         btns = [w.cget("text") for w in widgets(app._toner_library_row, tk.Button)]
         assert btns == ["Preset Library"], btns      # Compare and Export chart live in the library now
         assert not widgets(app._toner_chart_frame, tk.Button), "the button is in the chart's frame again"
-        # nothing loaded: the chart says what to do
+        # nothing loaded: the chart says what to do (with no sound input, as on GitHub's Windows
+        # machine, it says that instead: test_audit_2026_12 has that case)
+        app._toner_error_state = None
         chart_now()
         assert any("Load a preset" in t for t in chart_texts()), chart_texts()
         app._toner_stop()
@@ -460,6 +462,7 @@ def main():
                 app._toner_show_harmonics(h)
                 app._toner_show_tuner(False)
                 run(150)
+                app._toner_error_state = None       # the ordinary empty chart, sound input or not
                 chart_now()
                 lines = [i for i in cv.find_withtag("chart") if cv.type(i) == "text"
                          and "intonation" in cv.itemcget(i, "text")]
