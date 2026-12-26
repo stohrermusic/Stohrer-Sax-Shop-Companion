@@ -427,6 +427,31 @@ def a_blank_range_field_is_said_in_words():
     assert len(w.sizing_ranges) == 1
 
 
+def a_range_changed_without_update_is_asked_about():
+    editors = (("sizing", "sizing_range_felt_offset_var", "sizing_ranges", "felt_offset", 1.25),
+               ("dart", "range_overwrap_var", "dart_ranges", "overwrap", 0.8))
+    dart = {"min_size": 5.0, "max_size": 20.0, "overwrap": 0.5, "wrap_bonus": 0.75, "frequency_multiplier": 1.0,
+            "shape_factor": 0.5, "engraving_on": True}
+    for which, field, key, name, typed in editors:
+        for answer in (True, False, None):
+            before = {"sizing": 0.75, "dart": 0.5}[which]
+            w = open_sizing_rules(sizing_range_mode="range", sizing_ranges=[dict(A_RANGE)], dart_range_mode="range",
+                                  dart_ranges=[dict(dart)], darts_enabled=True)
+            assert not w._is_dirty(), "a window nobody touched"
+            getattr(w, field).set(typed)
+            guard.expect("Range not updated", answer=answer)
+            if answer:
+                guard.expect("Save changes as a preset?", answer=False)      # its No goes back to the window
+            w.on_apply()
+            asked = boxes("askyesnocancel")
+            assert asked == ["Range not updated"], f"{which}: Apply dropped the edit without a word ({guard.shown})"
+            assert getattr(w, key)[0][name] == (typed if answer else before), (which, answer, getattr(w, key))
+            assert w.top.winfo_exists() == (answer is not False), (which, answer)     # left out: nothing changed, applied
+            guard.shown.clear()
+            if w.top.winfo_exists():
+                w.top.destroy()
+
+
 def main():
     global root, app
     try:
@@ -471,6 +496,8 @@ def main():
           matts_key_heights_leave_the_users_own_alone)
     check('Sizing Rules: a blank or mistyped range field is said in words (it was an Unexpected Error)',
           a_blank_range_field_is_said_in_words)
+    check('Sizing Rules: a range changed without pressing Update is asked about (Apply dropped the change)',
+          a_range_changed_without_update_is_asked_about)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
