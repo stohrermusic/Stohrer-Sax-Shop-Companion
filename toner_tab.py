@@ -50,7 +50,7 @@ try:
         transpose_note, reverse_transpose_note, note_to_freq, player_note_name,
         compute_population_stats, percentile_rank,
         find_out_of_range_notes, note_name_to_midi,
-        unwrap_tone_import, TonePresetsImportError,
+        tone_presets_only, unwrap_tone_import, TonePresetsImportError,
         key_heights_link, key_heights_entry, key_heights_snapshot,
     )
     from intonation import IntonationError, run_from_captures, overlay as intonation_overlay
@@ -7120,7 +7120,7 @@ class TonerTabMixin:
         # A wrapped file carries the libraries with a format version;
         # one this app does not read yet is refused, and the file is left alone.
         try:
-            imported = unwrap_tone_import(imported)
+            imported = tone_presets_only(unwrap_tone_import(imported))
         except TonePresetsImportError as e:
             if "newer" in str(e):
                 reason = _("It was written by a newer version of the program. Update the app to import it.")

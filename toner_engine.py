@@ -2135,6 +2135,25 @@ def unwrap_tone_import(data):
     return data
 
 
+def tone_presets_only(data):
+    """An unwrapped import file, flat or nested, with only its tone presets (a dict with a list of
+    sessions, or a horn type): any JSON file was taken before, a pad preset file's lists too.
+    Raises TonePresetsImportError when the file holds something and none of it is one."""
+    def is_preset(p):
+        return isinstance(p, dict) and isinstance(p.get("sessions", []), list) and ("sessions" in p or "horn_type" in p)
+    kept = {}
+    for name, value in data.items():
+        if is_preset(value):
+            kept[name] = value
+        elif isinstance(value, dict):
+            presets = {k: v for k, v in value.items() if is_preset(v)}
+            if presets or not value:
+                kept[name] = presets
+    if data and not kept:
+        raise TonePresetsImportError("no tone preset in the file")
+    return kept
+
+
 # ---------------------------------------------------------------------------
 # The Key Heights link (2026-11-11). Matt: "analyzer should have an option to enter in
 # key heights, and to link a horn to an entry in the key heights library"; "that link

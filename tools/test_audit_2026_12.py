@@ -717,6 +717,35 @@ def a_whole_library_file_imports_its_presets():
             app.update_key_library_dropdown()
 
 
+def only_tone_presets_are_imported_as_such():
+    import copy
+    import toner_tab
+    keep = copy.deepcopy(app._toner_presets)
+    good = tone_preset()
+
+    def run(data):
+        path = os.path.join(tempfile.mkdtemp(dir=TMP), "import.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f)
+        app._toner_presets.clear()
+        with standing_in(filedialog, "askopenfilename", lambda **k: path), \
+                standing_in(toner_tab, "save_tone_presets", lambda *a, **k: True):
+            app._toner_import_presets()
+        shown = boxes()
+        guard.shown.clear()
+        return shown, {lib: sorted(p) for lib, p in app._toner_presets.items()}
+    try:
+        for data in ({"a": {"b": 5}}, {"My Presets": {"Alto": {"pads": "18.0 x 2", "notes": ""}}}, {"a": 1},
+                     {"format": "x", "format_version": 1, "libraries": {"L": {"P": [1]}}}):
+            assert run(data) == (["Invalid Format"], {}), (data, app._toner_presets)
+        assert run({"Horns": {"One": good}}) == (["Import Complete"], {"Horns": ["One"]})
+        assert run({"One": good}) == (["Import Complete"], {"Imported": ["One"]})
+        assert run({"Horns": {"One": good, "junk": 3}}) == (["Import Complete"], {"Horns": ["One"]})
+    finally:
+        app._toner_presets.clear()
+        app._toner_presets.update(keep)
+
+
 def main():
     global root, app
     try:
@@ -753,6 +782,8 @@ def main():
               the_tuner_settings_show_the_microphone_in_use)
         check('Import Settings from Folder: the imported tone library and Tooling settings are kept (the old ones replaced them)',
               an_import_is_what_the_program_goes_on_with)
+        check('Analyzer: Import presets refuses a file with no tone preset in it (its contents were added as presets)',
+              only_tone_presets_are_imported_as_such)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     check('Tooling: a refused G-code export leaves the file it was to replace alone (it deleted it)',
