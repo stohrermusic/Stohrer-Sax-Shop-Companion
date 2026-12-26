@@ -656,6 +656,13 @@ def a_key_height_set_can_be_saved_on_a_new_install():
         app.update_key_library_dropdown()
 
 
+def a_height_with_a_comma_is_converted_too():
+    from library_features import convert_height
+    assert convert_height("3,5", "mm", "in") == convert_height("3.5", "mm", "in") == "0.1378"
+    assert convert_height("0,25", "in", "mm") == "6.35" and convert_height("open", "mm", "in") == "open"
+    assert convert_height("3,5", "mm", "mm") == "3,5"
+
+
 def main():
     global root, app
     try:
@@ -716,6 +723,8 @@ def main():
           die_sizes_that_cannot_be_read_or_made_are_said)
     check('Key Heights: Save as Set works on a new install (there was no library to pick, so it never saved)',
           a_key_height_set_can_be_saved_on_a_new_install)
+    check('Key Heights: a height typed 3,5 is converted between mm and inches (it stayed 3,5 and became inches)',
+          a_height_with_a_comma_is_converted_too)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

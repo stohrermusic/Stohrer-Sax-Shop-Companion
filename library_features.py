@@ -158,7 +158,7 @@ def convert_height(value, old_unit, new_unit):
     if new_unit == old_unit:
         return value
     try:
-        val = float(value)
+        val = float(str(value).replace(",", "."))          # "3,5", as much of Europe writes it
     except (TypeError, ValueError):
         return value
     if new_unit == "in" and old_unit == "mm":
