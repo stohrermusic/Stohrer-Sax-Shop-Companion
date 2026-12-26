@@ -1258,8 +1258,8 @@ class TonerTabMixin:
                         mic_var.set(name)
                         break
 
-            listbox = tk.Listbox(input_frame, height=min(6, len(dev_names)),
-                                  width=45, font=("Helvetica", 9))
+            listbox = tk.Listbox(input_frame, height=min(6, len(dev_names)), exportselection=False,
+                                  width=45, font=("Helvetica", 9))       # text marked elsewhere keeps the pick
             listbox.pack(fill="x", pady=(0, 6))
             for name in dev_names:
                 listbox.insert(tk.END, name)

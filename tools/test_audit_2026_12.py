@@ -258,6 +258,33 @@ def accents_reach_the_exported_picture():
     assert ink("Alto A") == plain
 
 
+DEVICES = [(3, "Built-in Microphone"), (7, "USB Audio")]
+
+
+def with_two_microphones(open_dialog, title, use):
+    """Open a settings dialog on a computer with these two sound inputs, and use(its window)."""
+    app.settings["audio_input_device"], app.settings["audio_input_device_name"] = None, ""
+    with standing_in(config, "get_input_devices", lambda *a, **k: list(DEVICES)), \
+            standing_in(app, "_rescan_audio_devices", lambda: True):
+        config.set_input_device(app.settings, 7, DEVICES)
+        open_dialog()
+        use(window(title))
+
+
+def the_analyzer_settings_keep_the_microphone_picked():
+    def use(dlg):
+        lb = [w for w in walk(dlg) if isinstance(w, tk.Listbox)][0]
+        lb.selection_clear(0, "end")
+        lb.selection_set(1)
+        entry = [w for w in walk(dlg) if w.winfo_class() == "Entry"][0]
+        entry.selection_range(0, "end")                 # the pitch field, marked to type over
+        root.update()
+        assert lb.curselection() == (1,), f"the pick is gone: {lb.curselection()}"
+        button(dlg, "OK").invoke()
+        assert config.input_device_for(app.settings, DEVICES) == 3, app.settings["audio_input_device_name"]
+    with_two_microphones(app._toner_open_settings, "Analyzer Settings", use)
+
+
 def main():
     global root, app
     try:
@@ -288,6 +315,8 @@ def main():
               a_guided_note_goes_on_after_another_tab)
         check('Analyzer: accented names are readable on the exported PNG chart (each letter was a box)',
               accents_reach_the_exported_picture)
+        check('Analyzer Settings: the microphone picked stays picked while another field is edited',
+              the_analyzer_settings_keep_the_microphone_picked)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     print("=" * 60)
