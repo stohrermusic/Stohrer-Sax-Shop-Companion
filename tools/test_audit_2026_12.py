@@ -390,6 +390,43 @@ def matts_key_heights_leave_the_users_own_alone():
         config.save_presets(app.key_presets, config.KEY_PRESET_FILE)
 
 
+def open_sizing_rules(**settings):
+    """The Sizing Rules window on the app's settings with these changed: (its object, its window)."""
+    app.settings.update(settings)
+    made = []
+
+    class Window(ui_dialogs.OptionsWindow):
+        def __init__(self, *a, **k):
+            made.append(self)
+            super().__init__(*a, **k)
+    import main
+    with standing_in(main, "OptionsWindow", Window):
+        app.open_options_window()
+    return made[0]
+
+
+A_RANGE = {"min_size": 5.0, "max_size": 20.0, "felt_offset": 0.75, "card_to_felt_offset": 0.5, "leather_wrap_multiplier": 1.0,
+           "min_hole_size": 16.5, "felt_thickness": 3.175, "felt_thickness_unit": "mm"}
+
+
+def a_blank_range_field_is_said_in_words():
+    raised = []
+    w = open_sizing_rules(sizing_range_mode="range", sizing_ranges=[dict(A_RANGE)])
+    with standing_in(root, "report_callback_exception", lambda *e: raised.append(e[1])):
+        for typed in ("", "7,5", "abc"):
+            for add, var in ((w._add_sizing_range, w.sizing_range_min_var), (w._add_range, w.range_min_var),
+                             (w._add_eng_settings_range, w.eng_settings_range_min_var),
+                             (w._add_eng_placement_range, w.eng_placement_range_min_var), (w._update_sizing_range, w.sizing_range_min_var)):
+                var._tk.globalsetvar(var._name, typed)
+                try:
+                    add()
+                except tk.TclError as e:
+                    raise AssertionError(f"{typed!r} in a range field: the app's Unexpected Error box ({e})") from None
+                assert boxes() == ["Invalid value"], (typed, add.__name__, guard.shown)
+                guard.shown.clear()
+    assert len(w.sizing_ranges) == 1
+
+
 def main():
     global root, app
     try:
@@ -432,6 +469,8 @@ def main():
           a_refused_export_leaves_the_file_there_alone)
     check("Import Matt's Key Heights: a set of the user's own in that library stays (Overwrite removed it)",
           matts_key_heights_leave_the_users_own_alone)
+    check('Sizing Rules: a blank or mistyped range field is said in words (it was an Unexpected Error)',
+          a_blank_range_field_is_said_in_words)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

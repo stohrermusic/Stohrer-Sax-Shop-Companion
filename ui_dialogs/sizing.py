@@ -266,13 +266,16 @@ class OptionsWindow:
             self._capture_form_to_dict()
             return True
         except tk.TclError:
-            messagebox.showerror(
-                _("Invalid value"),
-                _("One of the numeric fields is empty or not a number.\n\n"
-                  "Please fix it before you {action}.").format(action=action or _("continue")),
-                parent=self.top,
-            )
+            self._say_bad_number(action or _("continue"))
             return False
+
+    def _say_bad_number(self, action):
+        messagebox.showerror(
+            _("Invalid value"),
+            _("One of the numeric fields is empty or not a number.\n\n"
+              "Please fix it before you {action}.").format(action=action),
+            parent=self.top,
+        )
 
     def _set_baseline_to_current(self):
         """Mark the current form state as the new clean baseline."""
@@ -1265,9 +1268,8 @@ class OptionsWindow:
 
     def _add_range(self):
         """Add a new range from the current editing fields."""
-        r = self._read_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_range_fields)
+        if r is None:
             return
         self.dart_ranges.append(r)
         self.dart_ranges.sort(key=lambda x: x["min_size"])
@@ -1279,9 +1281,8 @@ class OptionsWindow:
         if self.selected_range_index is None or self.selected_range_index >= len(self.dart_ranges):
             messagebox.showinfo(_("No Selection"), _("Select a range to update."))
             return
-        r = self._read_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_range_fields)
+        if r is None:
             return
         self.dart_ranges[self.selected_range_index] = r
         self.dart_ranges.sort(key=lambda x: x["min_size"])
@@ -1296,6 +1297,19 @@ class OptionsWindow:
         del self.dart_ranges[self.selected_range_index]
         self.selected_range_index = None
         self._refresh_range_combo()
+
+    def _range_from_fields(self, read):
+        """The range typed in a range editor's fields, or None once the user has been told what is
+        wrong with it (a blank field was the app's "Unexpected Error" box until 2026-12-26)."""
+        try:
+            r = read()
+        except tk.TclError:
+            self._say_bad_number(_("continue"))
+            return None
+        if r["min_size"] >= r["max_size"]:
+            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."), parent=self.top)
+            return None
+        return r
 
     # --- Sizing Fields Helper ---
 
@@ -1417,9 +1431,8 @@ class OptionsWindow:
         }
 
     def _add_sizing_range(self):
-        r = self._read_sizing_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_sizing_range_fields)
+        if r is None:
             return
         self.sizing_ranges.append(r)
         self.sizing_ranges.sort(key=lambda x: x["min_size"])
@@ -1430,9 +1443,8 @@ class OptionsWindow:
         if self.sizing_selected_range_index is None or self.sizing_selected_range_index >= len(self.sizing_ranges):
             messagebox.showinfo(_("No Selection"), _("Select a range to update."))
             return
-        r = self._read_sizing_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_sizing_range_fields)
+        if r is None:
             return
         self.sizing_ranges[self.sizing_selected_range_index] = r
         self.sizing_ranges.sort(key=lambda x: x["min_size"])
@@ -1497,9 +1509,8 @@ class OptionsWindow:
         }
 
     def _add_eng_settings_range(self):
-        r = self._read_eng_settings_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_eng_settings_range_fields)
+        if r is None:
             return
         self.eng_settings_ranges.append(r)
         self.eng_settings_ranges.sort(key=lambda x: x["min_size"])
@@ -1510,9 +1521,8 @@ class OptionsWindow:
         if self.eng_settings_selected_range_index is None or self.eng_settings_selected_range_index >= len(self.eng_settings_ranges):
             messagebox.showinfo(_("No Selection"), _("Select a range to update."))
             return
-        r = self._read_eng_settings_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_eng_settings_range_fields)
+        if r is None:
             return
         self.eng_settings_ranges[self.eng_settings_selected_range_index] = r
         self.eng_settings_ranges.sort(key=lambda x: x["min_size"])
@@ -1580,9 +1590,8 @@ class OptionsWindow:
         }
 
     def _add_eng_placement_range(self):
-        r = self._read_eng_placement_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_eng_placement_range_fields)
+        if r is None:
             return
         self.eng_placement_ranges.append(r)
         self.eng_placement_ranges.sort(key=lambda x: x["min_size"])
@@ -1593,9 +1602,8 @@ class OptionsWindow:
         if self.eng_placement_selected_range_index is None or self.eng_placement_selected_range_index >= len(self.eng_placement_ranges):
             messagebox.showinfo(_("No Selection"), _("Select a range to update."))
             return
-        r = self._read_eng_placement_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_eng_placement_range_fields)
+        if r is None:
             return
         self.eng_placement_ranges[self.eng_placement_selected_range_index] = r
         self.eng_placement_ranges.sort(key=lambda x: x["min_size"])
