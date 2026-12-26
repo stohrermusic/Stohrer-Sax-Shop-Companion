@@ -385,8 +385,9 @@ class TonerEngine:
     def set_sensitivity(self, value):
         self._sensitivity = max(0, min(100, int(value)))
 
-    def start(self, device=None):
-        """Start audio capture. Returns (success, error_message)."""
+    def start(self, device=None, keep_clock=False):
+        """Start audio capture. Returns (success, error_message). `keep_clock` leaves the
+        audio clock where it stood, for a capture that goes on after a pause."""
         if not AUDIO_AVAILABLE:
             return False, "Audio libraries not available.\nInstall numpy and sounddevice:\n  pip install numpy sounddevice"
 
@@ -397,7 +398,8 @@ class TonerEngine:
         self._window = np.hanning(FFT_SIZE).astype(np.float32)
         self._last_device = device
         self._stale_count = 0
-        self._samples_in = 0
+        if not keep_clock:
+            self._samples_in = 0
         self.last_error = None
 
         if self.synthetic_hz:

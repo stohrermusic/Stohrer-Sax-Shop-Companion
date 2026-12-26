@@ -206,12 +206,12 @@ def no_sound_input_is_said_on_the_chart():
     engine = app._toner_engine
     try:
         assert not app._toner_harmonics_on() and not app._toner_spectrum_canvas.winfo_viewable()
-        with standing_in(engine, "start", lambda device=None: (False, "no input device")):
+        with standing_in(engine, "start", lambda device=None, **k: (False, "no input device")):
             REAL["_toner_start"]()
         assert "Audio error: no input device" in said(), said()
         app._toner_show_stream_error("The stream stopped")      # and one that dies later, with its way back
         assert {"The stream stopped", "Click here to retry"} <= set(said()), said()
-        with standing_in(engine, "start", lambda device=None: (True, None)), \
+        with standing_in(engine, "start", lambda device=None, **k: (True, None)), \
                 standing_in(app, "_toner_animate", lambda: None), \
                 standing_in(app, "_toner_start", REAL["_toner_start"]):
             app._toner_retry()
@@ -221,6 +221,24 @@ def no_sound_input_is_said_on_the_chart():
         app._toner_error_state = None
         app.notebook.select(app.pad_tab)
         root.update()
+
+
+def a_guided_note_goes_on_after_another_tab():
+    fresh_analyzer()
+    engine = app._toner_engine
+    with standing_in(app, "_toner_animate", lambda: None), standing_in(engine, "synthetic_hz", 220.0):
+        try:
+            for state, kept in (("calibration", True), (None, False)):
+                app._toner_capture_state = None
+                REAL["_toner_start"]()
+                engine._samples_in = 10 * 44100          # ten seconds into the run, a note just begun
+                app._toner_capture_state = state
+                app._toner_stop()                        # the Tuner tab and back
+                REAL["_toner_start"]()
+                assert (engine.audio_time_s >= 10.0) is kept, (state, engine.audio_time_s)
+        finally:
+            app._toner_capture_state = None
+            app._toner_stop()
 
 
 def main():
@@ -249,6 +267,8 @@ def main():
               the_library_waits_while_a_capture_runs)
         check('Analyzer: a sound input that does not open is said on the chart (it was drawn on a hidden view only)',
               no_sound_input_is_said_on_the_chart)
+        check('Analyzer: a guided note goes on after a look at another tab (it waited as long again as the run had lasted)',
+              a_guided_note_goes_on_after_another_tab)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     print("=" * 60)

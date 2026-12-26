@@ -6514,7 +6514,9 @@ class TonerTabMixin:
         device = input_device_for(self.settings)      # by name: the index moves when devices come and go
         if sys.platform == 'linux':
             device = None  # Linux/PulseAudio: device selection unreliable, use system default
-        success, err = self._toner_engine.start(device=device)
+        # A capture left running on the way to another tab goes on where it stood: with its
+        # clock back at 0, a guided note waited for as long as the run had already lasted.
+        success, err = self._toner_engine.start(device=device, keep_clock=self._toner_capture_state is not None)
         if not success:
             self._toner_error_state = ("audio", err)
             self._toner_draw_audio_error()
