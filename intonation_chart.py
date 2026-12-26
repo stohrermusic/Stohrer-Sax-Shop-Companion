@@ -20,6 +20,7 @@ grab. No tkinter is imported here; the canvas renderer takes the widget as an
 argument. History: docs/decisions/toner.md.
 """
 import math
+import unicodedata
 import zlib
 
 try:
@@ -328,6 +329,31 @@ def _font(size, bold=False):
         return ImageFont.load_default()
 
 
+# Pillow's own font has no accented letters and no dashes and draws a box for each. A text that
+# has one is drawn in the first of these the system has (Windows, macOS, Linux).
+_SYSTEM_FONTS = ("segoeui.ttf", "arial.ttf", "Arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf")
+
+
+def _draws(font, ch):
+    """Whether the font has this character: one it lacks looks like one no font has."""
+    mask, none = font.getmask(ch), font.getmask("\U0010FFFD")
+    return mask.size != none.size or bytes(mask) != bytes(none)
+
+
+def _font_for(text, size, bold=False):
+    """(font, text) to draw: Pillow's own font whenever it has every letter."""
+    font = _font(size, bold)
+    if text.isascii() or all(_draws(font, c) for c in text if not c.isascii()):
+        return font, text
+    for name in _SYSTEM_FONTS:
+        try:
+            return ImageFont.truetype(name, size), text
+        except OSError:
+            continue
+    plain = unicodedata.normalize("NFKD", text.replace("\u2014", "-").replace("\u2013", "-"))
+    return font, "".join(c for c in plain if not unicodedata.combining(c))       # no font: no accents
+
+
 def _anchor_offset(anchor, w, h):
     """Where a w x h box's top-left sits relative to its anchor point, for any of the
     canvas anchors (n, s, e, w, their corners nw/ne/sw/se, center)."""
@@ -368,8 +394,7 @@ def render_png(prims, width, height, scale=1):
             else:
                 draw.polygon(poly, fill=p["color"])
         elif k == "text":
-            font = _font(int(p["size"] * S), p.get("bold"))
-            text = p["text"]
+            font, text = _font_for(p["text"], int(p["size"] * S), p.get("bold"))
             box = draw.textbbox((0, 0), text, font=font)
             w, h = box[2] - box[0], box[3] - box[1]
             if p.get("angle", 0) == 90:

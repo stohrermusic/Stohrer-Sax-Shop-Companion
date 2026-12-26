@@ -241,6 +241,23 @@ def a_guided_note_goes_on_after_another_tab():
             app._toner_stop()
 
 
+def accents_reach_the_exported_picture():
+    import io
+    import intonation_chart as C
+    from PIL import Image
+
+    def ink(text):
+        prim = {"kind": "text", "x": 100, "y": 20, "text": text, "color": C.TEXT, "anchor": "center", "size": C.FONT_PX}
+        return Image.open(io.BytesIO(C.render_png([prim], 200, 40, 2))).convert("L").tobytes()
+    blank = ink(" ")
+    for a, b in (("Ren\u00e9", "Ren\u00fc"), ("M\u00fcller", "M\u00e9ller"), ("A \u2014 B", "A \u00df B")):
+        assert ink(a) != blank and ink(a) != ink(b), f"{a!r} and {b!r} are drawn alike: boxes for letters"
+    # a text with none is drawn by the same font as ever, to the pixel
+    with standing_in(C, "_SYSTEM_FONTS", ()):
+        plain = ink("Alto A")
+    assert ink("Alto A") == plain
+
+
 def main():
     global root, app
     try:
@@ -269,6 +286,8 @@ def main():
               no_sound_input_is_said_on_the_chart)
         check('Analyzer: a guided note goes on after a look at another tab (it waited as long again as the run had lasted)',
               a_guided_note_goes_on_after_another_tab)
+        check('Analyzer: accented names are readable on the exported PNG chart (each letter was a box)',
+              accents_reach_the_exported_picture)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     print("=" * 60)
