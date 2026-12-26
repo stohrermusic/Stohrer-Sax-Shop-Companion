@@ -503,6 +503,8 @@ GUARDED_SUITES = (
     "test_tls_context",
     # the audit's faults (2026-11-10: drives the reset handler and the bed check through the real boxes)
     "test_audit_fixes",
+    # the December 2026 audit's fixes (builds the app, drives dialogs on every tab)
+    "test_audit_2026_12",
 )
 
 

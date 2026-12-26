@@ -1,0 +1,170 @@
+"""Gates for the bugs the December 2026 audit found by pressing every button and fixed. Each check
+fails on the code as it was (commit 0fe63cc, version 3.01) and says in its name what went wrong
+for the user. The two in the laser's run dialog are in test_framing_loop_handoff.
+
+The app is built once, on an isolated profile (SAXSHOP_CONFIG_DIR); message boxes and file dialogs
+through box_guard; no serial port, camera or audio stream is opened (the Analyzer is never started).
+Self-skips without a display; the Analyzer's checks also without the audio libraries.
+
+    python tools/test_audit_2026_12.py [words from a check's name]
+"""
+import json
+import os
+import sys
+import tempfile
+import time
+import tkinter as tk
+import traceback
+from tkinter import filedialog, messagebox, simpledialog, ttk
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+_PROFILE = tempfile.mkdtemp(prefix="ssc-audit-2026-12-")
+os.environ["SAXSHOP_CONFIG_DIR"] = _PROFILE
+with open(os.path.join(_PROFILE, "app_settings.json"), "w", encoding="utf-8") as _f:
+    json.dump({"toner_record_wav": False, "seen_calibration_tutorial": True}, _f)
+
+import box_guard  # noqa: E402
+guard = box_guard.install()
+
+from i18n import init_translation  # noqa: E402
+init_translation("en")
+
+import config  # noqa: E402
+import ui_dialogs  # noqa: E402
+
+results = []
+root = app = None
+TMP = tempfile.mkdtemp(prefix="ssc-audit-2026-12-files-")
+
+
+def check(name, fn):
+    if len(sys.argv) > 1 and not all(w.lower() in name.lower() for w in sys.argv[1:]):
+        return
+    try:
+        if fn() is False:
+            raise AssertionError("returned False")
+        box_guard.settle()
+        print(f"  PASS  {name}")
+        results.append(True)
+    except Exception as e:
+        print(f"  FAIL  {name}: {type(e).__name__}: {e}{box_guard.reset()}")
+        traceback.print_exc()
+        results.append(False)
+    finally:
+        guard.shown.clear()
+        for w in root.winfo_children() if root else ():
+            if isinstance(w, tk.Toplevel):
+                w.destroy()
+
+
+def walk(w):
+    yield w
+    for c in w.winfo_children():
+        yield from walk(c)
+
+
+def button(top, text):
+    """The button with this text, in this window."""
+    found = [w for w in walk(top) if w.winfo_class() in ("Button", "TButton") and str(w.cget("text")) == text]
+    assert found, f"no button {text!r}"
+    return found[0]
+
+
+def window(title):
+    """The one open window with this title."""
+    found = [w for w in walk(root) if isinstance(w, tk.Toplevel) and w.title() == title]
+    assert found, f"no window {title!r}"
+    return found[-1]
+
+
+def boxes(kind=None):
+    """The titles of the message boxes shown in this check so far."""
+    return [t for k, t, _m in guard.shown if kind in (None, k)]
+
+
+class standing_in:
+    """obj.name is `value` inside the with, and what it was after."""
+
+    def __init__(self, obj, name, value):
+        self.obj, self.name, self.value = obj, name, value
+
+    def __enter__(self):
+        self.old = getattr(self.obj, self.name)
+        setattr(self.obj, self.name, self.value)
+
+    def __exit__(self, *exc):
+        setattr(self.obj, self.name, self.old)
+
+
+# ---------------------------------------------------------------------------
+# The Analyzer
+# ---------------------------------------------------------------------------
+def capture(note="A#3", hz=233.08):
+    return {"note": note, "fundamental_freq": hz, "harmonics_db": [0.0, -3.0, -6.0, -10.0, -14.0],
+            "harmonic_cents": [0.0] * 5, "timestamp": "2026-12-01 10:00:00", "n_frames": 30, "method": "free",
+            "signal_level": 0.5, "spectral_centroid": 900.0}
+
+
+def tone_preset(**extra):
+    return {"horn_type": "Alto", "horn_make": "Yamaha", "horn_model": "62", "serial": "", "player": "P",
+            "mouthpiece": "S80", "reed": "", "ligature": "", "mic_position": "", "room": "", "preamp": "",
+            "mic_type": "condenser", "mic_model": "AT2020", "notes": "", "created": "2026-12-01", "sessions": [], **extra}
+
+
+def fresh_analyzer(**presets):
+    """The Analyzer with these presets in My Presets, nothing loaded and no run."""
+    app._toner_presets.clear()
+    app._toner_presets["My Presets"] = {n.replace("_", " "): p for n, p in presets.items()}
+    app._toner_capture_state = None
+    app._toner_active_library = app._toner_active_preset = app._toner_active_session = None
+    app._toner_compare_runs = []
+    app._toner_update_preset_label()
+
+
+def unsaved_run():
+    app._toner_active_session = {"date": "2026-12-26 10:00:00", "horn_type": "Alto", "captures": [capture(), capture("C4", 261.63)]}
+
+
+def the_summary_keeps_a_run_kept_for_now():
+    fresh_analyzer()
+    unsaved_run()
+    app._toner_show_coverage_summary()
+    button(window("Capture Summary"), "Done").invoke()
+    assert app._toner_has_unsaved_run(), "Done on the summary threw the run away"
+    # a run that belongs to a preset is on disk: Done lets go of it, as before
+    fresh_analyzer(Alto_A=tone_preset())
+    app._toner_active_library, app._toner_active_preset = "My Presets", "Alto A"
+    unsaved_run()
+    with standing_in(app, "_toner_notes_dialog", lambda *a, **k: None):
+        app._toner_show_coverage_summary()
+        button(window("Capture Summary"), "Done").invoke()
+    assert app._toner_active_session is None
+
+
+def main():
+    global root, app
+    try:
+        root = tk.Tk()
+    except tk.TclError as e:
+        print(f"Skipping: no display available ({e})")
+        return 0
+    from main import PadSVGGeneratorApp
+    root.geometry("+0+0")
+    app = PadSVGGeneratorApp(root)
+    root.update()
+    print("The December 2026 audit's fixes")
+    print("=" * 60)
+    if getattr(app, "_toner_engine", None) is not None:
+        check("Analyzer: 'Keep for now', then Done on the summary, keeps the run (it was thrown away)",
+              the_summary_keeps_a_run_kept_for_now)
+    else:
+        print("  the Analyzer's checks skipped: no audio libraries here")
+    print("=" * 60)
+    print(f"{sum(results)}/{len(results)} passed")
+    return 0 if all(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

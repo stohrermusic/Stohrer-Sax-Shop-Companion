@@ -4062,6 +4062,9 @@ class TonerTabMixin:
 
         def done_with_notes():
             dlg.destroy()
+            # A record-first run kept for now is saved nowhere yet: it stays
+            if self._toner_has_unsaved_run():
+                return
             # Clear session — it's saved, don't carry it to the next preset
             session_lib = self._toner_active_library
             session_prof = self._toner_active_preset
