@@ -2861,7 +2861,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         # Delete individual preset
         selected_preset = self.pad_preset_var.get()
 
-        if not selected_preset or selected_preset.startswith("Load"):
+        if not selected_preset or selected_preset == _("Load Pad Preset"):
             messagebox.showwarning(_("Delete Error"), _("Please load a set to delete."))
             return
 

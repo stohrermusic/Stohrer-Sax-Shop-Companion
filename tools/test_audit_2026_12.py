@@ -762,6 +762,23 @@ def the_center_button_says_ctr_at_start_when_it_is():
         app._set_edge_bias(keep)
 
 
+def a_pad_preset_named_load_can_be_deleted():
+    app.pad_presets.setdefault("My Presets", {})["Loaner alto"] = {"pads": "18.0 x 2", "notes": ""}
+    app.pad_presets["My Presets"]["Load test"] = {"pads": "18.0 x 2", "notes": ""}
+    app.update_pad_library_dropdown()
+    app.pad_library_var.set("My Presets")
+    app.on_pad_library_selected()
+    app.pad_preset_var.set("Load test")
+    guard.expect("Delete Pad Preset", answer=True)
+    app.on_delete_pad_preset()
+    assert "Load test" not in app.pad_presets["My Presets"], "still there"
+    guard.shown.clear()
+    app.on_delete_pad_preset()                                                          # nothing picked: said, nothing deleted
+    assert boxes() == ["Delete Error"] and "Loaner alto" in app.pad_presets["My Presets"], guard.shown
+    del app.pad_presets["My Presets"]["Loaner alto"]
+    config.save_presets(app.pad_presets, config.PAD_PRESET_FILE)
+
+
 def main():
     global root, app
     try:
@@ -830,6 +847,8 @@ def main():
           a_whole_library_file_imports_its_presets)
     check('Edge Bias: the center button reads ctr after a restart when center is what is set (it read off)',
           the_center_button_says_ctr_at_start_when_it_is)
+    check('Pad presets: one whose name starts with Load can be deleted (it only said to load a set)',
+          a_pad_preset_named_load_can_be_deleted)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
