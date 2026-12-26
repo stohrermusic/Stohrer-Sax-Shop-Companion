@@ -2130,7 +2130,10 @@ class TonerTabMixin:
         runs, prims = self._toner_chart_prims(w, h)
         self._toner_chart_last_prims = prims
         intonation_chart.draw_on_canvas(cv, prims, tag="chart")
-        if not any(r.readings for r in runs):
+        has_data = any(r.readings for r in runs)
+        if getattr(self, '_toner_error_state', None):
+            self._toner_draw_error_on_chart(cv, 44 if has_data else h / 2)
+        elif not has_data:
             if any(sum(r.left_out.values()) for r in runs):
                 text = _("No take matched its note.")
             elif self._toner_active_preset or self._toner_compare_runs:
@@ -6517,6 +6520,8 @@ class TonerTabMixin:
             self._toner_draw_audio_error()
             return
 
+        if getattr(self, '_toner_error_state', None):
+            self._toner_chart_changed()              # the chart showed it
         self._toner_error_state = None
         self._toner_running = True
         self._toner_pacer.reset()
@@ -6542,6 +6547,21 @@ class TonerTabMixin:
         c.create_text(c.winfo_width() / 2, c.winfo_height() / 2,
                       text=_("Audio error: {err}").format(err=state[1]),
                       fill="#FF4444", font=("Helvetica", 12), tags="error")
+        self._toner_chart_changed()
+
+    def _toner_draw_error_on_chart(self, cv, y):
+        """The audio error in words on the chart, the one view that is always
+        shown (the spectrum canvas above is hidden while HARMONICS is off,
+        and a dead sound input then said nothing at all)."""
+        kind, err = self._toner_error_state
+        w = cv.winfo_width()
+        text = _("Audio error: {err}").format(err=err) if kind == "audio" else err
+        item = cv.create_text(w / 2, y, text=text, fill="#CC0000", width=max(60, w - 80), justify="center",
+                              font=("Helvetica", 12), tags=("chart", "error"))
+        if kind == "stream":
+            cv.create_text(w / 2, cv.bbox(item)[3] + 14, text=_("Click here to retry"), fill="#0066CC",
+                           font=("Helvetica", 11, "underline"), tags=("chart", "error", "error_retry"))
+            cv.tag_bind("error_retry", "<Button-1>", lambda e: self._toner_retry())
 
     def _toner_stop(self):
         """Stop the toner (audio + animation)."""
@@ -6649,6 +6669,7 @@ class TonerTabMixin:
                           tags=("error", "error_retry"))
             c.tag_bind("error_retry", "<Button-1>",
                        lambda e: self._toner_retry())
+        self._toner_chart_changed()
 
     def _toner_retry(self):
         """Retry starting the toner after a stream error."""

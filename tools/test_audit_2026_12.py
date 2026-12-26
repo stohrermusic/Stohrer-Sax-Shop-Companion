@@ -36,6 +36,7 @@ import ui_dialogs  # noqa: E402
 
 results = []
 root = app = None
+REAL = {}               # the app's own methods main() stands in for
 TMP = tempfile.mkdtemp(prefix="ssc-audit-2026-12-files-")
 
 
@@ -193,6 +194,35 @@ def the_library_waits_while_a_capture_runs():
     assert set(after.values()) == {"normal"}, after
 
 
+def no_sound_input_is_said_on_the_chart():
+    fresh_analyzer()
+    app.notebook.select(app.toner_tab_frame)            # app._toner_start is stood in for by main()
+    root.update()
+
+    def said():
+        app._toner_draw_chart()
+        cv = app._toner_chart_canvas
+        return [cv.itemcget(i, "text") for i in cv.find_withtag("chart") if cv.type(i) == "text"]
+    engine = app._toner_engine
+    try:
+        assert not app._toner_harmonics_on() and not app._toner_spectrum_canvas.winfo_viewable()
+        with standing_in(engine, "start", lambda device=None: (False, "no input device")):
+            REAL["_toner_start"]()
+        assert "Audio error: no input device" in said(), said()
+        app._toner_show_stream_error("The stream stopped")      # and one that dies later, with its way back
+        assert {"The stream stopped", "Click here to retry"} <= set(said()), said()
+        with standing_in(engine, "start", lambda device=None: (True, None)), \
+                standing_in(app, "_toner_animate", lambda: None), \
+                standing_in(app, "_toner_start", REAL["_toner_start"]):
+            app._toner_retry()
+        app._toner_stop()
+        assert not [t for t in said() if "stopped" in t or "error" in t.lower()], said()
+    finally:
+        app._toner_error_state = None
+        app.notebook.select(app.pad_tab)
+        root.update()
+
+
 def main():
     global root, app
     try:
@@ -203,6 +233,10 @@ def main():
     from main import PadSVGGeneratorApp
     root.geometry("+0+0")
     app = PadSVGGeneratorApp(root)
+    for name in ("_toner_start", "_tuner_start"):       # selecting a tab opens no microphone here
+        REAL[name] = getattr(app, name, None)
+        setattr(app, name, lambda: None)
+    app._toner_mic_checked = True                       # nor asks which one this is
     root.update()
     print("The December 2026 audit's fixes")
     print("=" * 60)
@@ -213,6 +247,8 @@ def main():
               a_new_preset_asks_about_an_unsaved_run)
         check('Analyzer: Load, Delete and the like wait while a capture runs (the rest of the take was lost)',
               the_library_waits_while_a_capture_runs)
+        check('Analyzer: a sound input that does not open is said on the chart (it was drawn on a hidden view only)',
+              no_sound_input_is_said_on_the_chart)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
     print("=" * 60)
