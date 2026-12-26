@@ -1954,6 +1954,8 @@ class ToolingTabMixin:
             dlg.destroy()
 
         tk.Button(dlg, text=_("OK"), command=on_ok, width=10).pack(pady=(5, 15))
+        dlg.update_idletasks()      # some languages need more room than 420 x 310
+        dlg.geometry(f"{max(420, dlg.winfo_reqwidth())}x{max(310, dlg.winfo_reqheight())}")
 
     def _on_generate_kerf_svg(self):
         """Generate SVG kerf test pattern."""

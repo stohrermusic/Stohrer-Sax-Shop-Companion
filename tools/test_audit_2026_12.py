@@ -1123,6 +1123,25 @@ def the_kerf_steps_give_the_number_the_program_needs():
     assert not any("full kerf" in t for t in said), said
 
 
+def the_kerf_steps_fit_their_window_in_every_language():
+    app.settings["seen_kerf_test_tutorial"] = False
+    try:
+        for lang in ("en", "de", "fr", "es", "it"):
+            init_translation(lang)
+            app._show_kerf_instructions(_("Felt"))
+            dlg = window(_("Kerf Test — {material_name}").format(material_name=_("Felt")))
+            for _i in range(200):                           # the window manager gives the size a moment later
+                dlg.update()
+                if dlg.winfo_width() >= dlg.winfo_reqwidth() and dlg.winfo_height() >= dlg.winfo_reqheight():
+                    break
+                time.sleep(0.01)
+            has, needs = (dlg.winfo_width(), dlg.winfo_height()), (dlg.winfo_reqwidth(), dlg.winfo_reqheight())
+            assert has[0] >= needs[0] and has[1] >= needs[1], f"{lang}: the window is {has}, its text needs {needs}"
+            dlg.destroy()
+    finally:
+        init_translation("en")
+
+
 def main():
     global root, app
     try:
@@ -1219,6 +1238,8 @@ def main():
           the_user_is_told_which_file_is_damaged)
     check('Kerf Test: the steps give the kerf the program needs, (hole - disc) / 2, so a disc comes out at size',
           the_kerf_steps_give_the_number_the_program_needs)
+    check('Kerf Test: the steps are not cut off in any language',
+          the_kerf_steps_fit_their_window_in_every_language)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
