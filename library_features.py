@@ -560,8 +560,8 @@ class LibraryFeaturesMixin:
             if not overwrite:
                 return
 
-        # Import into Matt's Library
-        self.key_presets[LIBRARY_NAME] = all_presets
+        # Import into Matt's Library: sets of the same name are replaced, any other the user keeps there stays
+        self.key_presets.setdefault(LIBRARY_NAME, {}).update(all_presets)
         count = len(all_presets)
 
         if count > 0:

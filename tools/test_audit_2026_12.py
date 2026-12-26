@@ -357,6 +357,39 @@ def a_refused_export_leaves_the_file_there_alone():
             app.settings["gcode_settings"][m]["kerf_width"] = k
 
 
+class WebFile:
+    """What urlopen gives back for a file on the website."""
+
+    def __init__(self, data):
+        self.data = json.dumps(data).encode("utf-8")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        pass
+
+    def read(self):
+        return self.data
+
+
+def matts_key_heights_leave_the_users_own_alone():
+    import urllib.request
+    before = dict(app.key_presets)
+    try:
+        app.key_presets["Matt's Library"] = {"My own Buescher": {"heights": {}}, "Mark VI": {"heights": {"old": "1"}}}
+        guard.expect("Overwrite Existing?", answer=True)
+        with standing_in(urllib.request, "urlopen", lambda *a, **k: WebFile({"M": {"Mark VI": {"heights": {"new": "2"}}}})):
+            app.on_import_matts_key_heights()
+        lib = app.key_presets["Matt's Library"]
+        assert set(lib) == {"My own Buescher", "Mark VI"}, f"the user's own set is gone: {list(lib)}"
+        assert lib["Mark VI"]["heights"] == {"new": "2"}, lib
+    finally:
+        app.key_presets.clear()
+        app.key_presets.update(before)
+        config.save_presets(app.key_presets, config.KEY_PRESET_FILE)
+
+
 def main():
     global root, app
     try:
@@ -397,6 +430,8 @@ def main():
         print("  the Analyzer's checks skipped: no audio libraries here")
     check('Tooling: a refused G-code export leaves the file it was to replace alone (it deleted it)',
           a_refused_export_leaves_the_file_there_alone)
+    check("Import Matt's Key Heights: a set of the user's own in that library stays (Overwrite removed it)",
+          matts_key_heights_leave_the_users_own_alone)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
