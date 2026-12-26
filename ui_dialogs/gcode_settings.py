@@ -19,6 +19,12 @@ import ui_dialogs as _pkg   # the dialogs suites stand in for are looked up thro
 # G-CODE SETTINGS DIALOG
 # ==========================================
 
+def _fill_density(spacing):
+    """The Fill density slider's place (0 to 100) for a line spacing in mm: 0.3 is 0, 0.08 is 100.
+    Rounded, so a place saved comes back as itself; cut off, it slipped a step on half of them."""
+    return max(0, min(100, round((0.3 - spacing) / 0.22 * 100)))
+
+
 class GcodeSettingsWindow:
     """Dialog for configuring G-code laser settings per material."""
 
@@ -363,9 +369,7 @@ class GcodeSettingsWindow:
         current_spacing = mat_settings.get("filled_line_spacing", default_spacing)
         # Map line spacing to density: less=0.3mm, more=0.08mm
         # Slider value 0-100, density = 0.3 - (slider/100) * 0.22
-        density_val = int((0.3 - current_spacing) / 0.22 * 100)
-        density_val = max(0, min(100, density_val))
-        density_var = tk.IntVar(value=density_val)
+        density_var = tk.IntVar(value=_fill_density(current_spacing))
         self.vars[mat_key]['fill_density'] = density_var
 
         density_frame = tk.Frame(frame, bg=DIALOG_BG)
@@ -714,8 +718,7 @@ class GcodeSettingsWindow:
         v['filled_engraving']['passes'].set(int(g("filled_engraving_passes", 1)))
 
         spacing = g("filled_line_spacing", 0.15)
-        density_val = int((0.3 - spacing) / 0.22 * 100)
-        v['fill_density'].set(max(0, min(100, density_val)))
+        v['fill_density'].set(_fill_density(spacing))
 
         v['hole']['speed'].set(int(g("hole_speed", 300)))
         v['hole']['power'].set(g("hole_power", 30))
@@ -1112,9 +1115,7 @@ class GcodeSettingsWindow:
 
             # Reset fill density
             default_spacing = mat_defaults.get("filled_line_spacing", 0.15)
-            density_val = int((0.3 - default_spacing) / 0.22 * 100)
-            density_val = max(0, min(100, density_val))
-            self.vars[mat_key]['fill_density'].set(density_val)
+            self.vars[mat_key]['fill_density'].set(_fill_density(default_spacing))
 
             # Reset other operations
             for op_key, _label in self.OPERATIONS:

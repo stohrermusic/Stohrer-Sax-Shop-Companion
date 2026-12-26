@@ -934,6 +934,20 @@ def an_import_counts_only_real_conflicts():
         app.update_pad_library_dropdown()
 
 
+def the_fill_density_stays_where_it_was_put():
+    keep = app.settings["gcode_settings"]["felt"]["filled_line_spacing"]
+    try:
+        for place in (25, 77, 68):
+            app.settings["gcode_settings"]["felt"]["filled_line_spacing"] = round(0.3 - place / 100 * 0.22, 3)     # as saved
+            w = open_gcode_settings()
+            got = w.vars["felt"]["fill_density"].get()
+            w.top.destroy()
+            root.update()
+            assert got == place, f"saved at {place}, comes back at {got}"
+    finally:
+        app.settings["gcode_settings"]["felt"]["filled_line_spacing"] = keep
+
+
 def main():
     global root, app
     try:
@@ -1016,6 +1030,8 @@ def main():
           a_damaged_file_does_not_replace_the_users_library)
     check('Import presets: only real conflicts are counted as renamed (every preset of an export was)',
           an_import_counts_only_real_conflicts)
+    check('G-code Settings: the fill density slider comes back where it was put (it slipped a step each time)',
+          the_fill_density_stays_where_it_was_put)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
