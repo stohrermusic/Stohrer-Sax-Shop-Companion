@@ -984,6 +984,59 @@ def the_group_table_stands_under_its_headings():
     assert len(cells) == 2 and abs(cells[0] - heads[3]) < 3 and abs(cells[1] - heads[4]) < 3, (heads, cells)
 
 
+def a_finished_scrap_session_forgets_what_it_cut():
+    first, second = "18.0 x 4\n25.0 x 2", "18.0 x 5\n30.0 x 1"      # one horn's list, then the next horn's
+    folder = pad_job(first)
+    app.scrap_mode_var.set(True)
+    keep_ask, keep_preview = filedialog.askdirectory, app.preview_var.get()
+    filedialog.askdirectory = lambda **k: folder
+    placed = []
+    keep_record, app._record_job = app._record_job, lambda *a, **k: placed.append(k.get("placed_count"))
+
+    def type_in(text):
+        app.pad_entry.delete("1.0", "end")
+        app.pad_entry.insert("1.0", text)
+
+    def frame_and_cut():                        # the scrap half of Frame & Cut; no machine, the cut taken as complete
+        pads = app.parse_pad_list(app.pad_entry.get("1.0", "end"))
+        out = app._scrap_begin_partial(pads, 0, "felt", 304.8, 304.8, None, ask_save_dir=False)
+        if out is not None:
+            placed.append(len(out[0]))
+            app._frame_cut_scrap_advance(len(out[0]), out[1])
+    try:
+        for how in (app.on_generate_svg, app.on_generate_gcode, frame_and_cut):
+            placed.clear()
+            type_in(first)
+            how()
+            assert placed == [6] and boxes() == ["Session Complete!"], (how, placed, guard.shown)
+            assert not app.scrap_session["active"] and app.scrap_remaining_window is None, how
+            # what is in the window stays: the tick, the list, the material (free to change again)
+            assert app.scrap_mode_var.get() and app.pad_entry.get("1.0", "end").strip() == first, how
+            assert app.material_vars["felt"].get() and str(app.material_checkboxes["card"].cget("state")) == "normal", how
+            type_in(second)
+            how()
+            assert placed == [6, 6], f"the next horn's 6 pads: {placed[1:]} were cut ({how})"
+            guard.shown.clear()
+        # a list with nothing left in it, typed before the session was finished, ends it too
+        for how in (app.on_generate_svg, app.on_generate_gcode, frame_and_cut):
+            app._start_scrap_session(app.parse_pad_list("18.0 x 9"), "felt", folder, 0)
+            app.scrap_session.update(done={18.0: 5}, scrap_count=1)
+            type_in("18.0 x 3")
+            placed.clear()
+            how()
+            assert placed == [] and boxes() == ["Session Complete"] and not app.scrap_session["active"], (how, guard.shown)
+            guard.shown.clear()
+            how()
+            assert placed == [3], (how, placed)
+            guard.shown.clear()
+    finally:
+        filedialog.askdirectory, app._record_job = keep_ask, keep_record
+        app.preview_var.set(keep_preview)
+        guard.shown.clear()
+        app._clear_scrap_session()
+        app.scrap_mode_var.set(False)
+
+
 def main():
     global root, app
     try:
@@ -1072,6 +1125,8 @@ def main():
           the_fill_density_stays_where_it_was_put)
     check("Analyzer Settings: every preset field's tick is remembered (Mic Position was forgotten on closing)",
           every_preset_field_tick_is_remembered)
+    check("Scrap Mode: a finished session forgets what it cut, so the next horn's list is cut whole (SVG, G-code, Frame & Cut)",
+          a_finished_scrap_session_forgets_what_it_cut)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

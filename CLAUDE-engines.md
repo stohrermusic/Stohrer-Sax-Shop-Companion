@@ -66,6 +66,7 @@ Allows users to place pads across multiple irregular scrap pieces instead of req
 
 - The pad list box stays editable and is re-read on every Generate and Frame & Cut: `_scrap_pads_for_this_scrap(pads)` subtracts the session's per-size `done` tally. `_scrap_record_result(remaining)` is the one commit point (SVG, G-code and `_frame_cut_scrap_advance` route through it, before anything overwrites `remaining_pads`).
 - `pending` (what the current scrap's nest placed) is set by `_scrap_set_pending` and cleared by `_scrap_record_result`; `_scrap_abandon_pending` runs from a `finally` in both scrap generators and `on_frame_and_cut`, so every non-commit exit restores Remaining.
+- A finished session is forgotten: every "all pads placed" message is followed by `_clear_scrap_session()`, so the next list is cut whole; the tick, the list and the sheet stay in the window (Matt, 2026-12-26).
 - No ordering search: the large-batch optimizer was removed. Do not reintroduce one without a measured win on a real list.
 
 Tests: `test_scrap_live_list`, `test_scrap_pending`, `test_scrap_partial_nest`. History: `docs/decisions/nesting-and-scrap.md`.

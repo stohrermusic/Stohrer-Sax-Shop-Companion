@@ -258,6 +258,7 @@ class MachineControlMixin:
         if remaining_count == 0:
             messagebox.showinfo(_("Session Complete!"),
                                 _("All pads have been placed!"))
+            self._clear_scrap_session()     # done: the next list starts fresh
         else:
             self._show_scrap_continue_dialog(
                 placed_count, scrap_num, remaining_count)

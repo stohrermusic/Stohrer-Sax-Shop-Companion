@@ -48,4 +48,8 @@ Users can draw custom polygon shapes for irregular leather skins. Grid size: def
 
 ### A session Frame & Cut began (2026-12-26)
 
-Generate SVG in a Scrap Mode session that Frame & Cut had started failed for want of an output folder, which only the generators asked for; it asks now. Open, for Matt: the done tally outlives "Session complete", so the next horn's list is cut short by what the last one had in the same sizes.
+Generate SVG in a Scrap Mode session that Frame & Cut had started failed for want of an output folder, which only the generators asked for; it asks now.
+
+### A finished session is forgotten (2026-12-26)
+
+The `done` tally outlived "Session complete", so the next horn's list was cut short by what the last one had in the same sizes (18.0 x 4 and 25.0 x 2, then 18.0 x 5 and 30.0 x 1: one 18 and one 30 were cut). A question on the next list was offered; Matt: "I don't think it needs to ask. once its done, just clear it", "from memory. you can leave the pad sizes etc in the window like usual", "minimal UI change". So the session is cleared after the completion message, on all three paths, and after "All pads have been placed!" (a list with nothing left to cut), and the Scrap Mode tick, the list and the sheet stay. A size added after the end is a new session: the whole list is cut, and a file export asks for its folder and numbers from _scrap1 again, as after Clear.

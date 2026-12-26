@@ -1727,6 +1727,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
 
         if not pads:
             messagebox.showinfo(_("Session Complete"), _("All pads have been placed!"))
+            self._clear_scrap_session()
             return None
 
         placed, remaining, any_placed = try_nest_partial(
@@ -2418,6 +2419,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
 
             if not pads:
                 messagebox.showinfo(_("Session Complete"), _("All pads have been placed!"))
+                self._clear_scrap_session()
                 return
 
             # Attempt partial placement
@@ -2470,6 +2472,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                     _("Placed {placed_count} pads on scrap #{scrap_num}.\n\n"
                     "All pads placed! Session complete.\n"
                     "Files saved to: {save_dir}").format(placed_count=placed_count, scrap_num=scrap_num, save_dir=save_dir))
+                self._clear_scrap_session()     # done: the next list starts fresh
             else:
                 self._show_scrap_continue_dialog(placed_count, scrap_num, remaining_count)
 
@@ -2669,6 +2672,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                     "All pads placed! Session complete.\n"
                     "Files saved to: {save_dir}").format(placed_count=placed_count, scrap_num=scrap_num, save_dir=save_dir)
                     + "\n\n" + gcode_file_note())
+                self._clear_scrap_session()     # done: the next list starts fresh
             else:
                 # The flag goes by position: several suites stand in for this
                 # dialog with a `lambda *args`, which takes no keywords.
