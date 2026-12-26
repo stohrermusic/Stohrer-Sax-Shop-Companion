@@ -867,6 +867,22 @@ def a_mutated_preset_keeps_the_fields_settings_hides():
         app.settings["visible_preset_fields"] = keep if keep is not None else dict(config.DEFAULT_SETTINGS["visible_preset_fields"])
 
 
+def a_damaged_file_does_not_replace_the_users_library():
+    mine = {"My Presets": {"Alto": {"pads": "18.0 x 2", "notes": ""}}}
+    config.save_presets(mine, config.PAD_PRESET_FILE)
+    for data in (b'{"My Presets": {"Al', b"", b"[1, 2]"):
+        folder = tempfile.mkdtemp(dir=TMP)
+        with open(os.path.join(folder, "pad_presets.json"), "wb") as f:
+            f.write(data)
+        guard.expect("Confirm Import", answer=True)            # asked on the program as it was, which then copied the file
+        with standing_in(filedialog, "askdirectory", lambda **k: folder):
+            app.on_import_settings_folder()
+        guard.reset()
+        assert config.read_json(config.PAD_PRESET_FILE) == mine, f"the good library is gone ({data!r}, {guard.shown})"
+        assert boxes() == ["Import Error"], guard.shown
+        guard.shown.clear()
+
+
 def main():
     global root, app
     try:
@@ -943,6 +959,8 @@ def main():
           a_pad_preset_named_load_can_be_deleted)
     check('G-code Settings and the lid question: the main window stays out of reach after Save, Rename or No (it came back to life)',
           the_main_window_stays_out_of_reach)
+    check("Import Settings from Folder: a damaged file does not replace the user's good one (the library was lost)",
+          a_damaged_file_does_not_replace_the_users_library)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

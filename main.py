@@ -2974,6 +2974,18 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                 "key_height_library.json, screw_specs.json, toner_data.json"))
             return
 
+        damaged = []
+        for name in found_files:
+            try:
+                if not isinstance(read_json(os.path.join(folder, name)), dict):
+                    damaged.append(name)
+            except (OSError, ValueError):
+                damaged.append(name)
+        if damaged:
+            messagebox.showerror(_("Import Error"), _("These files are damaged, so nothing was imported:\n\n{files}").format(
+                files="\n".join(f"  • {f}" for f in damaged)))
+            return
+
         file_list = "\n".join(f"  • {f}" for f in found_files)
         msg = _("The following files will be imported and will REPLACE your current settings:\n\n"
                 "{file_list}\n\n"

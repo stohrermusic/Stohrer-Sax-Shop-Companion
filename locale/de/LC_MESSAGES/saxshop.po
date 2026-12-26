@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SaxShopCompanion VERSION\n"
 "Report-Msgid-Bugs-To: stohrermusic@gmail.com\n"
-"POT-Creation-Date: 2026-12-26 11:05-0500\n"
+"POT-Creation-Date: 2026-12-26 11:11-0500\n"
 "PO-Revision-Date: 2026-05-13 11:58-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -30,75 +30,75 @@ msgstr ""
 msgid "Camera opened but returned no frame."
 msgstr "Kamera geöffnet, lieferte aber kein Bild."
 
-#: config.py:774
+#: config.py:789
 msgid "Resonance added!"
 msgstr "Resonanz hinzugefügt!"
 
-#: config.py:774
+#: config.py:789
 msgid "Pad resonance increased!"
 msgstr "Polster-Resonanz gesteigert!"
 
-#: config.py:774
+#: config.py:789
 msgid "More resonance now!"
 msgstr "Jetzt noch mehr Resonanz!"
 
-#: config.py:775
+#: config.py:790
 msgid "Timbral focus enhanced!"
 msgstr "Klangfokus optimiert!"
 
-#: config.py:775
+#: config.py:790
 msgid "Harmonic alignment optimized!"
 msgstr "Obertonausrichtung optimiert!"
 
-#: config.py:775
+#: config.py:790
 msgid "Acoustic reflection matrix calibrated!"
 msgstr "Akustische Reflexionsmatrix kalibriert!"
 
-#: config.py:776
+#: config.py:791
 msgid "Core vibrations synchronized!"
 msgstr "Kernschwingungen synchronisiert!"
 
-#: config.py:776
+#: config.py:791
 msgid "Nodal points stabilized!"
 msgstr "Knotenpunkte stabilisiert!"
 
-#: config.py:776
+#: config.py:791
 msgid "Overtone series enriched!"
 msgstr "Obertonreihe angereichert!"
 
-#: config.py:777
+#: config.py:792
 msgid "Sonic clarity has been improved!"
 msgstr "Klangklarheit verbessert!"
 
-#: config.py:777
+#: config.py:792
 msgid "Relacquer devaluation reversed!"
 msgstr "Wertverlust durch Neulackierung rückgängig gemacht!"
 
-#: config.py:777
+#: config.py:792
 msgid "Heavy mass screws ain't SHIT!"
 msgstr "Schwere Schrauben? Völlig WURSCHT!"
 
-#: config.py:778
+#: config.py:793
 msgid "Now you don't even have to fit the neck!"
 msgstr "Jetzt müssen Sie nicht einmal mehr den S-Bogen anpassen!"
 
-#: config.py:778
+#: config.py:793
 msgid "Let's call this the ULTRAhaul!"
 msgstr "Nennen wir das die ULTRA-Generalüberholung!"
 
-#: config.py:778
+#: config.py:793
 msgid "Now safe to use hot glue!"
 msgstr "Heißkleber jetzt unbedenklich einsetzbar!"
 
-#: config.py:779
+#: config.py:794
 msgid "Look at me! I am the resonator now!"
 msgstr "Seht mich an! Ich bin jetzt der Resonator!"
 
-#: config.py:1550
+#: config.py:1565
 msgid "Error Saving Settings"
 msgstr "Fehler beim Speichern der Einstellungen"
 
-#: config.py:1550
+#: config.py:1565
 #, python-brace-format
 msgid ""
 "Could not save settings:\n"
@@ -107,11 +107,11 @@ msgstr ""
 "Einstellungen konnten nicht gespeichert werden:\n"
 "{e}"
 
-#: config.py:1570
+#: config.py:1585
 msgid "Library Updated"
 msgstr "Bibliothek aktualisiert"
 
-#: config.py:1571
+#: config.py:1586
 #, python-brace-format
 msgid ""
 "Your existing {preset_type_name} sets have been moved into a new library "
@@ -120,30 +120,30 @@ msgstr ""
 "Ihre vorhandenen {preset_type_name}-Sätze wurden in eine neue Bibliothek "
 "namens 'Meine Voreinstellungen' verschoben."
 
-#: config.py:1585
+#: config.py:1600
 msgid "Error Saving Preset"
 msgstr "Fehler beim Speichern der Voreinstellung"
 
-#: library_features.py:68
+#: library_features.py:69
 #, python-brace-format
 msgid "{year} or later"
 msgstr "{year} oder später"
 
-#: library_features.py:110
+#: library_features.py:111
 msgid "Manufacturer data not found."
 msgstr "Keine Daten zu diesem Hersteller gefunden."
 
-#: library_features.py:116
+#: library_features.py:117
 msgid "Enter the full number: hidden digits can't be dated."
 msgstr ""
 "Geben Sie die vollständige Nummer ein: Verdeckte Ziffern lassen sich "
 "nicht datieren."
 
-#: library_features.py:119
+#: library_features.py:120
 msgid "Invalid Serial Number"
 msgstr "Ungültige Seriennummer"
 
-#: library_features.py:133
+#: library_features.py:134
 msgid ""
 "Conn letter numbers run from C00501 (1963) to R (1972). If the letter is "
 "stamped apart from the number, enter the number alone."
@@ -152,53 +152,53 @@ msgstr ""
 "der Buchstabe getrennt von der Nummer eingeschlagen, geben Sie nur die "
 "Nummer ein."
 
-#: library_features.py:140
+#: library_features.py:141
 msgid "Too old / Unknown"
 msgstr "Zu alt / unbekannt"
 
-#: library_features.py:143
+#: library_features.py:144
 msgid "or"
 msgstr "oder"
 
-#: library_features.py:144
+#: library_features.py:145
 #, python-brace-format
 msgid "{year} ({first}–{last} series)"
 msgstr "{year} (Serie {first}–{last})"
 
-#: library_features.py:201
+#: library_features.py:202
 msgid "Save as Set"
 msgstr "Als Satz speichern"
 
-#: library_features.py:203 main.py:971 toner_tab.py:2384 toner_tab.py:2749
+#: library_features.py:204 main.py:971 toner_tab.py:2384 toner_tab.py:2749
 #: toner_tab.py:2958
 msgid "Library:"
 msgstr "Bibliothek:"
 
-#: library_features.py:215 library_features.py:474
+#: library_features.py:216 library_features.py:480
 msgid "Delete Set"
 msgstr "Satz löschen"
 
-#: library_features.py:223
+#: library_features.py:224
 msgid "Horn Info"
 msgstr "Saxophon-Info"
 
-#: library_features.py:227
+#: library_features.py:228
 msgid "Key Heights"
 msgstr "Klappenhöhen"
 
-#: library_features.py:249
+#: library_features.py:250
 msgid "Serial:"
 msgstr "Seriennummer:"
 
-#: library_features.py:255 library_features.py:732 toner_tab.py:2828
+#: library_features.py:256 library_features.py:740 toner_tab.py:2828
 msgid "Notes:"
 msgstr "Anmerkungen:"
 
-#: library_features.py:268 toner_tab.py:2972
+#: library_features.py:269 toner_tab.py:2972
 msgid "Units:"
 msgstr "Einheiten:"
 
-#: library_features.py:269 toner_tab.py:2981 tooling_tab.py:226
+#: library_features.py:270 toner_tab.py:2981 tooling_tab.py:226
 #: tooling_tab.py:258 tooling_tab.py:352 tooling_tab.py:446 tooling_tab.py:568
 #: tooling_tab.py:652 tooling_tab.py:798 ui_dialogs/gcode_settings.py:483
 #: ui_dialogs/gcode_settings.py:529 ui_dialogs/gcode_settings.py:542
@@ -209,95 +209,95 @@ msgstr "Einheiten:"
 msgid "mm"
 msgstr "mm"
 
-#: library_features.py:270 main.py:1275 toner_tab.py:2982
+#: library_features.py:271 main.py:1275 toner_tab.py:2982
 msgid "inches"
 msgstr "Zoll"
 
-#: library_features.py:336
+#: library_features.py:337
 msgid "Save Key Height Set"
 msgstr "Klappenhöhen-Satz speichern"
 
-#: library_features.py:336
+#: library_features.py:337
 msgid "Enter a name for this set:"
 msgstr "Geben Sie einen Namen für diesen Satz ein:"
 
-#: library_features.py:341 library_features.py:382 library_features.py:416
-#: library_features.py:434 library_features.py:458 library_features.py:469
-#: library_features.py:480 library_features.py:485 main.py:2720 main.py:2731
-#: main.py:2742 main.py:2748 main.py:2759 main.py:2823 main.py:2848
-#: main.py:2866 toner_tab.py:2301 toner_tab.py:2386 toner_tab.py:2494
+#: library_features.py:342 library_features.py:388 library_features.py:422
+#: library_features.py:440 library_features.py:464 library_features.py:475
+#: library_features.py:486 library_features.py:491 main.py:2722 main.py:2733
+#: main.py:2744 main.py:2750 main.py:2761 main.py:2825 main.py:2850
+#: main.py:2868 toner_tab.py:2301 toner_tab.py:2386 toner_tab.py:2494
 #: toner_tab.py:2495
 msgid "All Libraries"
 msgstr "Alle Bibliotheken"
 
-#: library_features.py:342
-msgid "Save Error"
-msgstr "Speicherfehler"
+#: library_features.py:344 main.py:2763
+msgid "Library Name"
+msgstr "Bibliotheksname"
 
-#: library_features.py:342
-msgid "Please select a specific library to save to."
-msgstr "Bitte wählen Sie eine bestimmte Bibliothek zum Speichern aus."
+#: library_features.py:344 main.py:2764
+msgid "Enter a library name to save to:"
+msgstr "Geben Sie einen Bibliotheksnamen zum Speichern ein:"
 
-#: library_features.py:350 library_features.py:819 toner_tab.py:3001
+#: library_features.py:354 library_features.py:827 toner_tab.py:3001
 msgid "Missing Info"
 msgstr "Fehlende Angaben"
 
-#: library_features.py:350 toner_tab.py:3002
+#: library_features.py:354 toner_tab.py:3002
 msgid "Please fill in at least Make, Model, and Size before saving."
 msgstr ""
 "Bitte füllen Sie vor dem Speichern mindestens Hersteller, Modell und "
 "Größe aus."
 
-#: library_features.py:367 main.py:2788
+#: library_features.py:371 main.py:2790
 msgid "Overwrite"
 msgstr "Überschreiben"
 
-#: library_features.py:367 main.py:2788
+#: library_features.py:371 main.py:2790
 #, python-brace-format
 msgid "A set named '{name}' already exists in this library. Overwrite it?"
 msgstr ""
 "Ein Satz namens '{name}' existiert bereits in dieser Bibliothek. "
 "Überschreiben?"
 
-#: library_features.py:373 main.py:2813
+#: library_features.py:379 main.py:2815
 msgid "Preset Saved"
 msgstr "Voreinstellung gespeichert"
 
-#: library_features.py:373
+#: library_features.py:379
 #, python-brace-format
 msgid "Preset '{name}' saved successfully to '{active_library}'."
 msgstr ""
 "Voreinstellung '{name}' wurde erfolgreich in '{active_library}' "
 "gespeichert."
 
-#: library_features.py:419 library_features.py:472 main.py:2734 main.py:2851
+#: library_features.py:425 library_features.py:478 main.py:2736 main.py:2853
 msgid "Delete Library"
 msgstr "Bibliothek löschen"
 
-#: library_features.py:420
+#: library_features.py:426
 #, python-brace-format
 msgid "Are you sure you want to delete the empty library '{selected_lib}'?"
 msgstr "Möchten Sie die leere Bibliothek '{selected_lib}' wirklich löschen?"
 
-#: library_features.py:424 main.py:2856
+#: library_features.py:430 main.py:2858
 msgid "Library Deleted"
 msgstr "Bibliothek gelöscht"
 
-#: library_features.py:424
+#: library_features.py:430
 #, python-brace-format
 msgid "Library '{selected_lib}' deleted."
 msgstr "Bibliothek '{selected_lib}' gelöscht."
 
-#: library_features.py:431 library_features.py:439 main.py:2863 main.py:2871
-#: main.py:2886
+#: library_features.py:437 library_features.py:445 main.py:2865 main.py:2873
+#: main.py:2888
 msgid "Delete Error"
 msgstr "Fehler beim Löschen"
 
-#: library_features.py:431 main.py:2863
+#: library_features.py:437 main.py:2865
 msgid "Please load a set to delete."
 msgstr "Bitte laden Sie einen Satz zum Löschen."
 
-#: library_features.py:439 main.py:2871
+#: library_features.py:445 main.py:2873
 msgid ""
 "Cannot delete from 'All Libraries' view. Please select the specific "
 "library first."
@@ -305,11 +305,11 @@ msgstr ""
 "Löschen aus der Ansicht 'Alle Bibliotheken' nicht möglich. Bitte wählen "
 "Sie zuerst die konkrete Bibliothek aus."
 
-#: library_features.py:442
+#: library_features.py:448
 msgid "Delete Key Height Set"
 msgstr "Klappenhöhen-Satz löschen"
 
-#: library_features.py:442
+#: library_features.py:448
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete the set '{selected_preset}' from the "
@@ -318,39 +318,39 @@ msgstr ""
 "Möchten Sie den Satz '{selected_preset}' wirklich aus der Bibliothek "
 "'{selected_lib}' löschen?"
 
-#: library_features.py:453 main.py:2884
+#: library_features.py:459 main.py:2886
 msgid "Preset Deleted"
 msgstr "Voreinstellung gelöscht"
 
-#: library_features.py:453
+#: library_features.py:459
 #, python-brace-format
 msgid "Preset '{selected_preset}' deleted."
 msgstr "Voreinstellung '{selected_preset}' gelöscht."
 
-#: library_features.py:490
+#: library_features.py:496
 msgid "Import Key Height Sets"
 msgstr "Klappenhöhen-Sätze importieren"
 
-#: library_features.py:491 library_features.py:932 main.py:2906
+#: library_features.py:497 library_features.py:940 main.py:2908
 #: ui_dialogs/presets_io.py:220 ui_dialogs/sizing.py:2146
 #: ui_dialogs/sizing.py:2165
 msgid "JSON files"
 msgstr "JSON-Dateien"
 
-#: library_features.py:491 library_features.py:932 main.py:2906
+#: library_features.py:497 library_features.py:940 main.py:2908
 #: ui_dialogs/presets_io.py:220 ui_dialogs/sizing.py:2146
 #: ui_dialogs/sizing.py:2165
 msgid "All files"
 msgstr "Alle Dateien"
 
-#: library_features.py:511 library_features.py:1038 main.py:2925 main.py:3014
-#: toner_tab.py:6914 toner_tab.py:7117 ui_dialogs/presets_io.py:332
-#: ui_dialogs/presets_io.py:445 ui_dialogs/sizing.py:2173
-#: ui_dialogs/sizing.py:2176
+#: library_features.py:519 library_features.py:1046 main.py:2929 main.py:2985
+#: main.py:3030 toner_tab.py:6916 toner_tab.py:7119
+#: ui_dialogs/presets_io.py:332 ui_dialogs/presets_io.py:445
+#: ui_dialogs/sizing.py:2173 ui_dialogs/sizing.py:2176
 msgid "Import Error"
 msgstr "Importfehler"
 
-#: library_features.py:511
+#: library_features.py:519
 #, python-brace-format
 msgid ""
 "Could not import key sets:\n"
@@ -359,11 +359,11 @@ msgstr ""
 "Klappenhöhen-Sätze konnten nicht importiert werden:\n"
 "{e}"
 
-#: library_features.py:526 library_features.py:873 main.py:2942
+#: library_features.py:534 library_features.py:881 main.py:2946
 msgid "Connection Error"
 msgstr "Verbindungsfehler"
 
-#: library_features.py:527
+#: library_features.py:535
 #, python-brace-format
 msgid ""
 "Could not fetch key heights from stohrermusic.com:\n"
@@ -374,11 +374,11 @@ msgstr ""
 "\n"
 "{e}"
 
-#: library_features.py:530 library_features.py:877 main.py:2946
+#: library_features.py:538 library_features.py:885 main.py:2950
 msgid "Data Error"
 msgstr "Datenfehler"
 
-#: library_features.py:531 library_features.py:878
+#: library_features.py:539 library_features.py:886
 #, python-brace-format
 msgid ""
 "Invalid data received from server:\n"
@@ -389,25 +389,25 @@ msgstr ""
 "\n"
 "{e}"
 
-#: library_features.py:535 library_features.py:548 library_features.py:573
-#: library_features.py:882 library_features.py:924 main.py:2951
-#: toner_tab.py:6197 toner_tab.py:6920
+#: library_features.py:543 library_features.py:556 library_features.py:581
+#: library_features.py:890 library_features.py:932 main.py:2955
+#: toner_tab.py:6199 toner_tab.py:6922
 msgid "No Data"
 msgstr "Keine Daten"
 
-#: library_features.py:535
+#: library_features.py:543
 msgid "No key height data found on the server."
 msgstr "Keine Klappenhöhen-Daten auf dem Server gefunden."
 
-#: library_features.py:548
+#: library_features.py:556
 msgid "No key height presets found on the server."
 msgstr "Keine Klappenhöhen-Voreinstellungen auf dem Server gefunden."
 
-#: library_features.py:557 library_features.py:896
+#: library_features.py:565 library_features.py:904
 msgid "Overwrite Existing?"
 msgstr "Vorhandene überschreiben?"
 
-#: library_features.py:558
+#: library_features.py:566
 #, python-brace-format
 msgid ""
 "Matt's Library already has {n} preset(s).\n"
@@ -418,42 +418,42 @@ msgstr ""
 "\n"
 "Mit den neuesten Daten aus dem Web überschreiben?"
 
-#: library_features.py:570 library_features.py:921 main.py:3010
-#: toner_tab.py:7161 ui_dialogs/presets_io.py:334 ui_dialogs/presets_io.py:442
+#: library_features.py:578 library_features.py:929 main.py:3026
+#: toner_tab.py:7163 ui_dialogs/presets_io.py:334 ui_dialogs/presets_io.py:442
 #: ui_dialogs/presets_io.py:447
 msgid "Import Complete"
 msgstr "Import abgeschlossen"
 
-#: library_features.py:571
+#: library_features.py:579
 #, python-brace-format
 msgid "Imported {count} key height preset(s) into \"{lib}\"."
 msgstr "{count} Klappenhöhen-Voreinstellung(en) in \"{lib}\" importiert."
 
-#: library_features.py:573
+#: library_features.py:581
 msgid "No presets found to import."
 msgstr "Keine Voreinstellungen zum Importieren gefunden."
 
-#: library_features.py:589
+#: library_features.py:597
 msgid "Saxophone Serial Number Lookup"
 msgstr "Saxophon-Seriennummern nachschlagen"
 
-#: library_features.py:596 library_features.py:668
+#: library_features.py:604 library_features.py:676
 msgid "Manufacturer:"
 msgstr "Hersteller:"
 
-#: library_features.py:606
+#: library_features.py:614
 msgid "Serial Number:"
 msgstr "Seriennummer:"
 
-#: library_features.py:614 library_features.py:628
+#: library_features.py:622 library_features.py:636
 msgid "Enter a serial number..."
 msgstr "Seriennummer eingeben..."
 
-#: library_features.py:646
+#: library_features.py:654
 msgid "Screw & Rod Specifications"
 msgstr "Schrauben- und Achsen-Spezifikationen"
 
-#: library_features.py:653
+#: library_features.py:661
 msgid ""
 "No specs loaded yet. Use File > Import Matt's Specs to download the "
 "reference library from stohrermusic.com, or choose (add new) below to "
@@ -464,61 +464,61 @@ msgstr ""
 "stohrermusic.com herunterzuladen, oder wählen Sie unten (add new), um "
 "eigene einzugeben."
 
-#: library_features.py:676
+#: library_features.py:684
 msgid "Model:"
 msgstr "Modell:"
 
-#: library_features.py:684
+#: library_features.py:692
 msgid "OEM Specifications"
 msgstr "OEM-Spezifikationen"
 
-#: library_features.py:688
+#: library_features.py:696
 msgid "Threads / Pitch"
 msgstr "Gewinde / Steigung"
 
-#: library_features.py:689
+#: library_features.py:697
 msgid "Dia / Desc"
 msgstr "Durchm. / Beschr."
 
-#: library_features.py:743
+#: library_features.py:751
 msgid "Save / Update Spec"
 msgstr "Spezifikation speichern / aktualisieren"
 
-#: library_features.py:744
+#: library_features.py:752
 msgid "Delete Spec"
 msgstr "Spezifikation löschen"
 
-#: library_features.py:815
+#: library_features.py:823
 msgid "Invalid Name"
 msgstr "Ungültiger Name"
 
-#: library_features.py:815
+#: library_features.py:823
 msgid "Please type a real name for the Manufacturer and Model."
 msgstr "Bitte geben Sie einen echten Namen für Hersteller und Modell ein."
 
-#: library_features.py:819
+#: library_features.py:827
 msgid "Please enter both a Manufacturer and a Model."
 msgstr "Bitte geben Sie sowohl Hersteller als auch Modell an."
 
-#: library_features.py:835
+#: library_features.py:843
 msgid "Saved"
 msgstr "Gespeichert"
 
-#: library_features.py:835
+#: library_features.py:843
 #, python-brace-format
 msgid "Specs for {maker} {model} saved."
 msgstr "Spezifikationen für {maker} {model} gespeichert."
 
-#: library_features.py:847
+#: library_features.py:855
 msgid "Confirm Delete"
 msgstr "Löschen bestätigen"
 
-#: library_features.py:847
+#: library_features.py:855
 #, python-brace-format
 msgid "Delete specs for {maker} {model}?"
 msgstr "Spezifikationen für {maker} {model} löschen?"
 
-#: library_features.py:874
+#: library_features.py:882
 #, python-brace-format
 msgid ""
 "Could not fetch specs from stohrermusic.com:\n"
@@ -529,11 +529,11 @@ msgstr ""
 "\n"
 "{e}"
 
-#: library_features.py:882
+#: library_features.py:890
 msgid "No specs found on the server."
 msgstr "Keine Spezifikationen auf dem Server gefunden."
 
-#: library_features.py:897
+#: library_features.py:905
 #, python-brace-format
 msgid ""
 "{n} Matt's spec(s) already exist locally:\n"
@@ -542,7 +542,7 @@ msgstr ""
 "{n} Matt-Spezifikation(en) bereits lokal vorhanden:\n"
 "\n"
 
-#: library_features.py:900
+#: library_features.py:908
 msgid ""
 "\n"
 "\n"
@@ -552,47 +552,47 @@ msgstr ""
 "\n"
 "Mit den neuesten Daten aus dem Web überschreiben?"
 
-#: library_features.py:922
+#: library_features.py:930
 #, python-brace-format
 msgid "Imported {count} spec(s) from Matt's library."
 msgstr "{count} Spezifikation(en) aus Matts Bibliothek importiert."
 
-#: library_features.py:924
+#: library_features.py:932
 msgid "No specs found to import."
 msgstr "Keine Spezifikationen zum Importieren gefunden."
 
-#: library_features.py:931 library_features.py:971
+#: library_features.py:939 library_features.py:979
 msgid "Import Screw Specs"
 msgstr "Schrauben-Spezifikationen importieren"
 
-#: library_features.py:967 ui_dialogs/presets_io.py:485
+#: library_features.py:975 ui_dialogs/presets_io.py:485
 #: ui_dialogs/sizing.py:2200
 msgid "Import"
 msgstr "Importieren"
 
-#: library_features.py:967
+#: library_features.py:975
 msgid "No specs found in file."
 msgstr "Keine Spezifikationen in der Datei gefunden."
 
-#: library_features.py:989
+#: library_features.py:997
 msgid "Select specs to import:"
 msgstr "Spezifikationen zum Importieren auswählen:"
 
-#: library_features.py:1031 ui_dialogs/resonance.py:83
+#: library_features.py:1039 ui_dialogs/resonance.py:83
 msgid "Success"
 msgstr "Erfolg"
 
-#: library_features.py:1031
+#: library_features.py:1039
 #, python-brace-format
 msgid "Imported {count} specs."
 msgstr "{count} Spezifikationen importiert."
 
-#: library_features.py:1035 ui_dialogs/presets_io.py:285
+#: library_features.py:1043 ui_dialogs/presets_io.py:285
 #: ui_dialogs/presets_io.py:400
 msgid "Import Selected"
 msgstr "Auswahl importieren"
 
-#: library_features.py:1038
+#: library_features.py:1046
 #, python-brace-format
 msgid ""
 "Failed to import:\n"
@@ -601,12 +601,12 @@ msgstr ""
 "Import fehlgeschlagen:\n"
 "{e}"
 
-#: machine_control.py:259 main.py:2457 main.py:2655 tooling_tab.py:1457
+#: machine_control.py:259 main.py:2459 main.py:2657 tooling_tab.py:1457
 #: tooling_tab.py:1650 tooling_tab.py:1692
 msgid "Session Complete!"
 msgstr "Sitzung abgeschlossen!"
 
-#: machine_control.py:260 main.py:1717 main.py:2408
+#: machine_control.py:260 main.py:1719 main.py:2410
 msgid "All pads have been placed!"
 msgstr "Alle Polster wurden platziert!"
 
@@ -640,7 +640,7 @@ msgstr "Fehlende Abhängigkeit"
 msgid "Home needs pyserial: {e}"
 msgstr "Referenzfahrt benötigt pyserial: {e}"
 
-#: machine_control.py:713 ui_dialogs/machine.py:1270 ui_dialogs/machine.py:3818
+#: machine_control.py:713 ui_dialogs/machine.py:1270 ui_dialogs/machine.py:3820
 msgid "Home Laser?"
 msgstr "Laser referenzieren?"
 
@@ -855,7 +855,7 @@ msgstr ""
 " kleinen Schritten: die Leistung, bei der es sichtbar wird, liegt meist "
 "nahe an der, die Spuren hinterlässt."
 
-#: machine_control.py:957 main.py:1919 main.py:3038 main.py:3834
+#: machine_control.py:957 main.py:1921 main.py:3054 main.py:3850
 #: ui_dialogs/common.py:26 ui_dialogs/sizing.py:2234
 msgid "Adhesive rings"
 msgstr "Kleberinge"
@@ -882,16 +882,16 @@ msgstr "{mat}: Die Rahmen-Leistung muss eine Zahl von 0 bis {max}% sein."
 msgid "Save Failed"
 msgstr "Speichern fehlgeschlagen"
 
-#: machine_control.py:1020 toner_tab.py:1672 toner_tab.py:4508
+#: machine_control.py:1020 toner_tab.py:1672 toner_tab.py:4510
 #: tooling_tab.py:1956 ui_dialogs/guide.py:1566
 msgid "OK"
 msgstr "OK"
 
-#: machine_control.py:1022 machine_control.py:1084 main.py:3155 main.py:3250
-#: main.py:3391 toner_tab.py:1674 toner_tab.py:1998 toner_tab.py:2629
-#: toner_tab.py:2693 toner_tab.py:3026 toner_tab.py:3079 toner_tab.py:3142
-#: toner_tab.py:3319 toner_tab.py:3403 toner_tab.py:3463 toner_tab.py:3551
-#: toner_tab.py:4928 toner_tab.py:6800 toner_tab.py:6890 toner_tab.py:7099
+#: machine_control.py:1022 machine_control.py:1084 main.py:3171 main.py:3266
+#: main.py:3407 toner_tab.py:1674 toner_tab.py:1998 toner_tab.py:2629
+#: toner_tab.py:2693 toner_tab.py:3026 toner_tab.py:3079 toner_tab.py:3145
+#: toner_tab.py:3321 toner_tab.py:3405 toner_tab.py:3465 toner_tab.py:3553
+#: toner_tab.py:4930 toner_tab.py:6802 toner_tab.py:6892 toner_tab.py:7101
 #: ui_dialogs/gcode_settings.py:196 ui_dialogs/machine.py:204
 #: ui_dialogs/machine.py:1077 ui_dialogs/machine.py:2775
 #: ui_dialogs/machine.py:3346 ui_dialogs/presets_io.py:36
@@ -929,7 +929,7 @@ msgid "Inset must be a number 0-50."
 msgstr "Sicherheitsabstand muss eine Zahl zwischen 0 und 50 sein."
 
 #: machine_control.py:1081 toner_tab.py:2691 toner_tab.py:3025
-#: toner_tab.py:3462 ui_dialogs/gcode_settings.py:603
+#: toner_tab.py:3464 ui_dialogs/gcode_settings.py:603
 #: ui_dialogs/presets_io.py:34 ui_dialogs/presets_io.py:543
 #: ui_dialogs/sizing.py:2751 ui_dialogs/sizing.py:2879
 msgid "Save"
@@ -960,7 +960,7 @@ msgstr ""
 "\n"
 "{e}"
 
-#: machine_control.py:1236 main.py:2348 main.py:2466 main.py:2582 main.py:2667
+#: machine_control.py:1236 main.py:2350 main.py:2468 main.py:2584 main.py:2669
 msgid "An Error Occurred"
 msgstr "Ein Fehler ist aufgetreten"
 
@@ -975,7 +975,7 @@ msgstr ""
 "\n"
 "{error}"
 
-#: machine_control.py:1264 main.py:1961 main.py:1964 main.py:2047 main.py:2051
+#: machine_control.py:1264 main.py:1963 main.py:1966 main.py:2049 main.py:2053
 #: tooling_tab.py:1019 tooling_tab.py:1023 tooling_tab.py:1166
 #: tooling_tab.py:1170 tooling_tab.py:2008 tooling_tab.py:2011
 #: tooling_tab.py:2275 tooling_tab.py:2281 tooling_tab.py:2285
@@ -984,11 +984,11 @@ msgstr ""
 #: tooling_tab.py:2762 tooling_tab.py:2765 tooling_tab.py:2791
 #: tooling_tab.py:2800 tooling_tab.py:2982 tooling_tab.py:3056
 #: tooling_tab.py:3059 tooling_tab.py:3068 tooling_tab.py:3106
-#: tooling_tab.py:3141 ui_dialogs/gcode_settings.py:901
-#: ui_dialogs/gcode_settings.py:979 ui_dialogs/gcode_settings.py:994
-#: ui_dialogs/gcode_settings.py:1005 ui_dialogs/gcode_settings.py:1025
-#: ui_dialogs/gcode_settings.py:1034 ui_dialogs/gcode_settings.py:1057
-#: ui_dialogs/gcode_settings.py:1069
+#: tooling_tab.py:3141 ui_dialogs/gcode_settings.py:909
+#: ui_dialogs/gcode_settings.py:987 ui_dialogs/gcode_settings.py:1002
+#: ui_dialogs/gcode_settings.py:1013 ui_dialogs/gcode_settings.py:1033
+#: ui_dialogs/gcode_settings.py:1042 ui_dialogs/gcode_settings.py:1065
+#: ui_dialogs/gcode_settings.py:1077
 msgid "Invalid Input"
 msgstr "Ungültige Eingabe"
 
@@ -1008,7 +1008,7 @@ msgstr ""
 "„Rahmen und schneiden“ funktioniert mit einem Material zur Zeit. Bitte "
 "genau ein Material auswählen (nicht Exakte Größe)."
 
-#: machine_control.py:1325 main.py:2317 main.py:2516 tooling_tab.py:1214
+#: machine_control.py:1325 main.py:2319 main.py:2518 tooling_tab.py:1214
 #: tooling_tab.py:1258
 msgid "Nesting Error"
 msgstr "Schachtelungsfehler"
@@ -1050,7 +1050,7 @@ msgstr ""
 msgid "Cutting — {m}"
 msgstr "Schneiden — {m}"
 
-#: main.py:323 main.py:2208
+#: main.py:323 main.py:2210
 msgid "Scrap Session Active"
 msgstr "Verschnitt-Sitzung aktiv"
 
@@ -1229,27 +1229,27 @@ msgstr "Über"
 msgid "Pad Maker"
 msgstr "Polster-Maker"
 
-#: main.py:844 main.py:3311 ui_dialogs/guide.py:81 ui_dialogs/guide.py:1067
+#: main.py:844 main.py:3327 ui_dialogs/guide.py:81 ui_dialogs/guide.py:1067
 msgid "Key Height Library"
 msgstr "Klappenhöhen-Bibliothek"
 
-#: main.py:849 main.py:3312 ui_dialogs/guide.py:82 ui_dialogs/guide.py:1075
+#: main.py:849 main.py:3328 ui_dialogs/guide.py:82 ui_dialogs/guide.py:1075
 msgid "Serial Lookup"
 msgstr "Seriennummern-Suche"
 
-#: main.py:854 main.py:3313 ui_dialogs/guide.py:83 ui_dialogs/guide.py:1080
+#: main.py:854 main.py:3329 ui_dialogs/guide.py:83 ui_dialogs/guide.py:1080
 msgid "Screw Specs"
 msgstr "Schrauben-Spezifikationen"
 
-#: main.py:858 main.py:3314 ui_dialogs/guide.py:84 ui_dialogs/guide.py:959
+#: main.py:858 main.py:3330 ui_dialogs/guide.py:84 ui_dialogs/guide.py:959
 msgid "Tooling"
 msgstr "Werkzeug"
 
-#: main.py:863 main.py:3315 ui_dialogs/guide.py:85 ui_dialogs/guide.py:1086
+#: main.py:863 main.py:3331 ui_dialogs/guide.py:85 ui_dialogs/guide.py:1086
 msgid "Tuner"
 msgstr "Stimmgerät"
 
-#: main.py:868 main.py:3316 ui_dialogs/guide.py:86 ui_dialogs/guide.py:1115
+#: main.py:868 main.py:3332 ui_dialogs/guide.py:86 ui_dialogs/guide.py:1115
 msgid "Analyzer"
 msgstr "Analysator"
 
@@ -1257,7 +1257,7 @@ msgstr "Analysator"
 msgid "Enter pad sizes (e.g. 42.0x3):"
 msgstr "Polstergrößen eingeben (z. B. 42.0x3):"
 
-#: main.py:980 main.py:2728 main.py:2816
+#: main.py:980 main.py:2730 main.py:2818 main.py:2864
 msgid "Load Pad Preset"
 msgstr "Polster-Voreinstellung laden"
 
@@ -1269,8 +1269,8 @@ msgstr "Als Voreinstellung speichern"
 msgid "View Notes"
 msgstr "Anmerkungen anzeigen"
 
-#: main.py:994 main.py:2736 toner_tab.py:3150 ui_dialogs/gcode_settings.py:863
-#: ui_dialogs/gcode_settings.py:869 ui_dialogs/gcode_settings.py:875
+#: main.py:994 main.py:2738 toner_tab.py:3153 ui_dialogs/gcode_settings.py:871
+#: ui_dialogs/gcode_settings.py:877 ui_dialogs/gcode_settings.py:883
 #: ui_dialogs/sizing.py:2120 ui_dialogs/sizing.py:2124
 #: ui_dialogs/sizing.py:2130
 msgid "Delete Preset"
@@ -1284,7 +1284,7 @@ msgstr "Materialien"
 msgid "Center Hole"
 msgstr "Mittelloch"
 
-#: main.py:1034 toner_tab.py:7056
+#: main.py:1034 toner_tab.py:7058
 msgid "None"
 msgstr "Keine"
 
@@ -1297,17 +1297,17 @@ msgstr "Eigene:"
 msgid "Sheet Size"
 msgstr "Plattengröße"
 
-#: main.py:1049 main.py:3561
+#: main.py:1049 main.py:3577
 #, python-brace-format
 msgid "Width ({units}):"
 msgstr "Breite ({units}):"
 
-#: main.py:1055 main.py:3562
+#: main.py:1055 main.py:3578
 #, python-brace-format
 msgid "Height ({units}):"
 msgstr "Höhe ({units}):"
 
-#: main.py:1072 main.py:1476 tooling_tab.py:266 ui_dialogs/guide.py:799
+#: main.py:1072 main.py:1478 tooling_tab.py:266 ui_dialogs/guide.py:799
 msgid "Scrap Mode"
 msgstr "Verschnitt-Modus"
 
@@ -1319,7 +1319,7 @@ msgstr "Leeren"
 msgid "Edge Bias"
 msgstr "Kantenbevorzugung"
 
-#: main.py:1111 main.py:1452
+#: main.py:1111 main.py:1454
 msgid "ctr"
 msgstr "ctr"
 
@@ -1335,7 +1335,7 @@ msgstr "Form zeichnen / aufnehmen..."
 msgid "Draw Shape..."
 msgstr "Form zeichnen..."
 
-#: main.py:1165 toner_tab.py:701 toner_tab.py:3342
+#: main.py:1165 toner_tab.py:701 toner_tab.py:3344
 msgid "Unload"
 msgstr "Entladen"
 
@@ -1450,19 +1450,19 @@ msgstr "Form entladen"
 msgid "Keep Shape"
 msgstr "Form behalten"
 
-#: main.py:1452 toner_tab.py:551 toner_tab.py:562
+#: main.py:1454 toner_tab.py:551 toner_tab.py:562
 msgid "off"
 msgstr "aus"
 
-#: main.py:1477
+#: main.py:1479
 msgid "Please select exactly one material to use Scrap Mode."
 msgstr "Bitte wählen Sie genau ein Material, um den Verschnitt-Modus zu verwenden."
 
-#: main.py:1485 main.py:1547 tooling_tab.py:1488 tooling_tab.py:1513
+#: main.py:1487 main.py:1549 tooling_tab.py:1488 tooling_tab.py:1513
 msgid "Clear Session?"
 msgstr "Sitzung leeren?"
 
-#: main.py:1486
+#: main.py:1488
 #, python-brace-format
 msgid ""
 "You have {remaining} pads remaining.\n"
@@ -1475,23 +1475,23 @@ msgstr ""
 "\n"
 "Fortfahren?"
 
-#: main.py:1521
+#: main.py:1523
 msgid "Done!"
 msgstr "Fertig!"
 
-#: main.py:1528
+#: main.py:1530
 #, python-brace-format
 msgid "{remaining} left, {pending} on this scrap ({count} scraps)"
 msgstr ""
 "{remaining} übrig, {pending} auf diesem Verschnitt ({count} "
 "Verschnittstücke)"
 
-#: main.py:1531
+#: main.py:1533
 #, python-brace-format
 msgid "{remaining} left ({count} scraps)"
 msgstr "{remaining} übrig ({count} Verschnittstücke)"
 
-#: main.py:1548
+#: main.py:1550
 #, python-brace-format
 msgid ""
 "You have {remaining} pads remaining.\n"
@@ -1502,15 +1502,15 @@ msgstr ""
 "\n"
 "Sitzung leeren?"
 
-#: main.py:1689 main.py:1706 main.py:2529 tooling_tab.py:1666
+#: main.py:1691 main.py:1708 main.py:2531 tooling_tab.py:1666
 msgid "Select Folder to Save G-code"
 msgstr "Ordner zum Speichern des G-Codes auswählen"
 
-#: main.py:1697 main.py:2389
+#: main.py:1699 main.py:2391
 msgid "Material Mismatch"
 msgstr "Material stimmt nicht überein"
 
-#: main.py:1698 main.py:2390
+#: main.py:1700 main.py:2392
 #, python-brace-format
 msgid ""
 "Current session is for {material}.\n"
@@ -1519,15 +1519,15 @@ msgstr ""
 "Die aktuelle Sitzung gilt für {material}.\n"
 "Leeren Sie die Sitzung, um das Material zu wechseln."
 
-#: main.py:1717 main.py:2408 tooling_tab.py:1606
+#: main.py:1719 main.py:2410 tooling_tab.py:1606
 msgid "Session Complete"
 msgstr "Sitzung abgeschlossen"
 
-#: main.py:1726 main.py:2418
+#: main.py:1728 main.py:2420
 msgid "No Pads Fit"
 msgstr "Keine Polster passen"
 
-#: main.py:1727 main.py:2419
+#: main.py:1729 main.py:2421
 #, python-brace-format
 msgid ""
 "No pads could be placed on this scrap.\n"
@@ -1540,20 +1540,20 @@ msgstr ""
 "Kleinstes verbleibendes Polster: {min_pad_size} mm\n"
 "Versuchen Sie ein größeres Verschnittstück."
 
-#: main.py:1744
+#: main.py:1746
 msgid "Scrap Mode Progress"
 msgstr "Verschnitt-Modus – Fortschritt"
 
-#: main.py:1771 tooling_tab.py:1742
+#: main.py:1773 tooling_tab.py:1742
 msgid "Remaining"
 msgstr "Verbleibend"
 
-#: main.py:1779
+#: main.py:1781
 msgid "On this scrap"
 msgstr "Auf diesem Verschnitt"
 
-#: main.py:1787 main.py:2344 main.py:2571 main.py:2574 main.py:2577
-#: toner_tab.py:4115 tooling_tab.py:1235 tooling_tab.py:1296
+#: main.py:1789 main.py:2346 main.py:2573 main.py:2576 main.py:2579
+#: toner_tab.py:4117 tooling_tab.py:1235 tooling_tab.py:1296
 #: tooling_tab.py:1749 tooling_tab.py:2068 tooling_tab.py:2626
 #: tooling_tab.py:2712 tooling_tab.py:2741 tooling_tab.py:2847
 #: tooling_tab.py:2904 tooling_tab.py:3094 tooling_tab.py:3166
@@ -1561,7 +1561,7 @@ msgstr "Auf diesem Verschnitt"
 msgid "Done"
 msgstr "Fertig"
 
-#: main.py:1798 toner_tab.py:2447 toner_tab.py:6182 toner_tab.py:6490
+#: main.py:1800 toner_tab.py:2447 toner_tab.py:6184 toner_tab.py:6492
 #: tooling_tab.py:1758 tuner_tab.py:1404 ui_dialogs/guide.py:191
 #: ui_dialogs/guide.py:1407 ui_dialogs/guide.py:1461 ui_dialogs/history.py:116
 #: ui_dialogs/machine.py:934 ui_dialogs/machine.py:2683
@@ -1569,39 +1569,39 @@ msgstr "Fertig"
 msgid "Close"
 msgstr "Schließen"
 
-#: main.py:1843 tooling_tab.py:1790
+#: main.py:1845 tooling_tab.py:1790
 msgid "All done!"
 msgstr "Alles erledigt!"
 
-#: main.py:1846
+#: main.py:1848
 #, python-brace-format
 msgid "{placed} on scrap #{num}, {done} / {total} cut"
 msgstr "{placed} auf Verschnitt #{num}, {done} / {total} geschnitten"
 
-#: main.py:1851
+#: main.py:1853
 #, python-brace-format
 msgid "{done} / {total} pads complete"
 msgstr "{done} / {total} Polster fertig"
 
-#: main.py:1861 main.py:1870 main.py:1880
+#: main.py:1863 main.py:1872 main.py:1882
 msgid " (none)"
 msgstr " (keine)"
 
-#: main.py:1884
+#: main.py:1886
 #, python-brace-format
 msgid "{material} | {scraps} scrap(s) used"
 msgstr "{material} | {scraps} Verschnittstück(e) verwendet"
 
-#: main.py:1961
+#: main.py:1963
 msgid "Custom hole size must be a valid number."
 msgstr "Eigene Lochgröße muss eine gültige Zahl sein."
 
-#: main.py:1964
+#: main.py:1966
 msgid "Custom hole size must be greater than zero."
 msgstr "Eigene Lochgröße muss größer als null sein."
 
-#: main.py:1978 main.py:1984 main.py:2002 main.py:2061 main.py:2066
-#: toner_tab.py:6695 tooling_tab.py:944 tooling_tab.py:947 tooling_tab.py:1239
+#: main.py:1980 main.py:1986 main.py:2004 main.py:2063 main.py:2068
+#: toner_tab.py:6697 tooling_tab.py:944 tooling_tab.py:947 tooling_tab.py:1239
 #: tooling_tab.py:1301 tooling_tab.py:1661 tooling_tab.py:1705
 #: tooling_tab.py:1980 tooling_tab.py:2072 tooling_tab.py:2577
 #: tooling_tab.py:2630 tooling_tab.py:2717 tooling_tab.py:2745
@@ -1610,25 +1610,25 @@ msgstr "Eigene Lochgröße muss größer als null sein."
 msgid "Error"
 msgstr "Fehler"
 
-#: main.py:1978
+#: main.py:1980
 msgid "No valid pad sizes entered."
 msgstr "Keine gültigen Polstergrößen eingegeben."
 
-#: main.py:1984
+#: main.py:1986
 #, python-brace-format
 msgid "A {hole} mm center hole is too big for the {size} mm pad."
 msgstr "Ein Mittelloch von {hole} mm ist zu groß für das {size}-mm-Polster."
 
-#: main.py:1991
+#: main.py:1993
 #, python-brace-format
 msgid "  … and {n} more"
 msgstr "  … und {n} weitere"
 
-#: main.py:1993
+#: main.py:1995
 msgid "Some lines skipped"
 msgstr "Einige Zeilen übersprungen"
 
-#: main.py:1994
+#: main.py:1996
 #, python-brace-format
 msgid ""
 "These lines couldn't be read as \"size x quantity\" and won't be cut:\n"
@@ -1644,15 +1644,15 @@ msgstr ""
 "\n"
 "Ohne sie fortfahren?"
 
-#: main.py:2002
+#: main.py:2004
 msgid "Only one pad size can use 'max' quantity at a time."
 msgstr "Nur eine Polstergröße darf gleichzeitig die Menge 'max' verwenden."
 
-#: main.py:2021
+#: main.py:2023
 msgid "Can't group a 'max' size"
 msgstr "Eine „max“-Größe lässt sich nicht gruppieren"
 
-#: main.py:2022
+#: main.py:2024
 #, python-brace-format
 msgid ""
 "{size} mm is set to 'max', but Labeled Zones is grouping {lo}–{hi} mm. A "
@@ -1667,7 +1667,7 @@ msgstr ""
 "Geben Sie {size} eine Stückzahl, oder verwenden Sie „max“ für eine Größe "
 "außerhalb dieses Bereichs, um den Rest zu füllen."
 
-#: main.py:2033
+#: main.py:2035
 msgid ""
 "Warning: The current font size is too large for some pads and the "
 "engraving will be skipped:\n"
@@ -1677,7 +1677,7 @@ msgstr ""
 "Gravur wird übersprungen:\n"
 "\n"
 
-#: main.py:2036
+#: main.py:2038
 msgid ""
 "\n"
 "Do you want to proceed?"
@@ -1685,28 +1685,28 @@ msgstr ""
 "\n"
 "Möchten Sie fortfahren?"
 
-#: main.py:2037
+#: main.py:2039
 msgid "Engraving Size Warning"
 msgstr "Warnung zur Gravurgröße"
 
-#: main.py:2047 tooling_tab.py:1019 tooling_tab.py:1166 tooling_tab.py:2762
+#: main.py:2049 tooling_tab.py:1019 tooling_tab.py:1166 tooling_tab.py:2762
 msgid "Sheet width and height must be valid numbers."
 msgstr "Plattenbreite und -höhe müssen gültige Zahlen sein."
 
-#: main.py:2051
+#: main.py:2053
 msgid "Sheet width and height must be greater than zero."
 msgstr "Plattenbreite und -höhe müssen größer als null sein."
 
-#: main.py:2061
+#: main.py:2063
 #, python-brace-format
 msgid "Unknown unit '{units}' in settings."
 msgstr "Unbekannte Einheit '{units}' in den Einstellungen."
 
-#: main.py:2066
+#: main.py:2068
 msgid "Please enter a base filename."
 msgstr "Bitte geben Sie einen Basisdateinamen ein."
 
-#: main.py:2209
+#: main.py:2211
 msgid ""
 "Finish or clear the current scrap session before loading a job from "
 "history."
@@ -1714,11 +1714,11 @@ msgstr ""
 "Beenden oder leeren Sie die aktuelle Verschnitt-Sitzung, bevor Sie einen "
 "Auftrag aus dem Verlauf laden."
 
-#: main.py:2264
+#: main.py:2266
 msgid "Job Loaded"
 msgstr "Auftrag geladen"
 
-#: main.py:2265
+#: main.py:2267
 msgid ""
 "Pad list, materials and sheet size are back.\n"
 "\n"
@@ -1730,19 +1730,19 @@ msgstr ""
 "Die benutzerdefinierte Form dieses Auftrags wurde nicht wiederhergestellt"
 " — zeichnen oder erfassen Sie das Stück, das Sie jetzt schneiden."
 
-#: main.py:2288 main.py:2491
+#: main.py:2290 main.py:2493
 msgid "No Materials Selected"
 msgstr "Keine Materialien ausgewählt"
 
-#: main.py:2288
+#: main.py:2290
 msgid "Please select at least one material."
 msgstr "Bitte wählen Sie mindestens ein Material aus."
 
-#: main.py:2295 main.py:2499
+#: main.py:2297 main.py:2501
 msgid "Preview"
 msgstr "Vorschau"
 
-#: main.py:2296 main.py:2500
+#: main.py:2298 main.py:2502
 msgid ""
 "Preview works with one material at a time.\n"
 "Please select a single material to preview its layout."
@@ -1751,30 +1751,30 @@ msgstr ""
 "Bitte wählen Sie ein einzelnes Material, um sein Layout in der Vorschau "
 "zu sehen."
 
-#: main.py:2316 main.py:2515
+#: main.py:2318 main.py:2517
 msgid "paper"
 msgstr "Papier"
 
-#: main.py:2316 main.py:2515
+#: main.py:2318 main.py:2517
 msgid "sheet"
 msgstr "Platte"
 
-#: main.py:2317 main.py:2516
+#: main.py:2319 main.py:2518
 #, python-brace-format
 msgid "Could not fit all '{material}' pieces on the specified {size_desc} size."
 msgstr ""
 "Es konnten nicht alle '{material}'-Stücke auf die angegebene "
 "{size_desc}-Größe passen."
 
-#: main.py:2330 main.py:2379 main.py:2396 tooling_tab.py:1624
+#: main.py:2332 main.py:2381 main.py:2398 tooling_tab.py:1624
 msgid "Select Folder to Save SVGs"
 msgstr "Ordner zum Speichern der SVG-Dateien auswählen"
 
-#: main.py:2344
+#: main.py:2346
 msgid "SVG files generated successfully."
 msgstr "SVG-Dateien erfolgreich erstellt."
 
-#: main.py:2348
+#: main.py:2350
 #, python-brace-format
 msgid ""
 "Something went wrong during generation:\n"
@@ -1785,15 +1785,15 @@ msgstr ""
 "\n"
 "{error}"
 
-#: main.py:2366 main.py:2600
+#: main.py:2368 main.py:2602
 msgid "Scrap Mode Error"
 msgstr "Verschnitt-Modus-Fehler"
 
-#: main.py:2367
+#: main.py:2369
 msgid "Please select exactly one material for scrap mode."
 msgstr "Bitte wählen Sie genau ein Material für den Verschnitt-Modus."
 
-#: main.py:2458 main.py:2656
+#: main.py:2460 main.py:2658
 #, python-brace-format
 msgid ""
 "Placed {placed_count} pads on scrap #{scrap_num}.\n"
@@ -1806,7 +1806,7 @@ msgstr ""
 "Alle Polster platziert! Sitzung abgeschlossen.\n"
 "Dateien gespeichert in: {save_dir}"
 
-#: main.py:2466 main.py:2667
+#: main.py:2468 main.py:2669
 #, python-brace-format
 msgid ""
 "Something went wrong:\n"
@@ -1817,21 +1817,21 @@ msgstr ""
 "\n"
 "{error}"
 
-#: main.py:2491
+#: main.py:2493
 msgid "Please select at least one material (G-code not supported for Exact Size)."
 msgstr ""
 "Bitte wählen Sie mindestens ein Material (G-Code wird für 'Exakte Größe' "
 "nicht unterstützt)."
 
-#: main.py:2539
+#: main.py:2541
 msgid "Working"
 msgstr "Wird ausgeführt"
 
-#: main.py:2549
+#: main.py:2551
 msgid "Generating G-code..."
 msgstr "G-Code wird generiert..."
 
-#: main.py:2571
+#: main.py:2573
 msgid ""
 "G-code files generated successfully.\n"
 "\n"
@@ -1841,7 +1841,7 @@ msgstr ""
 "\n"
 "SD-Karte sicher ausgeworfen – Sie können sie jetzt entfernen!"
 
-#: main.py:2574
+#: main.py:2576
 msgid ""
 "G-code files generated successfully.\n"
 "\n"
@@ -1851,11 +1851,11 @@ msgstr ""
 "\n"
 "Bitte werfen Sie die SD-Karte sicher aus, bevor Sie sie entfernen."
 
-#: main.py:2577
+#: main.py:2579
 msgid "G-code files generated successfully."
 msgstr "G-Code-Dateien erfolgreich erstellt."
 
-#: main.py:2582
+#: main.py:2584
 #, python-brace-format
 msgid ""
 "Something went wrong during G-code generation:\n"
@@ -1866,7 +1866,7 @@ msgstr ""
 "\n"
 "{error}"
 
-#: main.py:2601
+#: main.py:2603
 msgid ""
 "Please select exactly one material for scrap mode.\n"
 "(G-code not supported for Exact Size)"
@@ -1874,31 +1874,23 @@ msgstr ""
 "Bitte wählen Sie genau ein Material für den Verschnitt-Modus.\n"
 "(G-Code wird für 'Exakte Größe' nicht unterstützt.)"
 
-#: main.py:2761
-msgid "Library Name"
-msgstr "Bibliotheksname"
-
-#: main.py:2762
-msgid "Enter a library name to save to:"
-msgstr "Geben Sie einen Bibliotheksnamen zum Speichern ein:"
-
-#: main.py:2775 main.py:2779
+#: main.py:2777 main.py:2781
 msgid "Save Pad Preset"
 msgstr "Polster-Voreinstellung speichern"
 
-#: main.py:2775
+#: main.py:2777
 msgid "Enter a name for this preset:"
 msgstr "Geben Sie einen Namen für diese Voreinstellung ein:"
 
-#: main.py:2779
+#: main.py:2781
 msgid "Cannot save an empty list."
 msgstr "Eine leere Liste kann nicht gespeichert werden."
 
-#: main.py:2801
+#: main.py:2803
 msgid "Duplicate Detected"
 msgstr "Duplikat erkannt"
 
-#: main.py:2802
+#: main.py:2804
 #, python-brace-format
 msgid ""
 "This pad list is identical to '{pname}' in '{lib}'.\n"
@@ -1909,26 +1901,26 @@ msgstr ""
 "\n"
 "Trotzdem speichern?"
 
-#: main.py:2813
+#: main.py:2815
 #, python-brace-format
 msgid "Preset '{name}' saved successfully."
 msgstr "Voreinstellung '{name}' erfolgreich gespeichert."
 
-#: main.py:2852
+#: main.py:2854
 #, python-brace-format
 msgid "Are you sure you want to delete the empty library '{lib}'?"
 msgstr "Möchten Sie die leere Bibliothek '{lib}' wirklich löschen?"
 
-#: main.py:2856
+#: main.py:2858
 #, python-brace-format
 msgid "Library '{lib}' deleted."
 msgstr "Bibliothek '{lib}' gelöscht."
 
-#: main.py:2874
+#: main.py:2876
 msgid "Delete Pad Preset"
 msgstr "Polster-Voreinstellung löschen"
 
-#: main.py:2874
+#: main.py:2876
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete the preset '{preset}' from the '{lib}' "
@@ -1937,28 +1929,28 @@ msgstr ""
 "Möchten Sie die Voreinstellung '{preset}' wirklich aus der Bibliothek "
 "'{lib}' löschen?"
 
-#: main.py:2884
+#: main.py:2886
 #, python-brace-format
 msgid "Preset '{preset}' deleted."
 msgstr "Voreinstellung '{preset}' gelöscht."
 
-#: main.py:2886
+#: main.py:2888
 msgid "Could not find the preset to delete."
 msgstr "Die zu löschende Voreinstellung wurde nicht gefunden."
 
-#: main.py:2892 toner_tab.py:1427
+#: main.py:2894 toner_tab.py:1427
 msgid "Notes"
 msgstr "Anmerkungen"
 
-#: main.py:2892
+#: main.py:2894
 msgid "No preset loaded."
 msgstr "Keine Voreinstellung geladen."
 
-#: main.py:2905
+#: main.py:2907
 msgid "Import Pad Presets"
 msgstr "Polster-Voreinstellungen importieren"
 
-#: main.py:2925
+#: main.py:2929
 #, python-brace-format
 msgid ""
 "Could not import pad presets:\n"
@@ -1967,7 +1959,7 @@ msgstr ""
 "Polster-Voreinstellungen konnten nicht importiert werden:\n"
 "{error}"
 
-#: main.py:2943
+#: main.py:2947
 #, python-brace-format
 msgid ""
 "Could not fetch pad sets from stohrermusic.com:\n"
@@ -1978,7 +1970,7 @@ msgstr ""
 "\n"
 "{error}"
 
-#: main.py:2947
+#: main.py:2951
 #, python-brace-format
 msgid ""
 "Invalid data received from server:\n"
@@ -1989,19 +1981,19 @@ msgstr ""
 "\n"
 "{error}"
 
-#: main.py:2951
+#: main.py:2955
 msgid "No pad set data found on the server."
 msgstr "Keine Polster-Satz-Daten auf dem Server gefunden."
 
-#: main.py:2959
+#: main.py:2963
 msgid "Select Folder with Settings"
 msgstr "Ordner mit Einstellungen auswählen"
 
-#: main.py:2967
+#: main.py:2971
 msgid "No Settings Found"
 msgstr "Keine Einstellungen gefunden"
 
-#: main.py:2968
+#: main.py:2972
 msgid ""
 "No config files found in the selected folder.\n"
 "\n"
@@ -2014,7 +2006,18 @@ msgstr ""
 "sizing_presets.json, key_height_library.json, screw_specs.json, "
 "toner_data.json"
 
-#: main.py:2974
+#: main.py:2985
+#, python-brace-format
+msgid ""
+"These files are damaged, so nothing was imported:\n"
+"\n"
+"{files}"
+msgstr ""
+"Diese Dateien sind beschädigt, daher wurde nichts importiert:\n"
+"\n"
+"{files}"
+
+#: main.py:2990
 #, python-brace-format
 msgid ""
 "The following files will be imported and will REPLACE your current "
@@ -2031,11 +2034,11 @@ msgstr ""
 "\n"
 "Möchten Sie wirklich fortfahren?"
 
-#: main.py:2978
+#: main.py:2994
 msgid "Confirm Import"
 msgstr "Import bestätigen"
 
-#: main.py:3011
+#: main.py:3027
 #, python-brace-format
 msgid ""
 "Successfully imported {count} file(s).\n"
@@ -2046,7 +2049,7 @@ msgstr ""
 "\n"
 "Importiert: {files}"
 
-#: main.py:3014
+#: main.py:3030
 #, python-brace-format
 msgid ""
 "Could not import settings:\n"
@@ -2055,26 +2058,26 @@ msgstr ""
 "Einstellungen konnten nicht importiert werden:\n"
 "{error}"
 
-#: main.py:3035 main.py:3832 tooling_tab.py:485 tooling_tab.py:553
+#: main.py:3051 main.py:3848 tooling_tab.py:485 tooling_tab.py:553
 #: ui_dialogs/sizing.py:776 ui_dialogs/sizing.py:2231
 msgid "Felt"
 msgstr "Filz"
 
-#: main.py:3035 main.py:3832 tooling_tab.py:485 tooling_tab.py:553
+#: main.py:3051 main.py:3848 tooling_tab.py:485 tooling_tab.py:553
 #: ui_dialogs/sizing.py:777 ui_dialogs/sizing.py:2232
 msgid "Card"
 msgstr "Karton"
 
-#: main.py:3035 main.py:3832 tooling_tab.py:485 tooling_tab.py:553
+#: main.py:3051 main.py:3848 tooling_tab.py:485 tooling_tab.py:553
 #: ui_dialogs/guide.py:832 ui_dialogs/sizing.py:774 ui_dialogs/sizing.py:2230
 msgid "Leather"
 msgstr "Leder"
 
-#: main.py:3075 main.py:3088 main.py:3148 toner_tab.py:1237
+#: main.py:3091 main.py:3104 main.py:3164 toner_tab.py:1237
 msgid "Input Device"
 msgstr "Eingabegerät"
 
-#: main.py:3076
+#: main.py:3092
 msgid ""
 "On Linux, audio input is locked to the system default.\n"
 "\n"
@@ -2086,19 +2089,19 @@ msgstr ""
 "Legen Sie Ihr bevorzugtes Gerät in den System-Audioeinstellungen fest\n"
 "(PulseAudio oder PipeWire)."
 
-#: main.py:3084
+#: main.py:3100
 msgid "No Devices"
 msgstr "Keine Geräte"
 
-#: main.py:3084 toner_tab.py:1280
+#: main.py:3100 toner_tab.py:1280
 msgid "No audio input devices found."
 msgstr "Keine Audio-Eingabegeräte gefunden."
 
-#: main.py:3097
+#: main.py:3113
 msgid "Select audio input device:"
 msgstr "Audio-Eingabegerät auswählen:"
 
-#: main.py:3099
+#: main.py:3115
 msgid ""
 "Showing devices with 44.1 kHz+ sample rate.\n"
 "Bluetooth headsets are excluded (sample rate too low)."
@@ -2106,25 +2109,25 @@ msgstr ""
 "Es werden Geräte mit mindestens 44,1 kHz Abtastrate angezeigt.\n"
 "Bluetooth-Headsets sind ausgeschlossen (Abtastrate zu niedrig)."
 
-#: main.py:3104 main.py:3107 tuner_tab.py:1282 tuner_tab.py:1285
+#: main.py:3120 main.py:3123 tuner_tab.py:1282 tuner_tab.py:1285
 msgid "System Default"
 msgstr "System-Standard"
 
-#: main.py:3149
+#: main.py:3165
 #, python-brace-format
 msgid "Audio input set to: {dev_name}"
 msgstr "Audio-Eingang eingestellt auf: {dev_name}"
 
-#: main.py:3153 main.py:3248 main.py:3389 ui_dialogs/gcode_settings.py:194
+#: main.py:3169 main.py:3264 main.py:3405 ui_dialogs/gcode_settings.py:194
 #: ui_dialogs/sizing.py:74
 msgid "Apply"
 msgstr "Anwenden"
 
-#: main.py:3161
+#: main.py:3177
 msgid "Capture Threshold"
 msgstr "Aufnahme-Schwellwert"
 
-#: main.py:3170
+#: main.py:3186
 msgid ""
 "Set the minimum signal level to trigger capture.\n"
 "Raise the threshold if chair noises or breathing\n"
@@ -2134,19 +2137,19 @@ msgstr ""
 "Erhöhen Sie den Schwellwert, falls Stuhlgeräusche oder\n"
 "Atmen Fehlaufnahmen auslösen."
 
-#: main.py:3179
+#: main.py:3195
 msgid "Current level:"
 msgstr "Aktueller Pegel:"
 
-#: main.py:3194
+#: main.py:3210
 msgid "Threshold:"
 msgstr "Schwellwert:"
 
-#: main.py:3258 main.py:3267 main.py:3381 main.py:3384
+#: main.py:3274 main.py:3283 main.py:3397 main.py:3400
 msgid "Feature Set"
 msgstr "Funktionsumfang"
 
-#: main.py:3269
+#: main.py:3285
 msgid ""
 "Choose which tabs to show.\n"
 "The Pad Maker is always on."
@@ -2154,23 +2157,23 @@ msgstr ""
 "Wählen Sie aus, welche Reiter angezeigt werden.\n"
 "Der Polster-Maker ist immer aktiv."
 
-#: main.py:3274
+#: main.py:3290
 msgid "Language"
 msgstr "Sprache"
 
-#: main.py:3291
+#: main.py:3307
 msgid " (restart to apply)"
 msgstr " (Neustart erforderlich)"
 
-#: main.py:3295
+#: main.py:3311
 msgid "Tool Tips"
 msgstr "Tooltipps"
 
-#: main.py:3299
+#: main.py:3315
 msgid "Show tool tips when hovering over settings"
 msgstr "Tooltipps anzeigen, wenn Sie mit der Maus über Einstellungen fahren"
 
-#: main.py:3302
+#: main.py:3318
 msgid ""
 "\n"
 "Tabs"
@@ -2178,7 +2181,7 @@ msgstr ""
 "\n"
 "Reiter"
 
-#: main.py:3339
+#: main.py:3355
 msgid ""
 "\n"
 "Experimental / In Progress"
@@ -2186,23 +2189,23 @@ msgstr ""
 "\n"
 "Experimentell / In Arbeit"
 
-#: main.py:3343
+#: main.py:3359
 msgid "Direct machine control (GRBL)"
 msgstr "Direkte Maschinensteuerung (GRBL)"
 
-#: main.py:3382
+#: main.py:3398
 msgid "Restart the app for the language change to take effect."
 msgstr "Starten Sie die App neu, damit die Sprachänderung wirksam wird."
 
-#: main.py:3385
+#: main.py:3401
 msgid "Changes will take effect next time you open the app."
 msgstr "Änderungen werden beim nächsten Start der App wirksam."
 
-#: main.py:3479
+#: main.py:3495
 msgid "Log File"
 msgstr "Protokolldatei"
 
-#: main.py:3479
+#: main.py:3495
 #, python-brace-format
 msgid ""
 "No log file found.\n"
@@ -2211,11 +2214,11 @@ msgstr ""
 "Keine Protokolldatei gefunden.\n"
 "Erwartet unter: {log_path}"
 
-#: main.py:3511
+#: main.py:3527
 msgid "SD Card"
 msgstr "SD-Karte"
 
-#: main.py:3512
+#: main.py:3528
 #, python-brace-format
 msgid ""
 "The Falcon needs its SD card empty except for the one G-code file it will"
@@ -2232,11 +2235,11 @@ msgstr ""
 "\n"
 "Möchten Sie fortfahren?"
 
-#: main.py:3985
+#: main.py:4001
 msgid "Unexpected Error"
 msgstr "Unerwarteter Fehler"
 
-#: main.py:3986
+#: main.py:4002
 #, python-brace-format
 msgid ""
 "{exc_type}: {exc_value}\n"
@@ -2256,8 +2259,8 @@ msgstr "fehlt"
 msgid "Key heights"
 msgstr "Klappenhöhen"
 
-#: toner_tab.py:361 toner_tab.py:2367 toner_tab.py:2377 toner_tab.py:3436
-#: toner_tab.py:3439
+#: toner_tab.py:361 toner_tab.py:2367 toner_tab.py:2377 toner_tab.py:3438
+#: toner_tab.py:3441
 msgid "Preset Library"
 msgstr "Voreinstellungs-Bibliothek"
 
@@ -2265,7 +2268,7 @@ msgstr "Voreinstellungs-Bibliothek"
 msgid "IN TUNE"
 msgstr "GESTIMMT"
 
-#: toner_tab.py:455 toner_tab.py:3810 toner_tab.py:4129
+#: toner_tab.py:455 toner_tab.py:3812 toner_tab.py:4131
 #: ui_dialogs/machine.py:3312
 msgid "Pause"
 msgstr "Pause"
@@ -2294,7 +2297,7 @@ msgstr "Sandkasten (Konzert-Tonhöhe)"
 msgid "SESSION"
 msgstr "SITZUNG"
 
-#: toner_tab.py:689 toner_tab.py:696 toner_tab.py:3650 toner_tab.py:3666
+#: toner_tab.py:689 toner_tab.py:696 toner_tab.py:3652 toner_tab.py:3668
 msgid "no preset"
 msgstr "keine Voreinst."
 
@@ -2316,7 +2319,7 @@ msgstr "frei"
 msgid "guided"
 msgstr "geführt"
 
-#: toner_tab.py:736 toner_tab.py:2427 toner_tab.py:3808
+#: toner_tab.py:736 toner_tab.py:2427 toner_tab.py:3810
 msgid "Capture"
 msgstr "Aufnahme"
 
@@ -2405,7 +2408,7 @@ msgstr ""
 "Mikrofontyp und Modell werden pro Voreinstellung\n"
 "unter Datei → Voreinstellungen festgelegt."
 
-#: toner_tab.py:1288 toner_tab.py:3852 toner_tab.py:3865
+#: toner_tab.py:1288 toner_tab.py:3854 toner_tab.py:3867
 msgid "Recording"
 msgstr "Aufnahme"
 
@@ -2446,7 +2449,7 @@ msgstr ""
 "Sitzung erneut zu analysieren, falls sich Deskriptoren oder Algorithmen "
 "später ändern."
 
-#: toner_tab.py:1336 toner_tab.py:3742 toner_tab.py:3747
+#: toner_tab.py:1336 toner_tab.py:3744 toner_tab.py:3749
 msgid "Choose Recording Folder"
 msgstr "Aufnahmeordner wählen"
 
@@ -2507,7 +2510,7 @@ msgstr ""
 "In welche Richtung die Töne am unteren Rand des Diagramms verlaufen. "
 "Abwählen, um die tiefen Töne rechts zu zeigen."
 
-#: toner_tab.py:1410 toner_tab.py:5711
+#: toner_tab.py:1410 toner_tab.py:5713
 msgid "Analysis"
 msgstr "Analyse"
 
@@ -2568,7 +2571,7 @@ msgstr "Wählen Sie aus, welche Deskriptoren im Analyse-Werkzeug erscheinen."
 msgid "Harmonic Complexity"
 msgstr "Harmonische Komplexität"
 
-#: toner_tab.py:1526 toner_tab.py:5684 toner_tab.py:6273
+#: toner_tab.py:1526 toner_tab.py:5686 toner_tab.py:6275
 msgid "Warmth"
 msgstr "Wärme"
 
@@ -2576,11 +2579,11 @@ msgstr "Wärme"
 msgid "Even/Odd Harmonic Balance"
 msgstr "Gerade/Ungerade-Verhältnis"
 
-#: toner_tab.py:1539 toner_tab.py:5686
+#: toner_tab.py:1539 toner_tab.py:5688
 msgid "Rolloff Shape"
 msgstr "Rolloff-Form"
 
-#: toner_tab.py:1546 toner_tab.py:5687
+#: toner_tab.py:1546 toner_tab.py:5689
 msgid "Evenness"
 msgstr "Gleichmäßigkeit"
 
@@ -2776,7 +2779,7 @@ msgstr ""
 msgid "I Understand — Enable Harmonics"
 msgstr "Ich habe verstanden – Obertöne aktivieren"
 
-#: toner_tab.py:2059 toner_tab.py:3384 toner_tab.py:3648
+#: toner_tab.py:2059 toner_tab.py:3386 toner_tab.py:3650
 msgid "Unsaved run"
 msgstr "Ungespeicherter Durchlauf"
 
@@ -2831,7 +2834,7 @@ msgstr "{note} auslassen"
 msgid "Put back the notes left out"
 msgstr "Ausgelassene Noten wieder einfügen"
 
-#: toner_tab.py:2242 toner_tab.py:2263 toner_tab.py:2266 toner_tab.py:7097
+#: toner_tab.py:2242 toner_tab.py:2263 toner_tab.py:2266 toner_tab.py:7099
 msgid "Export"
 msgstr "Exportieren"
 
@@ -2930,9 +2933,9 @@ msgstr "Sitzung {date}"
 msgid "{n} selected"
 msgstr "{n} ausgewählt"
 
-#: toner_tab.py:2590 ui_dialogs/gcode_settings.py:826
-#: ui_dialogs/gcode_settings.py:831 ui_dialogs/gcode_settings.py:840
-#: ui_dialogs/gcode_settings.py:847 ui_dialogs/sizing.py:2085
+#: toner_tab.py:2590 ui_dialogs/gcode_settings.py:833
+#: ui_dialogs/gcode_settings.py:838 ui_dialogs/gcode_settings.py:848
+#: ui_dialogs/gcode_settings.py:855 ui_dialogs/sizing.py:2085
 #: ui_dialogs/sizing.py:2088 ui_dialogs/sizing.py:2100
 #: ui_dialogs/sizing.py:2106
 msgid "Rename Preset"
@@ -2957,12 +2960,12 @@ msgid "Preset Name"
 msgstr "Name der Voreinstellung"
 
 #: toner_tab.py:2612 toner_tab.py:3006 toner_tab.py:3060 toner_tab.py:3123
-#: toner_tab.py:3301 toner_tab.py:3537 toner_tab.py:6858
+#: toner_tab.py:3303 toner_tab.py:3539 toner_tab.py:6860
 msgid "Duplicate Name"
 msgstr "Doppelter Name"
 
 #: toner_tab.py:2613 toner_tab.py:3007 toner_tab.py:3061 toner_tab.py:3124
-#: toner_tab.py:3302 toner_tab.py:3538 toner_tab.py:6859
+#: toner_tab.py:3304 toner_tab.py:3540 toner_tab.py:6861
 #, python-brace-format
 msgid "'{name}' already exists in '{lib}'."
 msgstr "'{name}' existiert bereits in '{lib}'."
@@ -3002,7 +3005,7 @@ msgstr "Spieler"
 msgid "Mouthpiece"
 msgstr "Mundstück"
 
-#: toner_tab.py:2763 toner_tab.py:2770 toner_tab.py:2860 toner_tab.py:5838
+#: toner_tab.py:2763 toner_tab.py:2770 toner_tab.py:2860 toner_tab.py:5840
 #: ui_dialogs/guide.py:1184
 msgid "Mic Type"
 msgstr "Mikrofontyp"
@@ -3061,15 +3064,15 @@ msgstr "Klappenhöhen eingeben"
 msgid "Set name:"
 msgstr "Name des Satzes:"
 
-#: toner_tab.py:3034 toner_tab.py:3271 toner_tab.py:3514 toner_tab.py:6832
+#: toner_tab.py:3034 toner_tab.py:3273 toner_tab.py:3516 toner_tab.py:6834
 msgid "New Tone Preset"
 msgstr "Neue Klang-Voreinstellung"
 
-#: toner_tab.py:3044 toner_tab.py:3281 toner_tab.py:3522
+#: toner_tab.py:3044 toner_tab.py:3283 toner_tab.py:3524
 msgid "Create Tone Preset"
 msgstr "Klang-Voreinstellung anlegen"
 
-#: toner_tab.py:3078 toner_tab.py:3550
+#: toner_tab.py:3078 toner_tab.py:3552
 msgid "Create"
 msgstr "Anlegen"
 
@@ -3081,20 +3084,20 @@ msgstr "Voreinstellung variieren"
 msgid "Change what you need, save as a new preset."
 msgstr "Ändern Sie, was nötig ist, und speichern Sie als neue Voreinstellung."
 
-#: toner_tab.py:3141
+#: toner_tab.py:3144
 msgid "Save as New"
 msgstr "Als Neue speichern"
 
-#: toner_tab.py:3151
+#: toner_tab.py:3154
 #, python-brace-format
 msgid "Delete preset '{name}' from '{lib}'?"
 msgstr "Voreinstellung '{name}' aus '{lib}' löschen?"
 
-#: toner_tab.py:3204
+#: toner_tab.py:3206
 msgid "Calibration Capture"
 msgstr "Kalibrierungsaufnahme"
 
-#: toner_tab.py:3205
+#: toner_tab.py:3207
 msgid ""
 "Calibration walks through every note in the saxophone's range, one at a "
 "time.\n"
@@ -3131,11 +3134,11 @@ msgstr ""
 "  • Wenn die App auf Stuhlgeräusche reagiert, erhöhen Sie den\n"
 "    Aufnahme-Schwellwert unter Optionen > Aufnahme-Schwellwert."
 
-#: toner_tab.py:3229
+#: toner_tab.py:3231
 msgid "Note Range"
 msgstr "Tonumfang"
 
-#: toner_tab.py:3230
+#: toner_tab.py:3232
 #, python-brace-format
 msgid ""
 "{skipped} low notes skipped — below detection range for {sax}.\n"
@@ -3145,17 +3148,17 @@ msgstr ""
 "{sax}.\n"
 "Die Kalibrierung umfasst {total} Töne."
 
-#: toner_tab.py:3252 ui_dialogs/machine.py:3327
+#: toner_tab.py:3254 ui_dialogs/machine.py:3327
 msgid "Stop"
 msgstr "Stopp"
 
-#: toner_tab.py:3264
+#: toner_tab.py:3266
 msgid "Bass: note detection is less reliable. Use guided mode."
 msgstr ""
 "Bass: Die Notenerkennung ist weniger zuverlässig. Den geführten Modus "
 "verwenden."
 
-#: toner_tab.py:3283
+#: toner_tab.py:3285
 msgid ""
 "A preset saves your setup details: horn + player + mouthpiece.\n"
 "It pre-fills session metadata for quick capture start."
@@ -3165,43 +3168,43 @@ msgstr ""
 "Sie füllt die Sitzungs-Metadaten vor, damit Sie schnell mit der Aufnahme "
 "beginnen können."
 
-#: toner_tab.py:3317
+#: toner_tab.py:3319
 msgid "Create & Start Capturing"
 msgstr "Anlegen und Aufnahme starten"
 
-#: toner_tab.py:3391
+#: toner_tab.py:3393
 msgid "This run is not saved with a preset yet. Where should it go?"
 msgstr "Dieser Durchlauf ist noch keiner Voreinstellung zugeordnet. Wohin soll er?"
 
-#: toner_tab.py:3400
+#: toner_tab.py:3402
 msgid "Existing preset..."
 msgstr "Vorhandene Voreinstellung..."
 
-#: toner_tab.py:3401
+#: toner_tab.py:3403
 msgid "New preset..."
 msgstr "Neue Voreinstellung..."
 
-#: toner_tab.py:3402
+#: toner_tab.py:3404
 msgid "Discard"
 msgstr "Verwerfen"
 
-#: toner_tab.py:3403
+#: toner_tab.py:3405
 msgid "Keep for now"
 msgstr "Vorerst behalten"
 
-#: toner_tab.py:3436
+#: toner_tab.py:3438
 msgid "No presets yet."
 msgstr "Noch keine Voreinstellungen."
 
-#: toner_tab.py:3445
+#: toner_tab.py:3447
 msgid "Pick the preset this run belongs to."
 msgstr "Die Voreinstellung wählen, zu der dieser Durchlauf gehört."
 
-#: toner_tab.py:3478 toner_tab.py:3686
+#: toner_tab.py:3480 toner_tab.py:3688
 msgid "Mic Type Required"
 msgstr "Mikrofontyp erforderlich"
 
-#: toner_tab.py:3479 toner_tab.py:3687
+#: toner_tab.py:3481 toner_tab.py:3689
 msgid ""
 "This preset has no mic type set.\n"
 "\n"
@@ -3214,7 +3217,7 @@ msgstr ""
 "Infos hinzuzufügen,\n"
 "oder legen Sie eine neue Voreinstellung mit angegebenem Mikrofontyp an."
 
-#: toner_tab.py:3563
+#: toner_tab.py:3565
 #, python-brace-format
 msgid ""
 "Discard this run's {n} capture and delete its recording? It cannot be "
@@ -3229,7 +3232,7 @@ msgstr[1] ""
 "Diesen Durchlauf mit {n} Aufnahmen verwerfen und seine Tonaufzeichnung "
 "löschen? Sie können nicht wiederhergestellt werden."
 
-#: toner_tab.py:3566
+#: toner_tab.py:3568
 #, python-brace-format
 msgid "Discard this run's {n} capture? It cannot be recovered."
 msgid_plural "Discard this run's {n} captures? They cannot be recovered."
@@ -3240,19 +3243,19 @@ msgstr[1] ""
 "Diesen Durchlauf mit {n} Aufnahmen verwerfen? Sie können nicht "
 "wiederhergestellt werden."
 
-#: toner_tab.py:3568
+#: toner_tab.py:3570
 msgid "Discard run"
 msgstr "Durchlauf verwerfen"
 
-#: toner_tab.py:3662
+#: toner_tab.py:3664
 msgid "sandbox"
 msgstr "Sandkasten"
 
-#: toner_tab.py:3664
+#: toner_tab.py:3666
 msgid "mic not set"
 msgstr "Mikrofon nicht festgelegt"
 
-#: toner_tab.py:3743
+#: toner_tab.py:3745
 msgid ""
 "WAV recording is enabled but no folder has been chosen.\n"
 "\n"
@@ -3264,15 +3267,15 @@ msgstr ""
 "Bitte wählen Sie einen Ordner, in dem die Aufnahmen gespeichert werden "
 "sollen."
 
-#: toner_tab.py:3853
+#: toner_tab.py:3855
 msgid "WAV recording failed — file was not created."
 msgstr "WAV-Aufzeichnung fehlgeschlagen – die Datei wurde nicht erstellt."
 
-#: toner_tab.py:3861
+#: toner_tab.py:3863
 msgid "Recording Saved"
 msgstr "Aufnahme gespeichert"
 
-#: toner_tab.py:3862
+#: toner_tab.py:3864
 #, python-brace-format
 msgid ""
 "WAV saved to:\n"
@@ -3281,7 +3284,7 @@ msgstr ""
 "WAV gespeichert unter:\n"
 "{path}"
 
-#: toner_tab.py:3866
+#: toner_tab.py:3868
 #, python-brace-format
 msgid ""
 "Could not save WAV recording:\n"
@@ -3290,15 +3293,15 @@ msgstr ""
 "WAV-Aufnahme konnte nicht gespeichert werden:\n"
 "{e}"
 
-#: toner_tab.py:3876
+#: toner_tab.py:3878
 msgid "Performing WAV analysis..."
 msgstr "WAV-Analyse läuft..."
 
-#: toner_tab.py:3901 toner_tab.py:3906
+#: toner_tab.py:3903 toner_tab.py:3908
 msgid "WAV Analysis"
 msgstr "WAV-Analyse"
 
-#: toner_tab.py:3902
+#: toner_tab.py:3904
 #, python-brace-format
 msgid ""
 "WAV analysis failed, keeping live captures:\n"
@@ -3307,7 +3310,7 @@ msgstr ""
 "WAV-Analyse fehlgeschlagen, Live-Aufnahmen werden beibehalten:\n"
 "{e}"
 
-#: toner_tab.py:3907
+#: toner_tab.py:3909
 msgid ""
 "WAV analysis found no stable segments.\n"
 "Keeping live captures."
@@ -3315,33 +3318,33 @@ msgstr ""
 "Die WAV-Analyse hat keine stabilen Segmente gefunden.\n"
 "Live-Aufnahmen werden beibehalten."
 
-#: toner_tab.py:3935
+#: toner_tab.py:3937
 msgid "WAV Analysis Complete"
 msgstr "WAV-Analyse abgeschlossen"
 
-#: toner_tab.py:3957
+#: toner_tab.py:3959
 msgid "Capture Summary"
 msgstr "Aufnahme-Zusammenfassung"
 
-#: toner_tab.py:3967
+#: toner_tab.py:3969
 #, python-brace-format
 msgid "Session: {name}"
 msgstr "Sitzung: {name}"
 
-#: toner_tab.py:3976
+#: toner_tab.py:3978
 #, python-brace-format
 msgid "{total} captures across {unique} unique notes"
 msgstr "{total} Aufnahmen über {unique} unterschiedliche Töne"
 
-#: toner_tab.py:4063
+#: toner_tab.py:4065
 msgid "Good coverage across registers!"
 msgstr "Gute Abdeckung über alle Register hinweg!"
 
-#: toner_tab.py:4096 toner_tab.py:4119
+#: toner_tab.py:4098 toner_tab.py:4121
 msgid "Discard Session"
 msgstr "Sitzung verwerfen"
 
-#: toner_tab.py:4097
+#: toner_tab.py:4099
 msgid ""
 "Discard all captures from this session?\n"
 "\n"
@@ -3351,60 +3354,60 @@ msgstr ""
 "\n"
 "Dies kann nicht rückgängig gemacht werden."
 
-#: toner_tab.py:4113
+#: toner_tab.py:4115
 msgid "Resume Capturing"
 msgstr "Aufnahme fortsetzen"
 
-#: toner_tab.py:4130
+#: toner_tab.py:4132
 msgid "Resumed..."
 msgstr "Fortgesetzt..."
 
-#: toner_tab.py:4136 ui_dialogs/machine.py:3315
+#: toner_tab.py:4138 ui_dialogs/machine.py:3315
 msgid "Resume"
 msgstr "Fortsetzen"
 
-#: toner_tab.py:4137
+#: toner_tab.py:4139
 msgid "Paused"
 msgstr "Pausiert"
 
-#: toner_tab.py:4189
+#: toner_tab.py:4191
 #, python-brace-format
 msgid "Free: {note} ({count} frames)"
 msgstr "Frei: {note} ({count} Frames)"
 
-#: toner_tab.py:4193
+#: toner_tab.py:4195
 msgid "Free mode — play anything..."
 msgstr "Freier Modus – spielen Sie etwas Beliebiges..."
 
-#: toner_tab.py:4194
+#: toner_tab.py:4196
 #, python-brace-format
 msgid "({count} notes captured)"
 msgstr "({count} Töne aufgenommen)"
 
-#: toner_tab.py:4196
+#: toner_tab.py:4198
 #, python-brace-format
 msgid "{note} too short to keep"
 msgstr "{note} zu kurz, verworfen"
 
-#: toner_tab.py:4210
+#: toner_tab.py:4212
 #, python-brace-format
 msgid "Calibration starting in {seconds:.0f}s... get ready"
 msgstr "Kalibrierung startet in {seconds:.0f}s... machen Sie sich bereit"
 
-#: toner_tab.py:4218
+#: toner_tab.py:4220
 #, python-brace-format
 msgid "Play {note} (1/{total})"
 msgstr "Spielen Sie {note} (1/{total})"
 
-#: toner_tab.py:4219 toner_tab.py:4256 toner_tab.py:4374
+#: toner_tab.py:4221 toner_tab.py:4258 toner_tab.py:4376
 msgid "waiting..."
 msgstr "warten..."
 
-#: toner_tab.py:4229
+#: toner_tab.py:4231
 msgid "Calibration Complete"
 msgstr "Kalibrierung abgeschlossen"
 
-#: toner_tab.py:4230
+#: toner_tab.py:4232
 #, python-brace-format
 msgid ""
 "Calibration capture finished!\n"
@@ -3413,40 +3416,40 @@ msgstr ""
 "Kalibrierungsaufnahme beendet!\n"
 "{count} Töne aufgezeichnet."
 
-#: toner_tab.py:4251
+#: toner_tab.py:4253
 #, python-brace-format
 msgid "Recording {note}... ({i}/{total})"
 msgstr "Nehme {note} auf... ({i}/{total})"
 
-#: toner_tab.py:4255 toner_tab.py:4373
+#: toner_tab.py:4257 toner_tab.py:4375
 #, python-brace-format
 msgid "Play {note} ({i}/{total})"
 msgstr "Spielen Sie {note} ({i}/{total})"
 
-#: toner_tab.py:4288
+#: toner_tab.py:4290
 #, python-brace-format
 msgid "Recording {note}... {seconds:.1f}s ({i}/{total})"
 msgstr "Nehme {note} auf... {seconds:.1f}s ({i}/{total})"
 
-#: toner_tab.py:4290
+#: toner_tab.py:4292
 #, python-brace-format
 msgid "({count} frames)"
 msgstr "({count} Frames)"
 
-#: toner_tab.py:4354
+#: toner_tab.py:4356
 #, python-brace-format
 msgid "Captured {note} ✓  stop playing..."
 msgstr "{note} aufgenommen ✓  Hören Sie auf zu spielen..."
 
-#: toner_tab.py:4474
+#: toner_tab.py:4476
 msgid "Recording Quality"
 msgstr "Aufnahmequalität"
 
-#: toner_tab.py:4484
+#: toner_tab.py:4486
 msgid "⚠ Recording Quality"
 msgstr "⚠ Aufnahmequalität"
 
-#: toner_tab.py:4488
+#: toner_tab.py:4490
 #, python-brace-format
 msgid ""
 "Upper harmonics are dropping off steeply ({rate:.1f} dB/harmonic).\n"
@@ -3469,61 +3472,61 @@ msgstr ""
 "Für beste Ergebnisse verwenden Sie ein externes Kondensatormikrofon\n"
 "in 60–90 cm Entfernung zum Trichter."
 
-#: toner_tab.py:4494
+#: toner_tab.py:4496
 msgid "Don't show this again for this preset"
 msgstr "Für diese Voreinstellung nicht erneut anzeigen"
 
-#: toner_tab.py:4584
+#: toner_tab.py:4586
 msgid "No Presets"
 msgstr "Keine Voreinstellungen"
 
-#: toner_tab.py:4585
+#: toner_tab.py:4587
 msgid "No presets with captures to analyze."
 msgstr ""
 "Keine Voreinstellungen mit Aufnahmen vorhanden, die analysiert werden "
 "könnten."
 
-#: toner_tab.py:4589
+#: toner_tab.py:4591
 msgid "Analyze Tone Data"
 msgstr "Klangdaten analysieren"
 
-#: toner_tab.py:4601
+#: toner_tab.py:4603
 msgid "Select one or more presets or sessions to analyze, compare, or overlay."
 msgstr ""
 "Wählen Sie eine oder mehrere Voreinstellungen oder Sitzungen aus, um sie "
 "zu analysieren, zu vergleichen oder zu überlagern."
 
-#: toner_tab.py:4663 ui_dialogs/guide.py:114
+#: toner_tab.py:4665 ui_dialogs/guide.py:114
 msgid "Search:"
 msgstr "Suche:"
 
-#: toner_tab.py:4813
+#: toner_tab.py:4815
 #, python-brace-format
 msgid "{date}  ({caps} caps, {notes} notes)"
 msgstr "{date}  ({caps} Aufn., {notes} Töne)"
 
-#: toner_tab.py:4829 ui_dialogs/presets_io.py:126 ui_dialogs/presets_io.py:258
+#: toner_tab.py:4831 ui_dialogs/presets_io.py:126 ui_dialogs/presets_io.py:258
 #: ui_dialogs/presets_io.py:362
 msgid "Select All"
 msgstr "Alle auswählen"
 
-#: toner_tab.py:4831
+#: toner_tab.py:4833
 msgid "Deselect All"
 msgstr "Alle abwählen"
 
-#: toner_tab.py:4864
+#: toner_tab.py:4866
 msgid "Select"
 msgstr "Auswählen"
 
-#: toner_tab.py:4865
+#: toner_tab.py:4867
 msgid "Select at least one preset or session."
 msgstr "Wählen Sie mindestens eine Voreinstellung oder Sitzung aus."
 
-#: toner_tab.py:4878 toner_tab.py:4914
+#: toner_tab.py:4880 toner_tab.py:4916
 msgid "Mixed Sax Types"
 msgstr "Gemischte Saxophontypen"
 
-#: toner_tab.py:4879
+#: toner_tab.py:4881
 #, python-brace-format
 msgid ""
 "You're comparing presets across different sax types ({types}).\n"
@@ -3551,11 +3554,11 @@ msgstr ""
 "\n"
 "Trotzdem fortfahren?"
 
-#: toner_tab.py:4902
+#: toner_tab.py:4904
 msgid "Select More"
 msgstr "Mehr auswählen"
 
-#: toner_tab.py:4903
+#: toner_tab.py:4905
 msgid ""
 "Select at least 2 presets to average.\n"
 "(Individual sessions are not included in group averages.)"
@@ -3563,7 +3566,7 @@ msgstr ""
 "Wählen Sie mindestens 2 Voreinstellungen zum Mitteln aus.\n"
 "(Einzelne Sitzungen werden in Gruppen-Mittelwerten nicht berücksichtigt.)"
 
-#: toner_tab.py:4915
+#: toner_tab.py:4917
 #, python-brace-format
 msgid ""
 "You're averaging presets across different sax types ({types}).\n"
@@ -3589,217 +3592,217 @@ msgstr ""
 "\n"
 "Trotzdem fortfahren?"
 
-#: toner_tab.py:4922
+#: toner_tab.py:4924
 msgid "Analyze Selected"
 msgstr "Auswahl analysieren"
 
-#: toner_tab.py:4924
+#: toner_tab.py:4926
 msgid "Average Selected"
 msgstr "Auswahl mitteln"
 
-#: toner_tab.py:4926
+#: toner_tab.py:4928
 msgid "Clear Overlay"
 msgstr "Overlay entfernen"
 
-#: toner_tab.py:4941
+#: toner_tab.py:4943
 #, python-brace-format
 msgid "Analyze — {name}"
 msgstr "Analyse – {name}"
 
-#: toner_tab.py:4943
+#: toner_tab.py:4945
 msgid "Analyze — Comparison"
 msgstr "Analyse – Vergleich"
 
-#: toner_tab.py:5021
+#: toner_tab.py:5023
 msgid "⚠ Sandbox preset — non-standard setup, compare with caution"
 msgstr ""
 "⚠ Sandkasten-Voreinstellung – nicht standardisiertes Setup, mit Vorsicht "
 "vergleichen"
 
-#: toner_tab.py:5032
+#: toner_tab.py:5034
 msgid "Horn Average"
 msgstr "Saxophon-Mittelwert"
 
-#: toner_tab.py:5036
+#: toner_tab.py:5038
 msgid "Per-Note"
 msgstr "Pro Ton"
 
-#: toner_tab.py:5053
+#: toner_tab.py:5055
 msgid "Chart:"
 msgstr "Diagramm:"
 
-#: toner_tab.py:5055
+#: toner_tab.py:5057
 msgid "Overlay"
 msgstr "Overlay"
 
-#: toner_tab.py:5059
+#: toner_tab.py:5061
 msgid "Bars"
 msgstr "Balken"
 
-#: toner_tab.py:5064
+#: toner_tab.py:5066
 msgid "Difference"
 msgstr "Differenz"
 
-#: toner_tab.py:5073
+#: toner_tab.py:5075
 msgid "Scale:"
 msgstr "Skala:"
 
-#: toner_tab.py:5075
+#: toner_tab.py:5077
 msgid "dB"
 msgstr "dB"
 
-#: toner_tab.py:5079
+#: toner_tab.py:5081
 msgid "Linear"
 msgstr "Linear"
 
-#: toner_tab.py:5087
+#: toner_tab.py:5089
 msgid "Note:"
 msgstr "Ton:"
 
-#: toner_tab.py:5109 toner_tab.py:6287
+#: toner_tab.py:5111 toner_tab.py:6289
 msgid "Harmonic Data"
 msgstr "Obertondaten"
 
-#: toner_tab.py:5285
+#: toner_tab.py:5287
 msgid "Δ dB"
 msgstr "Δ dB"
 
-#: toner_tab.py:5300
+#: toner_tab.py:5302
 msgid "amp"
 msgstr "Amp."
 
-#: toner_tab.py:5317
+#: toner_tab.py:5319
 msgid "Harmonic #"
 msgstr "Oberton-Nr."
 
-#: toner_tab.py:5328
+#: toner_tab.py:5330
 #, python-brace-format
 msgid "No data for {note}: {missing}"
 msgstr "Keine Daten für {note}: {missing}"
 
-#: toner_tab.py:5362
+#: toner_tab.py:5364
 #, python-brace-format
 msgid "↑ {n1} stronger   ↓ {n2} stronger"
 msgstr "↑ {n1} stärker   ↓ {n2} stärker"
 
-#: toner_tab.py:5444
+#: toner_tab.py:5446
 msgid "Character Map (Warmth × Brightness)"
 msgstr "Charakterkarte (Wärme × Brillanz)"
 
-#: toner_tab.py:5452
+#: toner_tab.py:5454
 msgid "Y axis (brightness):"
 msgstr "Y-Achse (Brillanz):"
 
-#: toner_tab.py:5462 toner_tab.py:5465 toner_tab.py:5480 toner_tab.py:5522
-#: toner_tab.py:5593
+#: toner_tab.py:5464 toner_tab.py:5467 toner_tab.py:5482 toner_tab.py:5524
+#: toner_tab.py:5595
 msgid "Complexity"
 msgstr "Komplexität"
 
-#: toner_tab.py:5465 toner_tab.py:5584 toner_tab.py:5591
+#: toner_tab.py:5467 toner_tab.py:5586 toner_tab.py:5593
 msgid "H4-H5 mean"
 msgstr "H4-H5-Mittel"
 
-#: toner_tab.py:5465 toner_tab.py:5482 toner_tab.py:5522
+#: toner_tab.py:5467 toner_tab.py:5484 toner_tab.py:5524
 msgid "Rolloff (inverted)"
 msgstr "Rolloff (invertiert)"
 
-#: toner_tab.py:5516
+#: toner_tab.py:5518
 msgid "No brightness data for selected measure"
 msgstr "Keine Brillanzdaten für das gewählte Maß"
 
-#: toner_tab.py:5554
+#: toner_tab.py:5556
 msgid "warm + bright"
 msgstr "warm + brillant"
 
-#: toner_tab.py:5558
+#: toner_tab.py:5560
 msgid "thin + bright"
 msgstr "dünn + brillant"
 
-#: toner_tab.py:5562
+#: toner_tab.py:5564
 msgid "warm + dark"
 msgstr "warm + dunkel"
 
-#: toner_tab.py:5566
+#: toner_tab.py:5568
 msgid "thin + dark"
 msgstr "dünn + dunkel"
 
-#: toner_tab.py:5577
+#: toner_tab.py:5579
 msgid "← thin    Warmth    warm →"
 msgstr "← dünn    Wärme    warm →"
 
-#: toner_tab.py:5683 toner_tab.py:6272
+#: toner_tab.py:5685 toner_tab.py:6274
 msgid "H. Complexity"
 msgstr "H. Komplexität"
 
-#: toner_tab.py:5685
+#: toner_tab.py:5687
 msgid "Even H. Bal."
 msgstr "Gerade/Ungerade"
 
-#: toner_tab.py:5805
+#: toner_tab.py:5807
 #, python-brace-format
 msgid "P = percentile among {count} {sax} presets"
 msgstr "P = Perzentil unter {count} {sax}-Voreinstellungen"
 
-#: toner_tab.py:5813
+#: toner_tab.py:5815
 msgid "Rec. Quality"
 msgstr "Aufn.-Qualität"
 
-#: toner_tab.py:6151
+#: toner_tab.py:6153
 msgid "Overlay on Spectrum"
 msgstr "Overlay auf Spektrum"
 
-#: toner_tab.py:6157 toner_tab.py:6465
+#: toner_tab.py:6159 toner_tab.py:6467
 msgid "← Back"
 msgstr "← Zurück"
 
-#: toner_tab.py:6179 toner_tab.py:6487
+#: toner_tab.py:6181 toner_tab.py:6489
 msgid "Maximize"
 msgstr "Maximieren"
 
-#: toner_tab.py:6198
+#: toner_tab.py:6200
 msgid "Selected presets have no captures."
 msgstr "Die ausgewählten Voreinstellungen enthalten keine Aufnahmen."
 
-#: toner_tab.py:6202
+#: toner_tab.py:6204
 msgid "Group Average"
 msgstr "Gruppen-Mittelwert"
 
-#: toner_tab.py:6251
+#: toner_tab.py:6253
 #, python-brace-format
 msgid "Group Average: {count} presets"
 msgstr "Gruppen-Mittelwert: {count} Voreinstellungen"
 
-#: toner_tab.py:6258
+#: toner_tab.py:6260
 #, python-brace-format
 msgid "{count} total captures"
 msgstr "{count} Aufnahmen insgesamt"
 
-#: toner_tab.py:6262
+#: toner_tab.py:6264
 msgid "Group Descriptors"
 msgstr "Gruppen-Deskriptoren"
 
-#: toner_tab.py:6364
+#: toner_tab.py:6366
 msgid "Average"
 msgstr "Mittelwert"
 
-#: toner_tab.py:6381
+#: toner_tab.py:6383
 msgid "Per-Preset Breakdown"
 msgstr "Aufschlüsselung pro Voreinstellung"
 
-#: toner_tab.py:6445
+#: toner_tab.py:6447
 #, python-brace-format
 msgid "Group Average ({count} presets)"
 msgstr "Gruppen-Mittelwert ({count} Voreinstellungen)"
 
-#: toner_tab.py:6460
+#: toner_tab.py:6462
 msgid "Overlay on Spectrum..."
 msgstr "Overlay auf Spektrum..."
 
-#: toner_tab.py:6510
+#: toner_tab.py:6512
 msgid "Microphone Notice"
 msgstr "Hinweis zum Mikrofon"
 
-#: toner_tab.py:6511
+#: toner_tab.py:6513
 #, python-brace-format
 msgid ""
 "Your input device appears to be a built-in microphone (\"{device}\").\n"
@@ -3819,20 +3822,20 @@ msgstr ""
 "Für beste Ergebnisse verwenden Sie ein Kondensatormikrofon wie das Audio-"
 "Technica AT2020 USB."
 
-#: toner_tab.py:6550 toner_tab.py:6560 tuner_tab.py:1431 tuner_tab.py:1463
+#: toner_tab.py:6552 toner_tab.py:6562 tuner_tab.py:1431 tuner_tab.py:1463
 #, python-brace-format
 msgid "Audio error: {err}"
 msgstr "Audio-Fehler: {err}"
 
-#: toner_tab.py:6564 toner_tab.py:6669 tuner_tab.py:1800
+#: toner_tab.py:6566 toner_tab.py:6671 tuner_tab.py:1800
 msgid "Click here to retry"
 msgstr "Hier klicken, um es erneut zu versuchen"
 
-#: toner_tab.py:6605
+#: toner_tab.py:6607
 msgid "Microphone Quality"
 msgstr "Mikrofon-Qualität"
 
-#: toner_tab.py:6606
+#: toner_tab.py:6608
 msgid ""
 "Your microphone appears to have poor low-frequency response. Low register"
 " readings may be inaccurate.\n"
@@ -3846,29 +3849,29 @@ msgstr ""
 "Für beste Ergebnisse verwenden Sie ein Kondensatormikrofon wie das Audio-"
 "Technica AT2020 USB."
 
-#: toner_tab.py:6624
+#: toner_tab.py:6626
 #, python-brace-format
 msgid "{freq:.1f} Hz"
 msgstr "{freq:.1f} Hz"
 
-#: toner_tab.py:6695
+#: toner_tab.py:6697
 msgid "Analyzer engine not available."
 msgstr "Analysator-Engine nicht verfügbar."
 
-#: toner_tab.py:6700
+#: toner_tab.py:6702
 msgid "Select Audio File to Analyze"
 msgstr "Audio-Datei zur Analyse auswählen"
 
-#: toner_tab.py:6710
+#: toner_tab.py:6712
 msgid "Import Audio File"
 msgstr "Audio-Datei importieren"
 
-#: toner_tab.py:6720
+#: toner_tab.py:6722
 #, python-brace-format
 msgid "Import: {filename}"
 msgstr "Import: {filename}"
 
-#: toner_tab.py:6722
+#: toner_tab.py:6724
 msgid ""
 "Select a preset for this recording, or create one.\n"
 "Add notes about the source (who, when, where recorded)."
@@ -3877,50 +3880,50 @@ msgstr ""
 " neue an.\n"
 "Fügen Sie Anmerkungen zur Quelle hinzu (wer, wann, wo aufgenommen)."
 
-#: toner_tab.py:6743
+#: toner_tab.py:6745
 msgid "Existing preset:"
 msgstr "Vorhandene Voreinstellung:"
 
-#: toner_tab.py:6755
+#: toner_tab.py:6757
 msgid "Create new preset..."
 msgstr "Neue Voreinstellung anlegen..."
 
-#: toner_tab.py:6760
+#: toner_tab.py:6762
 msgid "Source notes:"
 msgstr "Anmerkungen zur Quelle:"
 
-#: toner_tab.py:6772
+#: toner_tab.py:6774
 msgid "Select Preset"
 msgstr "Voreinstellung auswählen"
 
-#: toner_tab.py:6773
+#: toner_tab.py:6775
 msgid "Select a preset from the list."
 msgstr "Wählen Sie eine Voreinstellung aus der Liste."
 
-#: toner_tab.py:6798
+#: toner_tab.py:6800
 msgid "Import & Analyze"
 msgstr "Importieren und Analysieren"
 
-#: toner_tab.py:6842
+#: toner_tab.py:6844
 msgid "Create Tone Preset for Audio Import"
 msgstr "Klang-Voreinstellung für Audio-Import anlegen"
 
-#: toner_tab.py:6844
+#: toner_tab.py:6846
 msgid "Describe the horn and setup heard in the recording."
 msgstr ""
 "Beschreiben Sie das Saxophon und das Setup, das in der Aufnahme zu hören "
 "ist."
 
-#: toner_tab.py:6888
+#: toner_tab.py:6890
 msgid "Create & Import"
 msgstr "Anlegen und Importieren"
 
-#: toner_tab.py:6900
+#: toner_tab.py:6902
 #, python-brace-format
 msgid "Analyzing {filename}..."
 msgstr "{filename} wird analysiert..."
 
-#: toner_tab.py:6914
+#: toner_tab.py:6916
 #, python-brace-format
 msgid ""
 "Could not analyze file:\n"
@@ -3929,7 +3932,7 @@ msgstr ""
 "Datei konnte nicht analysiert werden:\n"
 "{e}"
 
-#: toner_tab.py:6921
+#: toner_tab.py:6923
 msgid ""
 "No stable note segments found in the file.\n"
 "The file may be too short, too quiet, or contain no sustained tones."
@@ -3938,11 +3941,11 @@ msgstr ""
 "Die Datei ist möglicherweise zu kurz, zu leise oder enthält keine "
 "gehaltenen Töne."
 
-#: toner_tab.py:6951
+#: toner_tab.py:6953
 msgid "File Imported"
 msgstr "Datei importiert"
 
-#: toner_tab.py:6952
+#: toner_tab.py:6954
 #, python-brace-format
 msgid ""
 "Extracted {count} note segments from '{filename}'.\n"
@@ -3955,44 +3958,44 @@ msgstr ""
 "\n"
 "Die Voreinstellung enthält jetzt insgesamt {total} unterschiedliche Töne."
 
-#: toner_tab.py:6967
+#: toner_tab.py:6969
 msgid "Nothing to Export"
 msgstr "Nichts zu exportieren"
 
-#: toner_tab.py:6967
+#: toner_tab.py:6969
 msgid "No tone presets to export."
 msgstr "Keine Klang-Voreinstellungen zum Exportieren."
 
-#: toner_tab.py:6972 toner_tab.py:7078
+#: toner_tab.py:6974 toner_tab.py:7080
 msgid "Export Tone Presets"
 msgstr "Klang-Voreinstellungen exportieren"
 
-#: toner_tab.py:6982
+#: toner_tab.py:6984
 msgid "Select presets to export:"
 msgstr "Voreinstellungen zum Exportieren auswählen:"
 
-#: toner_tab.py:7027
+#: toner_tab.py:7029
 #, python-brace-format
 msgid "[{lib}] {name} ({caps} captures)"
 msgstr "[{lib}] {name} ({caps} Aufnahmen)"
 
-#: toner_tab.py:7054
+#: toner_tab.py:7056
 msgid "All"
 msgstr "Alle"
 
-#: toner_tab.py:7071
+#: toner_tab.py:7073
 msgid "Nothing Selected"
 msgstr "Nichts ausgewählt"
 
-#: toner_tab.py:7072
+#: toner_tab.py:7074
 msgid "Select at least one preset to export."
 msgstr "Wählen Sie mindestens eine Voreinstellung zum Exportieren aus."
 
-#: toner_tab.py:7090 ui_dialogs/presets_io.py:230 ui_dialogs/sizing.py:2155
+#: toner_tab.py:7092 ui_dialogs/presets_io.py:230 ui_dialogs/sizing.py:2155
 msgid "Export Successful"
 msgstr "Export erfolgreich"
 
-#: toner_tab.py:7091
+#: toner_tab.py:7093
 #, python-brace-format
 msgid ""
 "Exported {count} presets to:\n"
@@ -4001,11 +4004,11 @@ msgstr ""
 "{count} Voreinstellungen exportiert nach:\n"
 "{path}"
 
-#: toner_tab.py:7093 ui_dialogs/presets_io.py:233 ui_dialogs/sizing.py:2159
+#: toner_tab.py:7095 ui_dialogs/presets_io.py:233 ui_dialogs/sizing.py:2159
 msgid "Export Error"
 msgstr "Exportfehler"
 
-#: toner_tab.py:7093
+#: toner_tab.py:7095
 #, python-brace-format
 msgid ""
 "Could not export:\n"
@@ -4014,11 +4017,11 @@ msgstr ""
 "Export nicht möglich:\n"
 "{e}"
 
-#: toner_tab.py:7107
+#: toner_tab.py:7109
 msgid "Import Tone Presets"
 msgstr "Klang-Voreinstellungen importieren"
 
-#: toner_tab.py:7117 ui_dialogs/sizing.py:2173
+#: toner_tab.py:7119 ui_dialogs/sizing.py:2173
 #, python-brace-format
 msgid ""
 "Could not read file:\n"
@@ -4027,7 +4030,7 @@ msgstr ""
 "Datei konnte nicht gelesen werden:\n"
 "{e}"
 
-#: toner_tab.py:7126
+#: toner_tab.py:7128
 msgid ""
 "It was written by a newer version of the program. Update the app to "
 "import it."
@@ -4035,15 +4038,15 @@ msgstr ""
 "Sie wurde von einer neueren Programmversion geschrieben. Aktualisieren "
 "Sie die App, um sie zu importieren."
 
-#: toner_tab.py:7128
+#: toner_tab.py:7130
 msgid "File is not a valid tone presets export."
 msgstr "Die Datei ist kein gültiger Export von Klang-Voreinstellungen."
 
-#: toner_tab.py:7129
+#: toner_tab.py:7131
 msgid "Invalid Format"
 msgstr "Ungültiges Format"
 
-#: toner_tab.py:7162
+#: toner_tab.py:7164
 #, python-brace-format
 msgid "Imported {count} new presets/sessions."
 msgstr "{count} neue Voreinstellungen/Sitzungen importiert."
@@ -5903,8 +5906,8 @@ msgstr ""
 msgid "Load Preset"
 msgstr "Voreinstellung laden"
 
-#: ui_dialogs/gcode_settings.py:771 ui_dialogs/gcode_settings.py:827
-#: ui_dialogs/gcode_settings.py:864 ui_dialogs/sizing.py:2039
+#: ui_dialogs/gcode_settings.py:771 ui_dialogs/gcode_settings.py:834
+#: ui_dialogs/gcode_settings.py:872 ui_dialogs/sizing.py:2039
 #: ui_dialogs/sizing.py:2085 ui_dialogs/sizing.py:2120
 msgid "Pick a preset from the dropdown first."
 msgstr "Wählen Sie zuerst eine Voreinstellung aus der Dropdown-Liste."
@@ -5943,13 +5946,13 @@ msgstr "{label}-Voreinstellung speichern"
 msgid "Save the current {label} fields as a preset."
 msgstr "Speichert die aktuellen {label}-Felder als Voreinstellung."
 
-#: ui_dialogs/gcode_settings.py:808 ui_dialogs/sizing.py:1172
+#: ui_dialogs/gcode_settings.py:809 ui_dialogs/sizing.py:1172
 #: ui_dialogs/sizing.py:2784 ui_dialogs/sizing.py:2798
 #: ui_dialogs/sizing.py:2802
 msgid "Save Preset"
 msgstr "Voreinstellung speichern"
 
-#: ui_dialogs/gcode_settings.py:809
+#: ui_dialogs/gcode_settings.py:810
 #, python-brace-format
 msgid ""
 "One or more {label} fields has an invalid value. Fix it before saving as "
@@ -5958,22 +5961,22 @@ msgstr ""
 "Ein oder mehrere {label}-Felder haben einen ungültigen Wert. Korrigieren "
 "Sie ihn, bevor Sie als Voreinstellung speichern."
 
-#: ui_dialogs/gcode_settings.py:832 ui_dialogs/sizing.py:2089
+#: ui_dialogs/gcode_settings.py:839 ui_dialogs/sizing.py:2089
 #, python-brace-format
 msgid "New name for '{old}':"
 msgstr "Neuer Name für '{old}':"
 
-#: ui_dialogs/gcode_settings.py:841 ui_dialogs/sizing.py:2100
+#: ui_dialogs/gcode_settings.py:849 ui_dialogs/sizing.py:2100
 #: ui_dialogs/sizing.py:2798
 msgid "Preset name cannot be empty."
 msgstr "Der Voreinstellungs-Name darf nicht leer sein."
 
-#: ui_dialogs/gcode_settings.py:848 ui_dialogs/sizing.py:2107
+#: ui_dialogs/gcode_settings.py:856 ui_dialogs/sizing.py:2107
 #, python-brace-format
 msgid "A preset named '{new}' already exists."
 msgstr "Eine Voreinstellung namens '{new}' existiert bereits."
 
-#: ui_dialogs/gcode_settings.py:870
+#: ui_dialogs/gcode_settings.py:878
 #, python-brace-format
 msgid ""
 "At least one {label} preset must remain. Save another preset before "
@@ -5982,17 +5985,17 @@ msgstr ""
 "Mindestens eine {label}-Voreinstellung muss erhalten bleiben. Speichern "
 "Sie eine andere Voreinstellung, bevor Sie diese löschen."
 
-#: ui_dialogs/gcode_settings.py:876 ui_dialogs/sizing.py:2130
+#: ui_dialogs/gcode_settings.py:884 ui_dialogs/sizing.py:2130
 #, python-brace-format
 msgid "Delete preset '{name}'?"
 msgstr "Voreinstellung '{name}' löschen?"
 
-#: ui_dialogs/gcode_settings.py:927 ui_dialogs/gcode_settings.py:936
+#: ui_dialogs/gcode_settings.py:935 ui_dialogs/gcode_settings.py:944
 #: ui_dialogs/sizing.py:1715
 msgid "Unsaved changes"
 msgstr "Ungespeicherte Änderungen"
 
-#: ui_dialogs/gcode_settings.py:929
+#: ui_dialogs/gcode_settings.py:937
 #, python-brace-format
 msgid ""
 "You have edits to {labels} that aren't saved as a preset.\n"
@@ -6013,7 +6016,7 @@ msgstr ""
 " nicht als Voreinstellung).\n"
 "• Abbrechen — weiter bearbeiten."
 
-#: ui_dialogs/gcode_settings.py:938
+#: ui_dialogs/gcode_settings.py:946
 #, python-brace-format
 msgid ""
 "You have edits to {labels} that aren't saved as a preset.\n"
@@ -6034,37 +6037,37 @@ msgstr ""
 "• Nein — Änderungen verwerfen und schließen.\n"
 "• Abbrechen — weiter bearbeiten."
 
-#: ui_dialogs/gcode_settings.py:980 ui_dialogs/gcode_settings.py:1026
+#: ui_dialogs/gcode_settings.py:988 ui_dialogs/gcode_settings.py:1034
 #, python-brace-format
 msgid "Invalid value for {mat} {op}. Please enter valid numbers."
 msgstr "Ungültiger Wert für {mat} {op}. Bitte geben Sie gültige Zahlen ein."
 
-#: ui_dialogs/gcode_settings.py:995
+#: ui_dialogs/gcode_settings.py:1003
 #, python-brace-format
 msgid "Invalid value for {mat} line engraving. Please enter valid numbers."
 msgstr ""
 "Ungültiger Wert für {mat}-Linien-Gravur. Bitte geben Sie gültige Zahlen "
 "ein."
 
-#: ui_dialogs/gcode_settings.py:1006
+#: ui_dialogs/gcode_settings.py:1014
 #, python-brace-format
 msgid "Invalid value for {mat} filled engraving. Please enter valid numbers."
 msgstr ""
 "Ungültiger Wert für {mat}-gefüllte Gravur. Bitte geben Sie gültige Zahlen"
 " ein."
 
-#: ui_dialogs/gcode_settings.py:1035
+#: ui_dialogs/gcode_settings.py:1043
 #, python-brace-format
 msgid "Invalid kerf width for {mat}. Please enter a valid number."
 msgstr ""
 "Ungültige Schnittfugenbreite für {mat}. Bitte geben Sie eine gültige Zahl"
 " ein."
 
-#: ui_dialogs/gcode_settings.py:1057
+#: ui_dialogs/gcode_settings.py:1065
 msgid "Font sizes must be valid numbers."
 msgstr "Schriftgrößen müssen gültige Zahlen sein."
 
-#: ui_dialogs/gcode_settings.py:1069
+#: ui_dialogs/gcode_settings.py:1077
 msgid "Return speed must be a valid number."
 msgstr "Rückfahrgeschwindigkeit muss eine gültige Zahl sein."
 
@@ -8700,7 +8703,7 @@ msgid "Reconnect camera"
 msgstr "Kamera neu verbinden"
 
 #: ui_dialogs/machine.py:1061 ui_dialogs/machine.py:2772
-#: ui_dialogs/machine.py:4087
+#: ui_dialogs/machine.py:4089
 msgid "Switch camera"
 msgstr "Kamera wechseln"
 
@@ -8763,7 +8766,7 @@ msgid "Position the head"
 msgstr "Kopf positionieren"
 
 #: ui_dialogs/machine.py:1177 ui_dialogs/machine.py:3403
-#: ui_dialogs/machine.py:3849
+#: ui_dialogs/machine.py:3851
 msgid "Home Laser ($H)"
 msgstr "Laser referenzieren ($H)"
 
@@ -8788,8 +8791,8 @@ msgstr ""
 "Laser referenzieren? Der Kopf fährt mit voller Geschwindigkeit in die "
 "Referenzecke."
 
-#: ui_dialogs/machine.py:1286 ui_dialogs/machine.py:3823
-#: ui_dialogs/machine.py:3826
+#: ui_dialogs/machine.py:1286 ui_dialogs/machine.py:3825
+#: ui_dialogs/machine.py:3828
 msgid "Homing..."
 msgstr "Referenzfahrt..."
 
@@ -9124,12 +9127,12 @@ msgid "Reopening camera..."
 msgstr "Kamera wird wieder geöffnet..."
 
 #: ui_dialogs/machine.py:2134 ui_dialogs/machine.py:2794
-#: ui_dialogs/machine.py:4116
+#: ui_dialogs/machine.py:4118
 msgid "Only One Camera"
 msgstr "Nur eine Kamera"
 
 #: ui_dialogs/machine.py:2135 ui_dialogs/machine.py:2795
-#: ui_dialogs/machine.py:4117
+#: ui_dialogs/machine.py:4119
 msgid "Only one camera is detected."
 msgstr "Nur eine Kamera erkannt."
 
@@ -9548,51 +9551,51 @@ msgstr "Ist der Deckel geschlossen?"
 msgid "Yes, Start Frame"
 msgstr "Ja, Rahmen starten"
 
-#: ui_dialogs/machine.py:3753 ui_dialogs/machine.py:3948
+#: ui_dialogs/machine.py:3755 ui_dialogs/machine.py:3950
 msgid "Finishing pass..."
 msgstr "Durchgang wird beendet..."
 
-#: ui_dialogs/machine.py:3757
+#: ui_dialogs/machine.py:3759
 msgid "Cut requested — finishing current framing pass..."
 msgstr "Schneiden angefordert — laufender Rahmen-Durchgang wird beendet..."
 
-#: ui_dialogs/machine.py:3787
+#: ui_dialogs/machine.py:3789
 #, python-brace-format
 msgid "Head positioned. Click {label} when ready."
 msgstr "Kopf positioniert. {label} klicken, wenn bereit."
 
-#: ui_dialogs/machine.py:3819
+#: ui_dialogs/machine.py:3821
 msgid "Homing will abort the run in progress. Continue?"
 msgstr "Die Referenzfahrt bricht den laufenden Job ab. Fortfahren?"
 
-#: ui_dialogs/machine.py:3859
+#: ui_dialogs/machine.py:3861
 msgid "Homing complete. MPos is now (0, 0)."
 msgstr "Referenzfahrt abgeschlossen. MPos ist jetzt (0, 0)."
 
-#: ui_dialogs/machine.py:3861
+#: ui_dialogs/machine.py:3863
 #, python-brace-format
 msgid "Homing failed: {m}"
 msgstr "Referenzfahrt fehlgeschlagen: {m}"
 
-#: ui_dialogs/machine.py:3888
+#: ui_dialogs/machine.py:3890
 #, python-brace-format
 msgid "Auto-locate failed: {e}"
 msgstr "Auto-Locate fehlgeschlagen: {e}"
 
-#: ui_dialogs/machine.py:3890
+#: ui_dialogs/machine.py:3892
 #, python-brace-format
 msgid "Driving to polygon BL at MPos ({x:.1f}, {y:.1f}) …"
 msgstr "Fahrt zur Polygon-BL bei MPos ({x:.1f}, {y:.1f}) …"
 
-#: ui_dialogs/machine.py:3952
+#: ui_dialogs/machine.py:3954
 msgid "Finishing current pass + centering head..."
 msgstr "Aktueller Durchgang wird beendet und Kopf zentriert..."
 
-#: ui_dialogs/machine.py:3957
+#: ui_dialogs/machine.py:3959
 msgid "Stop?"
 msgstr "Stoppen?"
 
-#: ui_dialogs/machine.py:3958
+#: ui_dialogs/machine.py:3960
 msgid ""
 "Stop the job? This will soft-reset the laser and clear the planner buffer"
 " immediately. Material in progress may be ruined."
@@ -9600,29 +9603,29 @@ msgstr ""
 "Job stoppen? Dies führt einen Soft-Reset des Lasers durch und leert den "
 "Planner-Puffer sofort. Material in Bearbeitung kann ruiniert werden."
 
-#: ui_dialogs/machine.py:3983
+#: ui_dialogs/machine.py:3985
 msgid "Stop and close?"
 msgstr "Stoppen und schließen?"
 
-#: ui_dialogs/machine.py:3984
+#: ui_dialogs/machine.py:3986
 msgid "A job is still running. Stop it and close the window?"
 msgstr "Ein Job läuft noch. Stoppen und Fenster schließen?"
 
-#: ui_dialogs/machine.py:4016 ui_dialogs/machine.py:4026
+#: ui_dialogs/machine.py:4018 ui_dialogs/machine.py:4028
 #, python-brace-format
 msgid "Elapsed {em}:{es:02d}"
 msgstr "Vergangen {em}:{es:02d}"
 
-#: ui_dialogs/machine.py:4023
+#: ui_dialogs/machine.py:4025
 #, python-brace-format
 msgid "Elapsed {em}:{es:02d}  ETA ~{rm}:{rs:02d}"
 msgstr "Vergangen {em}:{es:02d}  ETA ~{rm}:{rs:02d}"
 
-#: ui_dialogs/machine.py:4049
+#: ui_dialogs/machine.py:4051
 msgid "Live camera"
 msgstr "Live-Kamera"
 
-#: ui_dialogs/machine.py:4070
+#: ui_dialogs/machine.py:4072
 msgid "Camera preview unavailable"
 msgstr "Kameravorschau nicht verfügbar"
 
@@ -11653,4 +11656,10 @@ msgstr "Schließen, ohne Ebenenfarben zu ändern."
 
 #~ msgid "Analyze..."
 #~ msgstr "Analysieren..."
+
+#~ msgid "Save Error"
+#~ msgstr "Speicherfehler"
+
+#~ msgid "Please select a specific library to save to."
+#~ msgstr "Bitte wählen Sie eine bestimmte Bibliothek zum Speichern aus."
 
