@@ -646,6 +646,9 @@ def gui():
     check("GUI: the SVG and STL Done boxes do not carry the G-code line", svg_and_stl_boxes_do_not_carry_the_laser_line)
 
     def refusals_in_plain_words_and_no_file():
+        for path in saved:                  # the earlier checks' files: a refusal leaves a file that is there alone
+            if os.path.exists(path):
+                os.remove(path)
         # Horns closer together than the kerf.
         fields(d="1.2", pct="75")
         app.crescent_curve_var.set(100)

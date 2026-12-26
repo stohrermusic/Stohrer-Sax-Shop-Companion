@@ -2808,11 +2808,7 @@ class ToolingTabMixin:
 
             self.settings["last_output_dir"] = os.path.dirname(save_path)
             info = self._write_organizer_gcode(job, save_path)
-            if info is None:
-                try:
-                    os.remove(save_path)        # nothing usable was written
-                except OSError:
-                    pass
+            if info is None:        # refused before anything was written: a file already there is the user's
                 return
             self._record_tooling_export("gcode", save_path, tool='die_organizer',
                                         description=self._organizer_description(variant), material=job[1],
@@ -3056,11 +3052,7 @@ class ToolingTabMixin:
 
             self.settings["last_output_dir"] = os.path.dirname(save_path)
             info = self._write_crescent_gcode(entries, material, save_path)
-            if info is None:
-                try:
-                    os.remove(save_path)        # nothing usable was written
-                except OSError:
-                    pass
+            if info is None:        # refused before anything was written: a file already there is the user's
                 return
             self._record_tooling_export("gcode", save_path, tool='tonehole_crescent',
                                         description=self._crescent_description(entries), material=material,

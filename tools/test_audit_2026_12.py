@@ -330,6 +330,33 @@ def an_import_is_what_the_program_goes_on_with():
     app._toner_active_library = app._toner_active_preset = app._toner_active_session = None
 
 
+def a_refused_export_leaves_the_file_there_alone():
+    path = os.path.join(TMP, "plate.gcode")
+    kerfs = {m: app.settings["gcode_settings"][m].get("kerf_width") for m in ("basswood", "cork")}
+    try:
+        for m in kerfs:
+            app.settings["gcode_settings"][m]["kerf_width"] = 30.0          # wider than the parts: refused
+        app.crescent_list[:] = []
+        for handler in (app._on_generate_organizer_gcode, app._on_generate_crescent_gcode):
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("the user's file")
+            with standing_in(filedialog, "asksaveasfilename", lambda **k: path):
+                handler()
+            assert boxes("showerror") == ["Invalid Input"], (handler.__name__, guard.shown)
+            guard.shown.clear()
+            assert os.path.exists(path), f"{handler.__name__} deleted the file it was to replace"
+            with open(path, encoding="utf-8") as f:
+                assert f.read() == "the user's file", handler.__name__
+            os.remove(path)
+            with standing_in(filedialog, "asksaveasfilename", lambda **k: path):
+                handler()
+            guard.shown.clear()
+            assert not os.path.exists(path), "a refused export left a file behind"
+    finally:
+        for m, k in kerfs.items():
+            app.settings["gcode_settings"][m]["kerf_width"] = k
+
+
 def main():
     global root, app
     try:
@@ -368,6 +395,8 @@ def main():
               an_import_is_what_the_program_goes_on_with)
     else:
         print("  the Analyzer's checks skipped: no audio libraries here")
+    check('Tooling: a refused G-code export leaves the file it was to replace alone (it deleted it)',
+          a_refused_export_leaves_the_file_there_alone)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1
