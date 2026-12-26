@@ -103,7 +103,7 @@ Every setting read or written at runtime MUST exist in `DEFAULT_SETTINGS` in con
 
 ## Data Safety on Write (v2.6+)
 
-All JSON saves route through `_write_json_atomic()` in config.py — write to a sibling `.tmp` file, then `os.replace()` over the target — so a crash or power loss mid-save leaves either the old file or the complete new one, never a truncated half-write. Both `save_settings()` and `save_presets()` use it. On the read side, when a config file fails to parse, `_preserve_corrupt_file()` copies it to `<name>.corrupt.bak` before defaults take over (first corruption wins — an existing backup is never overwritten), so hand-recoverable data isn't destroyed by the next save. Both `load_settings()` and `load_presets()` call it.
+All JSON saves route through `_write_json_atomic()` in config.py — write to a sibling `.tmp` file, then `os.replace()` over the target — so a crash or power loss mid-save leaves either the old file or the complete new one, never a truncated half-write. Both `save_settings()` and `save_presets()` use it. On the read side, when a config file fails to parse, `_preserve_corrupt_file()` copies it to `<name>.corrupt.bak` before defaults take over (an existing copy is never overwritten: different damage gets `<name>.2.corrupt.bak`) and notes it in `config.damaged_files`; `main.report_damaged_files()` names those files in one message, from the `__main__` block only (2026-12-26), so hand-recoverable data isn't destroyed by the next save. Both `load_settings()` and `load_presets()` call it.
 
 ## Error Logging
 

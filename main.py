@@ -3489,6 +3489,23 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         save_settings(self.settings)
         return self.open_welcome()
 
+    def report_damaged_files(self):
+        """Name the saved files that could not be read at this launch, and say
+        that a copy was kept: the program opens without what was in them, and
+        until 2026-12-26 nobody was told. From the real launch path only, like
+        maybe_show_welcome."""
+        import config
+        damaged = dict(config.damaged_files)
+        config.damaged_files.clear()
+        if not damaged:
+            return
+        message = _("Some saved files are damaged and could not be read:\n\n{files}").format(
+            files="\n".join(f"  • {name}" for name in damaged))
+        if all(damaged.values()):
+            message += "\n\n" + _("A copy of each was kept, ending in .corrupt.bak. "
+                                  "Help > Open Log File shows the folder.")
+        messagebox.showwarning(_("Damaged File"), message)
+
     def _open_log_file(self):
         """Show the log file selected in the system file manager.
 
@@ -4080,7 +4097,7 @@ if __name__ == '__main__':
     # suite) reaches this line. On an after(), so the main window is up
     # first and startup is no slower.
     if not tour:
-        root.after(600, app.maybe_show_welcome)
+        root.after(600, lambda: (app.report_damaged_files(), app.maybe_show_welcome()))
 
     if tour == 'all':
         # Full walk: every tab and dialog, screenshot each when --shots is

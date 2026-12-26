@@ -1542,18 +1542,35 @@ def _write_json_atomic(path, data):
         json.dump(data, f, indent=2)
     os.replace(tmp_path, path)
 
+# The files found damaged while loading: {name: the name of its copy, or None if none
+# could be made}. The app tells the user at launch (main.report_damaged_files).
+damaged_files = {}
+
+
 def _preserve_corrupt_file(path):
     """Keep a copy of an unparseable config file before defaults take over.
 
     Without this, the next save would permanently overwrite data that
-    might be hand-recoverable (e.g. a truncated preset library).
+    might be hand-recoverable (e.g. a truncated preset library). An earlier
+    copy is never overwritten: different damage gets a copy of its own.
     """
+    name = os.path.basename(path)
+    damaged_files[name] = None
     try:
-        backup = path + ".corrupt.bak"
-        if os.path.exists(path) and not os.path.exists(backup):
+        with open(path, 'rb') as f:
+            raw = f.read()
+        backup, n = path + ".corrupt.bak", 1
+        while os.path.exists(backup):
+            with open(backup, 'rb') as f:
+                if f.read() == raw:
+                    break
+            n += 1
+            backup = f"{path}.{n}.corrupt.bak"
+        else:
             shutil.copy2(path, backup)
             logging.getLogger(__name__).warning(
                 "Could not parse %s — copy preserved at %s", path, backup)
+        damaged_files[name] = os.path.basename(backup)
     except OSError as e:
         logging.getLogger(__name__).warning(
             "could not keep a copy of the unreadable %s before defaults replace it: %s", path, e)
@@ -1571,13 +1588,13 @@ def load_presets(file_path, preset_type_name="Preset"):
         try:
             data = read_json(file_path)
             if not isinstance(data, dict):
-                data = {}
-        except (json.JSONDecodeError, TypeError):
+                raise TypeError("not a preset library")
+        except (ValueError, TypeError):     # no JSON, or bytes no text has (both are ValueErrors)
             _preserve_corrupt_file(file_path)
             data = {}
 
-    # Migration logic for old flat files (legacy support)
-    if data and not any(isinstance(v, dict) for v in data.values()):
+    # Migration logic for old flat files (legacy support): each preset a line of text
+    if any(isinstance(v, str) for v in data.values()) and not any(isinstance(v, dict) for v in data.values()):
         print(f"Migrating old {preset_type_name} file...")
         new_data = {"My Presets": data}
         if save_presets(new_data, file_path):
@@ -1590,7 +1607,12 @@ def load_presets(file_path, preset_type_name="Preset"):
         else:
             return {}
 
-    return data if data else {}
+    # A library that is none (a number, a list) is left out; the others still load.
+    if not all(isinstance(v, dict) for v in data.values()):
+        _preserve_corrupt_file(file_path)
+        data = {k: v for k, v in data.items() if isinstance(v, dict)}
+
+    return data
 
 def save_presets(presets, file_path):
     try:

@@ -1037,6 +1037,57 @@ def a_finished_scrap_session_forgets_what_it_cut():
         app.scrap_mode_var.set(False)
 
 
+def a_damaged_preset_file_is_kept_and_named():
+    good = {"My Presets": {"Alto": {"pads": "18.0 x 4", "notes": ""}}}
+    text = json.dumps(good).encode()
+    damage = {"a bad character": text.replace(b"Alto", b"Al\x81to"), "cut short": text[:30], "blanked": bytes(200), "empty": b"",
+              "another kind": b"[1, 2, 3]"}
+    path = os.path.join(tempfile.mkdtemp(dir=TMP), "pad_presets.json")
+    kept = []
+    config.damaged_files.clear()
+    for what, raw in damage.items():
+        for _again in range(2):                             # the same damage at the next launch makes no second copy
+            with open(path, "wb") as f:
+                f.write(raw)
+            assert config.load_presets(path) == {}, what
+        copy = config.damaged_files.pop("pad_presets.json")
+        with open(os.path.join(os.path.dirname(path), copy), "rb") as f:
+            assert f.read() == raw, f"{what}: the copy is not the damaged file"
+        kept.append(copy)
+        assert len(set(kept)) == len(kept) == len(os.listdir(os.path.dirname(path))) - 1, (what, kept)
+    # one library that is none: the other still loads
+    with open(path, "w") as f:
+        json.dump({**good, "Old": 5}, f)
+    assert config.load_presets(path) == good and config.damaged_files.pop("pad_presets.json")
+    with open(path, "w") as f:
+        json.dump({"My Presets": 5}, f)                     # no library, and no old flat file either
+    assert config.load_presets(path) == {} and config.damaged_files.pop("pad_presets.json") and boxes() == [], guard.shown
+    with open(path, "wb") as f:
+        f.write(text)
+    assert config.load_presets(path) == good and not config.damaged_files      # a good file: nothing to say
+    with open(path, "w") as f:
+        json.dump({"Alto": "18.0 x 4"}, f)                  # an old flat file still moves into My Presets
+    assert config.load_presets(path) == {"My Presets": {"Alto": "18.0 x 4"}} and boxes() == ["Library Updated"], guard.shown
+    assert not config.damaged_files
+    guard.shown.clear()
+
+
+def the_user_is_told_which_file_is_damaged():
+    config.damaged_files.clear()
+    app.report_damaged_files()
+    assert guard.shown == [], "a box with nothing damaged"
+    config.damaged_files.update({"pad_presets.json": "pad_presets.json.corrupt.bak", "screw_specs.json": "screw_specs.json.corrupt.bak"})
+    app.report_damaged_files()
+    (_kind, title, text), = guard.shown
+    assert title == "Damaged File" and "pad_presets.json" in text and "screw_specs.json" in text and ".corrupt.bak" in text, text
+    app.report_damaged_files()
+    assert len(guard.shown) == 1, "told twice"
+    guard.shown.clear()
+    config.damaged_files["pad_presets.json"] = None         # no copy could be made: none is promised
+    app.report_damaged_files()
+    assert ".corrupt.bak" not in guard.shown[0][2], guard.shown
+
+
 def main():
     global root, app
     try:
@@ -1127,6 +1178,10 @@ def main():
           every_preset_field_tick_is_remembered)
     check("Scrap Mode: a finished session forgets what it cut, so the next horn's list is cut whole (SVG, G-code, Frame & Cut)",
           a_finished_scrap_session_forgets_what_it_cut)
+    check('Damaged preset files: the program opens, a copy of each kind of damage is kept, the good libraries load',
+          a_damaged_preset_file_is_kept_and_named)
+    check('Damaged preset files: one message at launch names them (none without damage)',
+          the_user_is_told_which_file_is_damaged)
     print("=" * 60)
     print(f"{sum(results)}/{len(results)} passed")
     return 0 if all(results) else 1

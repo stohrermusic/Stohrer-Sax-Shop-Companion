@@ -2213,7 +2213,7 @@ def load_tone_presets(filepath):
             from config import read_json
             data = read_json(filepath)
             if not isinstance(data, dict):
-                return {DEFAULT_LIBRARY: {}}
+                raise TypeError("not a preset library")
 
             # Check if this is the old flat format (preset names at top level
             # with a 'sessions' LIST inside — in nested format the values
