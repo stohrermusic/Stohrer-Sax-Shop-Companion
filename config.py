@@ -819,6 +819,10 @@ DEFAULT_SETTINGS = {
     "last_output_dir": "",
     "resonance_clicks": 0, 
     "compatibility_mode": False,
+    # Options > xTool Compatibility Mode: every SVG written for xTool Studio
+    # (svg_engine, "XTOOL STUDIO MODE"). Not part of a sizing preset: it says
+    # which laser the shop has, and loading a preset must not turn it off.
+    "xtool_mode": False,
     
     # DART / STAR SETTINGS
     "darts_enabled": True,

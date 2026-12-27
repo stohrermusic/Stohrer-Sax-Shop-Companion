@@ -505,6 +505,8 @@ GUARDED_SUITES = (
     "test_audit_fixes",
     # the December 2026 audit's fixes (builds the app, drives dialogs on every tab)
     "test_audit_2026_12",
+    # xTool Compatibility Mode (the Options tick and the Done boxes)
+    "test_xtool_mode",
 )
 
 

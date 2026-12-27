@@ -210,6 +210,15 @@ def gcode_file_note():
     return _("Send this file to the laser as it is. For LightBurn, use Generate SVG.")
 
 
+def xtool_file_note(settings):
+    """What to do with a new SVG in xTool Studio, as the last paragraph of
+    its Done box; empty unless xTool Compatibility Mode is on."""
+    if not settings.get("xtool_mode", False):
+        return ""
+    return "\n\n" + _("In xTool Studio: import the file, press Ungroup once, then Nest. "
+                      "Set the lines to Cut.")
+
+
 def add_tooltip(widget, text, **kwargs):
     """Attach a Tooltip to `widget`. Returns the Tooltip for further tweaking."""
     return Tooltip(widget, text, **kwargs)

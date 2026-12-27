@@ -273,6 +273,36 @@ def _scanline_intersections(contours, y):
     return intersections
 
 
+def filled_text_contours(text, font_size_mm, center_x, center_y):
+    """The closed outlines of a text in FILLED_FONT, centered on a point, in
+    mm and Y-up. Each contour is a list of (x, y) points; the even-odd rule
+    fills them. The scan-line fill below and the solid numbers of the xTool
+    SVG (svg_engine.solid_number_contours) both come from here."""
+    total_width = 0
+    for char in text:
+        total_width += FILLED_CHAR_WIDTHS.get(char, DEFAULT_CHAR_WIDTH)
+    total_width += CHAR_SPACING * (len(text) - 1) if len(text) > 1 else 0
+    total_width *= font_size_mm
+
+    # Starting X position (left edge of first character)
+    current_x = center_x - total_width / 2
+
+    # Y offset to center vertically
+    y_offset = center_y - (font_size_mm * CHAR_HEIGHT) / 2
+
+    contours = []
+    for char in text:
+        if char in FILLED_FONT:
+            char_width = FILLED_CHAR_WIDTHS.get(char, DEFAULT_CHAR_WIDTH) * font_size_mm
+            for contour in FILLED_FONT[char]:
+                contours.append([(current_x + px * font_size_mm, y_offset + py * font_size_mm)
+                                 for px, py in contour])
+            current_x += char_width + CHAR_SPACING * font_size_mm
+        else:
+            current_x += DEFAULT_CHAR_WIDTH * font_size_mm + CHAR_SPACING * font_size_mm
+    return contours
+
+
 def get_filled_text_strokes(text, font_size_mm, center_x, center_y, line_spacing_mm):
     """
     Convert text to filled (raster) strokes for G-code using scan-line fill.
@@ -292,39 +322,7 @@ def get_filled_text_strokes(text, font_size_mm, center_x, center_y, line_spacing
 
     strokes = []
 
-    # Calculate total width of text using FILLED_CHAR_WIDTHS
-    total_width = 0
-    for char in text:
-        total_width += FILLED_CHAR_WIDTHS.get(char, DEFAULT_CHAR_WIDTH)
-    total_width += CHAR_SPACING * (len(text) - 1) if len(text) > 1 else 0
-    total_width *= font_size_mm
-
-    # Starting X position (left edge of first character)
-    start_x = center_x - total_width / 2
-    current_x = start_x
-
-    # Y offset to center vertically
-    y_offset = center_y - (font_size_mm * CHAR_HEIGHT) / 2
-
-    # Collect all transformed contours for all characters
-    all_contours = []
-    for char in text:
-        if char in FILLED_FONT:
-            char_contours = FILLED_FONT[char]
-            char_width = FILLED_CHAR_WIDTHS.get(char, DEFAULT_CHAR_WIDTH) * font_size_mm
-
-            for contour in char_contours:
-                transformed = []
-                for px, py in contour:
-                    x = current_x + px * font_size_mm
-                    y = y_offset + py * font_size_mm
-                    transformed.append((x, y))
-                all_contours.append(transformed)
-
-            current_x += char_width + CHAR_SPACING * font_size_mm
-        else:
-            current_x += DEFAULT_CHAR_WIDTH * font_size_mm + CHAR_SPACING * font_size_mm
-
+    all_contours = filled_text_contours(text, font_size_mm, center_x, center_y)
     if not all_contours:
         return strokes
 
@@ -355,6 +353,78 @@ def get_filled_text_strokes(text, font_size_mm, center_x, center_y, line_spacing
         scan_y += line_spacing_mm
 
     return strokes
+
+
+def _filled_arc_glyphs(text, font_size_mm, cx, cy, radius, center_angle_rad, side='top'):
+    """Where each FILLED_FONT character of a text laid along an arc goes:
+    yields (local_contours, place). The contours are in the character's own
+    frame, centered on it, in mm; place(x, y) turns a point of that frame
+    into G-code coordinates. The scan-line fill (get_filled_text_strokes_arc)
+    and the solid letters of the xTool SVG (filled_text_contours_arc) are
+    both laid out here."""
+    # Total flat width (uses FILLED widths to match the flat filled renderer)
+    total_width = 0.0
+    for ch in text:
+        total_width += FILLED_CHAR_WIDTHS.get(ch, DEFAULT_CHAR_WIDTH)
+    if len(text) > 1:
+        total_width += CHAR_SPACING * (len(text) - 1)
+    total_width *= font_size_mm
+
+    total_angular = total_width / radius
+
+    if side == 'top':
+        current_angle = center_angle_rad + total_angular / 2.0
+        sweep_sign = -1.0
+
+        def basis(theta):
+            return (math.sin(theta), -math.cos(theta),
+                    math.cos(theta), math.sin(theta))
+    else:
+        current_angle = center_angle_rad - total_angular / 2.0
+        sweep_sign = 1.0
+
+        def basis(theta):
+            return (-math.sin(theta), math.cos(theta),
+                    -math.cos(theta), -math.sin(theta))
+
+    for char in text:
+        char_w_glyph = FILLED_CHAR_WIDTHS.get(char, DEFAULT_CHAR_WIDTH)
+        char_w_mm = char_w_glyph * font_size_mm
+        char_angular_w = char_w_mm / radius
+
+        char_center_angle = current_angle + sweep_sign * (char_angular_w / 2.0)
+
+        ccx = cx + radius * math.cos(char_center_angle)
+        ccy = cy + radius * math.sin(char_center_angle)
+        tx, ty, rx, ry = basis(char_center_angle)
+
+        if FILLED_FONT.get(char):
+            # Build local-frame contours: glyph (px, py) -> centered mm.
+            # px=0 is char left edge, px=char_w is char right edge,
+            # py=0 is baseline, py=1 is top of cap.
+            # Center: (char_w_glyph/2, 0.5) maps to local origin.
+            local_contours = [[((px - char_w_glyph / 2.0) * font_size_mm, (py - 0.5) * font_size_mm)
+                               for px, py in contour] for contour in FILLED_FONT[char]]
+
+            def place(x, y, ccx=ccx, ccy=ccy, tx=tx, ty=ty, rx=rx, ry=ry):
+                return (ccx + x * tx + y * rx, ccy + x * ty + y * ry)
+
+            yield local_contours, place
+
+        # Advance to next character
+        advance_mm = char_w_mm + CHAR_SPACING * font_size_mm
+        current_angle += sweep_sign * (advance_mm / radius)
+
+
+def filled_text_contours_arc(text, font_size_mm, cx, cy, radius, center_angle_rad, side='top'):
+    """The closed outlines of a text laid along an arc, in mm and Y-up, one
+    list of contours per character (each character fills on its own, by the
+    even-odd rule). Same letters in the same places as
+    get_filled_text_strokes_arc."""
+    if radius <= 0 or font_size_mm <= 0 or not text:
+        return []
+    return [[[place(x, y) for x, y in contour] for contour in local]
+            for local, place in _filled_arc_glyphs(text, font_size_mm, cx, cy, radius, center_angle_rad, side)]
 
 
 def get_filled_text_strokes_arc(text, font_size_mm, cx, cy, radius,
@@ -396,91 +466,29 @@ def get_filled_text_strokes_arc(text, font_size_mm, cx, cy, radius,
     if line_spacing_mm <= 0:
         line_spacing_mm = 0.15
 
-    # Total flat width (uses FILLED widths to match the flat filled renderer)
-    total_width = 0.0
-    for ch in text:
-        total_width += FILLED_CHAR_WIDTHS.get(ch, DEFAULT_CHAR_WIDTH)
-    if len(text) > 1:
-        total_width += CHAR_SPACING * (len(text) - 1)
-    total_width *= font_size_mm
+    for local_contours, place in _filled_arc_glyphs(text, font_size_mm, cx, cy, radius,
+                                                    center_angle_rad, side):
+        all_pts = [p for c in local_contours for p in c]
+        if not all_pts:
+            continue
 
-    total_angular = total_width / radius
+        min_y = min(p[1] for p in all_pts)
+        max_y = max(p[1] for p in all_pts)
 
-    if side == 'top':
-        current_angle = center_angle_rad + total_angular / 2.0
-        sweep_sign = -1.0
-
-        def basis(theta):
-            return (math.sin(theta), -math.cos(theta),
-                    math.cos(theta), math.sin(theta))
-    else:
-        current_angle = center_angle_rad - total_angular / 2.0
-        sweep_sign = 1.0
-
-        def basis(theta):
-            return (-math.sin(theta), math.cos(theta),
-                    -math.cos(theta), -math.sin(theta))
-
-    for char in text:
-        char_w_glyph = FILLED_CHAR_WIDTHS.get(char, DEFAULT_CHAR_WIDTH)
-        char_w_mm = char_w_glyph * font_size_mm
-        char_angular_w = char_w_mm / radius
-
-        char_center_angle = current_angle + sweep_sign * (char_angular_w / 2.0)
-
-        ccx = cx + radius * math.cos(char_center_angle)
-        ccy = cy + radius * math.sin(char_center_angle)
-        tx, ty, rx, ry = basis(char_center_angle)
-
-        if char in FILLED_FONT and FILLED_FONT[char]:
-            # Build local-frame contours: glyph (px, py) -> centered mm.
-            # px=0 is char left edge, px=char_w is char right edge,
-            # py=0 is baseline, py=1 is top of cap.
-            # Center: (char_w_glyph/2, 0.5) maps to local origin.
-            local_contours = []
-            for contour in FILLED_FONT[char]:
-                local = []
-                for px, py in contour:
-                    lx = (px - char_w_glyph / 2.0) * font_size_mm
-                    ly = (py - 0.5) * font_size_mm
-                    local.append((lx, ly))
-                local_contours.append(local)
-
-            all_pts = [p for c in local_contours for p in c]
-            if not all_pts:
-                # advance and continue
-                advance_mm = char_w_mm + CHAR_SPACING * font_size_mm
-                current_angle += sweep_sign * (advance_mm / radius)
-                continue
-
-            min_y = min(p[1] for p in all_pts)
-            max_y = max(p[1] for p in all_pts)
-
-            scan_y = min_y + line_spacing_mm / 2.0
-            line_index = 0
-            while scan_y < max_y:
-                intersections = _scanline_intersections(local_contours, scan_y)
-                # Pair using even-odd fill rule
-                for i in range(0, len(intersections) - 1, 2):
-                    x_start = intersections[i]
-                    x_end = intersections[i + 1]
-                    if x_end - x_start > 0.01:
-                        # Local (lx, ly) -> world via the basis
-                        wx1 = ccx + x_start * tx + scan_y * rx
-                        wy1 = ccy + x_start * ty + scan_y * ry
-                        wx2 = ccx + x_end * tx + scan_y * rx
-                        wy2 = ccy + x_end * ty + scan_y * ry
-                        # Alternate scan direction (laser efficiency)
-                        if line_index % 2 == 0:
-                            strokes.append([(wx1, wy1), (wx2, wy2)])
-                        else:
-                            strokes.append([(wx2, wy2), (wx1, wy1)])
-                line_index += 1
-                scan_y += line_spacing_mm
-
-        # Advance to next character
-        advance_mm = char_w_mm + CHAR_SPACING * font_size_mm
-        current_angle += sweep_sign * (advance_mm / radius)
+        scan_y = min_y + line_spacing_mm / 2.0
+        line_index = 0
+        while scan_y < max_y:
+            intersections = _scanline_intersections(local_contours, scan_y)
+            # Pair using even-odd fill rule
+            for i in range(0, len(intersections) - 1, 2):
+                x_start = intersections[i]
+                x_end = intersections[i + 1]
+                if x_end - x_start > 0.01:
+                    a, b = place(x_start, scan_y), place(x_end, scan_y)
+                    # Alternate scan direction (laser efficiency)
+                    strokes.append([a, b] if line_index % 2 == 0 else [b, a])
+            line_index += 1
+            scan_y += line_spacing_mm
 
     return strokes
 

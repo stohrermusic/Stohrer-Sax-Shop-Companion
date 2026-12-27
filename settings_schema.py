@@ -290,6 +290,7 @@ SCHEMA = {
     "last_output_dir": Str(),
     "resonance_clicks": Int(),                               # a counter
     "compatibility_mode": Bool(),
+    "xtool_mode": Bool(),
     "darts_enabled": Bool(),
     "dart_threshold": Float(),
     "dart_overwrap": Float(), "dart_wrap_bonus": Float(), "dart_frequency_multiplier": Float(),

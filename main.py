@@ -41,7 +41,7 @@ from ui_dialogs import (  # noqa: E402
     ImportPresetsWindow, ExportPresetsWindow, WebImportPresetsWindow, ImportTargetWindow,
     PolygonDrawWindow, GcodeSettingsWindow,
     UserGuideWindow, AboutDialog, PadNotesWindow, NestingPreviewWindow,
-    JobHistoryWindow, gcode_file_note, WelcomeWindow, QuickStartWindow
+    JobHistoryWindow, gcode_file_note, xtool_file_note, WelcomeWindow, QuickStartWindow
 )
 from library_features import LibraryFeaturesMixin  # noqa: E402
 from tooling_tab import ToolingTabMixin  # noqa: E402
@@ -413,6 +413,9 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                 self.set_background_color(widget, color)
 
     def create_menus(self):
+        # One tick, in the Options menu of both tabs that write SVGs.
+        self.xtool_mode_var = tk.BooleanVar(value=bool(self.settings.get("xtool_mode", False)))
+
         # --- Pad Generator Menu ---
         self.pad_menu = tk.Menu(self.root)
         
@@ -438,6 +441,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         pad_options_menu.add_separator()
         pad_options_menu.add_command(label=_("G-code Settings..."), command=self.open_gcode_settings_window)
         pad_options_menu.add_separator()
+        pad_options_menu.add_checkbutton(label=_("xTool Compatibility Mode"), variable=self.xtool_mode_var,
+                                         command=self._on_xtool_mode_changed)
 
         # Machine submenu — direct Falcon serial control + camera
         # setup. Gated behind the Feature Set experimental toggle;
@@ -525,6 +530,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         tooling_options_menu = tk.Menu(self.tooling_menu, tearoff=0)
         self.tooling_menu.add_cascade(label=_("Options"), menu=tooling_options_menu)
         tooling_options_menu.add_command(label=_("Settings..."), command=self._open_tooling_gcode_settings)
+        tooling_options_menu.add_checkbutton(label=_("xTool Compatibility Mode"), variable=self.xtool_mode_var,
+                                             command=self._on_xtool_mode_changed)
         # Camera Calibration lives in Pad Maker > Options > Machine —
         # it's a calibration workflow that produces a card as a
         # byproduct of running it, not a standalone tool, so it doesn't
@@ -2354,7 +2361,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
             self._record_job("svg", generated, pads, params,
                              placed_count=last_placed, save_dir=save_dir)
             save_settings(self.settings)
-            messagebox.showinfo(_("Done"), _("SVG files generated successfully."))
+            messagebox.showinfo(_("Done"), _("SVG files generated successfully.") + xtool_file_note(self.settings))
 
         except Exception as e:
             print(f"An error occurred during SVG generation: {e}")
@@ -3604,6 +3611,11 @@ $driveEject.Namespace(17).ParseName("{drive_letter}").InvokeVerb("Eject")
         except Exception:
             return False
 
+    def _on_xtool_mode_changed(self):
+        """Options > xTool Compatibility Mode: kept from the click on."""
+        self.settings["xtool_mode"] = bool(self.xtool_mode_var.get())
+        save_settings(self.settings)
+
     def update_ui_from_settings(self):
         self.unit_label.config(text=_("Width ({units}):").format(units=self.settings['units']))
         self.height_label.config(text=_("Height ({units}):").format(units=self.settings['units']))
@@ -3639,6 +3651,7 @@ $driveEject.Namespace(17).ParseName("{drive_letter}").InvokeVerb("Eject")
         Options-Apply where resetting mid-session sheet edits would be rude.
         """
         self.update_ui_from_settings()
+        self.xtool_mode_var.set(bool(self.settings.get("xtool_mode", False)))
         self.width_entry.delete(0, tk.END)
         self.width_entry.insert(0, self.settings["sheet_width"])
         self.height_entry.delete(0, tk.END)

@@ -33,7 +33,7 @@ from gcode_engine import (
     generate_tonehole_crescent_gcode, generate_die_organizer_gcode, NoCutSettingsError,
 )
 from config import engraving_is_set, file_name_part, unusable_laser_operations, TOOLING_GCODE_MATERIALS
-from ui_dialogs import GcodeSettingsWindow, SpeedPowerTestPreview, add_tooltip, gcode_file_note, laser_values_message
+from ui_dialogs import GcodeSettingsWindow, SpeedPowerTestPreview, add_tooltip, gcode_file_note, laser_values_message, xtool_file_note
 
 IS_MACOS = sys.platform == 'darwin'
 
@@ -1233,7 +1233,8 @@ class ToolingTabMixin:
                                         count=len(placed), sheet_mm=(width_mm, height_mm))
 
             messagebox.showinfo(_("Done"),
-                _("Generated {n} die rings.\n\nSaved to: {path}").format(n=len(placed), path=save_path))
+                _("Generated {n} die rings.\n\nSaved to: {path}").format(n=len(placed), path=save_path)
+                + xtool_file_note(self.settings))
 
         except Exception as e:
             messagebox.showerror(_("Error"), _("Something went wrong:\n\n{e}").format(e=e))
@@ -2626,7 +2627,8 @@ class ToolingTabMixin:
                              "small": _("Small (7\u201339.5mm)"),
                              "both": _("Both (Small + Large)")}[variant]
             messagebox.showinfo(_("Done"),
-                _("Generated {layer_count}-layer {variant_label} die holder.\n\nSaved to: {path}").format(layer_count=layer_count, variant_label=variant_label, path=save_path))
+                _("Generated {layer_count}-layer {variant_label} die holder.\n\nSaved to: {path}").format(layer_count=layer_count, variant_label=variant_label, path=save_path)
+                + xtool_file_note(self.settings))
 
         except Exception as e:
             messagebox.showerror(_("Error"), _("Something went wrong:\n\n{e}").format(e=e))
@@ -3165,7 +3167,8 @@ class ToolingTabMixin:
             self._record_tooling_export(kind, save_path, tool='tonehole_crescent',
                                         description=self._crescent_description(entries), material=None,
                                         count=sum(e['qty'] for e in entries))
-            messagebox.showinfo(_("Done"), _("Saved to: {d}").format(d=save_path))
+            messagebox.showinfo(_("Done"), _("Saved to: {d}").format(d=save_path)
+                                + (xtool_file_note(self.settings) if kind == "svg" else ""))
 
         except Exception as e:
             messagebox.showerror(_("Error"), _("Something went wrong:\n\n{e}").format(e=e))

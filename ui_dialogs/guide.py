@@ -862,10 +862,10 @@ class UserGuideWindow(tk.Toplevel):
                   "material and each step: engraving, center hole, outer cut."))
         self._bullet(_("Engraving mode: Line (single stroke) or Filled. Fill density and overscan "
                     "apply to Filled."))
-        self._bullet(_("Kerf width: enter the number the Kerf Test gives you (LightBurn asks for half "
-                       "of it). When outputting G-code or using Frame & Cut, the app compensates "
-                       "every cut, in the appropriate direction, automatically. Measure it with "
-                       "Tooling > Kerf Test."))
+        self._bullet(_("Kerf width: enter the number the Kerf Test gives you (LightBurn and xTool Studio "
+                       "ask for half of it). When outputting G-code or using Frame & Cut, the app "
+                       "compensates every cut, in the appropriate direction, automatically. Measure "
+                       "it with Tooling > Kerf Test."))
         self._bullet(_("Air assist per step, return-to-home speed, and Cut grouping: by layer "
                     "(all engravings, all holes, all cuts) or by pad."))
         self._bullet(_("Each material has its own presets: Load, Save, Rename, Delete."))
@@ -906,6 +906,20 @@ class UserGuideWindow(tk.Toplevel):
                      "Generate SVG and set speed and power there. You can set a fixed layer color "
                      "for your SVG outputs, and then set LightBurn to always treat that color as "
                      "the same type of layer, saving you time."))
+
+        self._sub(_("xTool lasers"))
+        self._body(_("Tick Options > xTool Compatibility Mode (Pad Maker or Tooling). Every SVG is then "
+                     "ready for xTool Studio, which can nest your pads on your scraps:"))
+        self._steps([
+            _("Generate SVG, on a sheet big enough for every pad."),
+            _("Import the file in xTool Studio. If it asks to scale it, keep the size."),
+            _("Press Ungroup once, then Nest."),
+            _("Mark your scraps, one or several: Extract outline finds them with the camera, "
+              "Draw area draws them. Start nesting."),
+            _("Set the lines to Cut, with your material's speed and power."),
+        ])
+        self._bullet(_("Pads that do not fit land to the right, and would be cut there. Select them and "
+                       "switch Output off."))
 
         self._sub(_("Machine integration"))
         self._steps([
