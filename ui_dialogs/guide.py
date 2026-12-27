@@ -756,8 +756,8 @@ class UserGuideWindow(tk.Toplevel):
         self._bullet(_("\"max\" as the quantity (18.0 x max) fills the rest of the sheet with "
                     "that size. Only one \"max\" line per sheet."))
         self._bullet(_("Exact size cuts the disc at the size typed, with no offset. SVG only."))
-        self._bullet(_("Sizes and sheet are in the unit set in Sizing Rules (in, mm or cm). "
-                    "Files are always in mm."))
+        self._bullet(_("Pad sizes and files are always in mm; the sheet uses the unit set in "
+                    "Sizing Rules."))
 
         self._sub(_("Sizing Rules"))
         self._body(_("Options > Sizing Rules... decides how big each disc is for the pad "

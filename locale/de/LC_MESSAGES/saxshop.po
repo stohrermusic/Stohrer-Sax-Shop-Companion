@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SaxShopCompanion VERSION\n"
 "Report-Msgid-Bugs-To: stohrermusic@gmail.com\n"
-"POT-Creation-Date: 2026-12-27 12:59-0500\n"
+"POT-Creation-Date: 2026-12-27 13:24-0500\n"
 "PO-Revision-Date: 2026-05-13 11:58-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -169,7 +169,7 @@ msgstr "{year} (Serie {first}–{last})"
 msgid "Save as Set"
 msgstr "Als Satz speichern"
 
-#: library_features.py:204 main.py:995 toner_tab.py:2384 toner_tab.py:2749
+#: library_features.py:204 main.py:998 toner_tab.py:2384 toner_tab.py:2749
 #: toner_tab.py:2958
 msgid "Library:"
 msgstr "Bibliothek:"
@@ -202,14 +202,14 @@ msgstr "Einheiten:"
 #: tooling_tab.py:258 tooling_tab.py:352 tooling_tab.py:446 tooling_tab.py:568
 #: tooling_tab.py:652 tooling_tab.py:798 ui_dialogs/gcode_settings.py:487
 #: ui_dialogs/gcode_settings.py:532 ui_dialogs/gcode_settings.py:545
-#: ui_dialogs/gcode_settings.py:570 ui_dialogs/sizing.py:819
-#: ui_dialogs/sizing.py:875 ui_dialogs/sizing.py:942 ui_dialogs/sizing.py:980
-#: ui_dialogs/sizing.py:1059 ui_dialogs/sizing.py:1413
-#: ui_dialogs/sizing.py:2288
+#: ui_dialogs/gcode_settings.py:570 ui_dialogs/sizing.py:818
+#: ui_dialogs/sizing.py:874 ui_dialogs/sizing.py:941 ui_dialogs/sizing.py:979
+#: ui_dialogs/sizing.py:1058 ui_dialogs/sizing.py:1412
+#: ui_dialogs/sizing.py:2287
 msgid "mm"
 msgstr "mm"
 
-#: library_features.py:271 main.py:1299 toner_tab.py:2982
+#: library_features.py:271 main.py:1302 toner_tab.py:2982
 msgid "inches"
 msgstr "Zoll"
 
@@ -223,18 +223,18 @@ msgstr "Geben Sie einen Namen für diesen Satz ein:"
 
 #: library_features.py:342 library_features.py:388 library_features.py:422
 #: library_features.py:440 library_features.py:464 library_features.py:475
-#: library_features.py:486 library_features.py:491 main.py:2751 main.py:2762
-#: main.py:2773 main.py:2779 main.py:2790 main.py:2854 main.py:2879
-#: main.py:2897 toner_tab.py:2301 toner_tab.py:2386 toner_tab.py:2494
+#: library_features.py:486 library_features.py:491 main.py:2754 main.py:2765
+#: main.py:2776 main.py:2782 main.py:2793 main.py:2857 main.py:2882
+#: main.py:2900 toner_tab.py:2301 toner_tab.py:2386 toner_tab.py:2494
 #: toner_tab.py:2495
 msgid "All Libraries"
 msgstr "Alle Bibliotheken"
 
-#: library_features.py:344 main.py:2792
+#: library_features.py:344 main.py:2795
 msgid "Library Name"
 msgstr "Bibliotheksname"
 
-#: library_features.py:344 main.py:2793
+#: library_features.py:344 main.py:2796
 msgid "Enter a library name to save to:"
 msgstr "Geben Sie einen Bibliotheksnamen zum Speichern ein:"
 
@@ -248,18 +248,18 @@ msgstr ""
 "Bitte füllen Sie vor dem Speichern mindestens Hersteller, Modell und "
 "Größe aus."
 
-#: library_features.py:371 main.py:2819
+#: library_features.py:371 main.py:2822
 msgid "Overwrite"
 msgstr "Überschreiben"
 
-#: library_features.py:371 main.py:2819
+#: library_features.py:371 main.py:2822
 #, python-brace-format
 msgid "A set named '{name}' already exists in this library. Overwrite it?"
 msgstr ""
 "Ein Satz namens '{name}' existiert bereits in dieser Bibliothek. "
 "Überschreiben?"
 
-#: library_features.py:379 main.py:2844
+#: library_features.py:379 main.py:2847
 msgid "Preset Saved"
 msgstr "Voreinstellung gespeichert"
 
@@ -270,7 +270,7 @@ msgstr ""
 "Voreinstellung '{name}' wurde erfolgreich in '{active_library}' "
 "gespeichert."
 
-#: library_features.py:425 library_features.py:478 main.py:2765 main.py:2882
+#: library_features.py:425 library_features.py:478 main.py:2768 main.py:2885
 msgid "Delete Library"
 msgstr "Bibliothek löschen"
 
@@ -279,7 +279,7 @@ msgstr "Bibliothek löschen"
 msgid "Are you sure you want to delete the empty library '{selected_lib}'?"
 msgstr "Möchten Sie die leere Bibliothek '{selected_lib}' wirklich löschen?"
 
-#: library_features.py:430 main.py:2887
+#: library_features.py:430 main.py:2890
 msgid "Library Deleted"
 msgstr "Bibliothek gelöscht"
 
@@ -288,16 +288,16 @@ msgstr "Bibliothek gelöscht"
 msgid "Library '{selected_lib}' deleted."
 msgstr "Bibliothek '{selected_lib}' gelöscht."
 
-#: library_features.py:437 library_features.py:445 main.py:2894 main.py:2902
-#: main.py:2917
+#: library_features.py:437 library_features.py:445 main.py:2897 main.py:2905
+#: main.py:2920
 msgid "Delete Error"
 msgstr "Fehler beim Löschen"
 
-#: library_features.py:437 main.py:2894
+#: library_features.py:437 main.py:2897
 msgid "Please load a set to delete."
 msgstr "Bitte laden Sie einen Satz zum Löschen."
 
-#: library_features.py:445 main.py:2902
+#: library_features.py:445 main.py:2905
 msgid ""
 "Cannot delete from 'All Libraries' view. Please select the specific "
 "library first."
@@ -318,7 +318,7 @@ msgstr ""
 "Möchten Sie den Satz '{selected_preset}' wirklich aus der Bibliothek "
 "'{selected_lib}' löschen?"
 
-#: library_features.py:459 main.py:2915
+#: library_features.py:459 main.py:2918
 msgid "Preset Deleted"
 msgstr "Voreinstellung gelöscht"
 
@@ -331,22 +331,22 @@ msgstr "Voreinstellung '{selected_preset}' gelöscht."
 msgid "Import Key Height Sets"
 msgstr "Klappenhöhen-Sätze importieren"
 
-#: library_features.py:497 library_features.py:940 main.py:2937
-#: ui_dialogs/presets_io.py:220 ui_dialogs/sizing.py:2146
-#: ui_dialogs/sizing.py:2165
+#: library_features.py:497 library_features.py:940 main.py:2940
+#: ui_dialogs/presets_io.py:220 ui_dialogs/sizing.py:2145
+#: ui_dialogs/sizing.py:2164
 msgid "JSON files"
 msgstr "JSON-Dateien"
 
-#: library_features.py:497 library_features.py:940 main.py:2937
-#: ui_dialogs/presets_io.py:220 ui_dialogs/sizing.py:2146
-#: ui_dialogs/sizing.py:2165
+#: library_features.py:497 library_features.py:940 main.py:2940
+#: ui_dialogs/presets_io.py:220 ui_dialogs/sizing.py:2145
+#: ui_dialogs/sizing.py:2164
 msgid "All files"
 msgstr "Alle Dateien"
 
-#: library_features.py:519 library_features.py:1046 main.py:2958 main.py:3014
-#: main.py:3059 toner_tab.py:6907 toner_tab.py:7110
+#: library_features.py:519 library_features.py:1046 main.py:2961 main.py:3017
+#: main.py:3062 toner_tab.py:6907 toner_tab.py:7110
 #: ui_dialogs/presets_io.py:333 ui_dialogs/presets_io.py:446
-#: ui_dialogs/sizing.py:2173 ui_dialogs/sizing.py:2176
+#: ui_dialogs/sizing.py:2172 ui_dialogs/sizing.py:2175
 msgid "Import Error"
 msgstr "Importfehler"
 
@@ -359,7 +359,7 @@ msgstr ""
 "Klappenhöhen-Sätze konnten nicht importiert werden:\n"
 "{e}"
 
-#: library_features.py:534 library_features.py:881 main.py:2975
+#: library_features.py:534 library_features.py:881 main.py:2978
 msgid "Connection Error"
 msgstr "Verbindungsfehler"
 
@@ -374,7 +374,7 @@ msgstr ""
 "\n"
 "{e}"
 
-#: library_features.py:538 library_features.py:885 main.py:2979
+#: library_features.py:538 library_features.py:885 main.py:2982
 msgid "Data Error"
 msgstr "Datenfehler"
 
@@ -390,7 +390,7 @@ msgstr ""
 "{e}"
 
 #: library_features.py:543 library_features.py:556 library_features.py:581
-#: library_features.py:890 library_features.py:932 main.py:2984
+#: library_features.py:890 library_features.py:932 main.py:2987
 #: toner_tab.py:6201 toner_tab.py:6913
 msgid "No Data"
 msgstr "Keine Daten"
@@ -418,7 +418,7 @@ msgstr ""
 "\n"
 "Mit den neuesten Daten aus dem Web überschreiben?"
 
-#: library_features.py:578 library_features.py:929 main.py:3055
+#: library_features.py:578 library_features.py:929 main.py:3058
 #: toner_tab.py:7154 ui_dialogs/presets_io.py:335 ui_dialogs/presets_io.py:443
 #: ui_dialogs/presets_io.py:448
 msgid "Import Complete"
@@ -566,7 +566,7 @@ msgid "Import Screw Specs"
 msgstr "Schrauben-Spezifikationen importieren"
 
 #: library_features.py:975 ui_dialogs/presets_io.py:486
-#: ui_dialogs/sizing.py:2200
+#: ui_dialogs/sizing.py:2199
 msgid "Import"
 msgstr "Importieren"
 
@@ -601,12 +601,12 @@ msgstr ""
 "Import fehlgeschlagen:\n"
 "{e}"
 
-#: machine_control.py:263 main.py:2486 main.py:2685 tooling_tab.py:1458
+#: machine_control.py:263 main.py:2489 main.py:2688 tooling_tab.py:1458
 #: tooling_tab.py:1651 tooling_tab.py:1693
 msgid "Session Complete!"
 msgstr "Sitzung abgeschlossen!"
 
-#: machine_control.py:264 main.py:1744 main.py:2436
+#: machine_control.py:264 main.py:1747 main.py:2439
 msgid "All pads have been placed!"
 msgstr "Alle Polster wurden platziert!"
 
@@ -868,8 +868,8 @@ msgstr ""
 " kleinen Schritten: die Leistung, bei der es sichtbar wird, liegt meist "
 "nahe an der, die Spuren hinterlässt."
 
-#: machine_control.py:1011 main.py:1947 main.py:3083 main.py:3902
-#: ui_dialogs/common.py:26 ui_dialogs/sizing.py:2234
+#: machine_control.py:1011 main.py:1950 main.py:3086 main.py:3905
+#: ui_dialogs/common.py:26 ui_dialogs/sizing.py:2233
 msgid "Adhesive rings"
 msgstr "Kleberinge"
 
@@ -900,8 +900,8 @@ msgstr "Speichern fehlgeschlagen"
 msgid "OK"
 msgstr "OK"
 
-#: machine_control.py:1076 machine_control.py:1138 main.py:3200 main.py:3295
-#: main.py:3436 toner_tab.py:1674 toner_tab.py:1998 toner_tab.py:2629
+#: machine_control.py:1076 machine_control.py:1138 main.py:3203 main.py:3298
+#: main.py:3439 toner_tab.py:1674 toner_tab.py:1998 toner_tab.py:2629
 #: toner_tab.py:2693 toner_tab.py:3026 toner_tab.py:3079 toner_tab.py:3145
 #: toner_tab.py:3321 toner_tab.py:3407 toner_tab.py:3467 toner_tab.py:3555
 #: toner_tab.py:4932 toner_tab.py:6793 toner_tab.py:6883 toner_tab.py:7092
@@ -909,7 +909,7 @@ msgstr "OK"
 #: ui_dialogs/machine.py:1091 ui_dialogs/machine.py:2789
 #: ui_dialogs/machine.py:3361 ui_dialogs/presets_io.py:36
 #: ui_dialogs/presets_io.py:487 ui_dialogs/presets_io.py:545
-#: ui_dialogs/sizing.py:76 ui_dialogs/sizing.py:2753 ui_dialogs/sizing.py:2881
+#: ui_dialogs/sizing.py:76 ui_dialogs/sizing.py:2752 ui_dialogs/sizing.py:2880
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -944,7 +944,7 @@ msgstr "Sicherheitsabstand muss eine Zahl zwischen 0 und 50 sein."
 #: machine_control.py:1135 toner_tab.py:2691 toner_tab.py:3025
 #: toner_tab.py:3466 ui_dialogs/gcode_settings.py:606
 #: ui_dialogs/presets_io.py:34 ui_dialogs/presets_io.py:544
-#: ui_dialogs/sizing.py:2751 ui_dialogs/sizing.py:2879
+#: ui_dialogs/sizing.py:2750 ui_dialogs/sizing.py:2878
 msgid "Save"
 msgstr "Speichern"
 
@@ -973,7 +973,7 @@ msgstr ""
 "\n"
 "{e}"
 
-#: machine_control.py:1292 main.py:2376 main.py:2496 main.py:2612 main.py:2698
+#: machine_control.py:1292 main.py:2379 main.py:2499 main.py:2615 main.py:2701
 msgid "An Error Occurred"
 msgstr "Ein Fehler ist aufgetreten"
 
@@ -988,7 +988,7 @@ msgstr ""
 "\n"
 "{error}"
 
-#: machine_control.py:1320 main.py:1989 main.py:1992 main.py:2075 main.py:2079
+#: machine_control.py:1320 main.py:1992 main.py:1995 main.py:2078 main.py:2082
 #: tooling_tab.py:1019 tooling_tab.py:1023 tooling_tab.py:1166
 #: tooling_tab.py:1170 tooling_tab.py:2011 tooling_tab.py:2014
 #: tooling_tab.py:2278 tooling_tab.py:2284 tooling_tab.py:2288
@@ -1021,7 +1021,7 @@ msgstr ""
 "„Rahmen und schneiden“ funktioniert mit einem Material zur Zeit. Bitte "
 "genau ein Material auswählen (nicht Exakte Größe)."
 
-#: machine_control.py:1381 main.py:2345 main.py:2546 tooling_tab.py:1214
+#: machine_control.py:1381 main.py:2348 main.py:2549 tooling_tab.py:1214
 #: tooling_tab.py:1259
 msgid "Nesting Error"
 msgstr "Schachtelungsfehler"
@@ -1040,7 +1040,7 @@ msgstr "Weiter →"
 msgid "Could not connect to the Falcon at {p}: {e}"
 msgstr "Verbindung zum Falcon an {p} fehlgeschlagen: {e}"
 
-#: machine_control.py:1625
+#: machine_control.py:1627
 msgid ""
 "Position the head at your material's bottom-left corner (jog here OR open"
 " the lid and physically move it), then click Start Frame"
@@ -1048,26 +1048,26 @@ msgstr ""
 "Den Kopf an die untere linke Ecke des Materials bringen (per Joggen ODER "
 "Deckel öffnen und von Hand schieben), dann „Rahmen starten“ klicken"
 
-#: machine_control.py:1631
+#: machine_control.py:1633
 msgid "Start Frame →"
 msgstr "Rahmen starten →"
 
-#: machine_control.py:1696
+#: machine_control.py:1700
 msgid "Framing — verify cut area, jog if needed, click Cut when ready"
 msgstr ""
 "Rahmen läuft — Schnittbereich prüfen, bei Bedarf joggen, dann „Schneiden“"
 " klicken"
 
-#: machine_control.py:1730
+#: machine_control.py:1734
 #, python-brace-format
 msgid "Cutting — {m}"
 msgstr "Schneiden — {m}"
 
-#: main.py:323 main.py:2236
+#: main.py:326 main.py:2239
 msgid "Scrap Session Active"
 msgstr "Verschnitt-Sitzung aktiv"
 
-#: main.py:324
+#: main.py:327
 #, python-brace-format
 msgid ""
 "You have {remaining} pads remaining in your scrap session.\n"
@@ -1078,334 +1078,334 @@ msgstr ""
 "\n"
 "Trotzdem beenden? (Die Sitzung geht verloren.)"
 
-#: main.py:423 main.py:505 main.py:520 main.py:534 main.py:559
+#: main.py:426 main.py:508 main.py:523 main.py:537 main.py:562
 msgid "File"
 msgstr "Datei"
 
-#: main.py:424
+#: main.py:427
 msgid "Import Pad Presets..."
 msgstr "Polster-Voreinstellungen importieren..."
 
-#: main.py:425
+#: main.py:428
 msgid "Export Pad Presets..."
 msgstr "Polster-Voreinstellungen exportieren..."
 
-#: main.py:427 ui_dialogs/presets_io.py:349
+#: main.py:430 ui_dialogs/presets_io.py:349
 msgid "Import Matt's Pad Sets"
 msgstr "Matts Polster-Sätze importieren"
 
-#: main.py:429
+#: main.py:432
 msgid "Job History..."
 msgstr "Auftragsverlauf..."
 
-#: main.py:431
+#: main.py:434
 msgid "Import Settings from Folder..."
 msgstr "Einstellungen aus Ordner importieren..."
 
-#: main.py:433
+#: main.py:436
 msgid "Feature Set..."
 msgstr "Funktionsumfang..."
 
-#: main.py:435 main.py:510 main.py:525 main.py:535
+#: main.py:438 main.py:513 main.py:528 main.py:538
 msgid "Exit"
 msgstr "Beenden"
 
-#: main.py:438 main.py:513 main.py:538 main.py:551 main.py:572
+#: main.py:441 main.py:516 main.py:541 main.py:554 main.py:575
 msgid "Options"
 msgstr "Optionen"
 
-#: main.py:439
+#: main.py:442
 msgid "Sizing Rules..."
 msgstr "Größenregeln..."
 
-#: main.py:440
+#: main.py:443
 msgid "Layer Colors..."
 msgstr "Ebenenfarben..."
 
-#: main.py:442
+#: main.py:445
 msgid "G-code Settings..."
 msgstr "G-Code-Einstellungen..."
 
-#: main.py:444 main.py:540 tools/test_xtool_mode.py:444
+#: main.py:447 main.py:543 tools/test_xtool_mode.py:444
 msgid "xTool Compatibility Mode"
 msgstr "xTool-Kompatibilitätsmodus"
 
-#: main.py:457
+#: main.py:460
 msgid "Machine"
 msgstr "Maschine"
 
-#: main.py:462
+#: main.py:465
 msgid "Camera Calibration..."
 msgstr "Kamerakalibrierung..."
 
-#: main.py:467
+#: main.py:470
 msgid "Camera-Polygon Inset Margin..."
 msgstr "Polygon-Sicherheitsabstand..."
 
-#: main.py:474
+#: main.py:477
 msgid "Move Laser Aside for Camera"
 msgstr "Laser für Kamera beiseitefahren"
 
-#: main.py:479
+#: main.py:482
 msgid "Framing Power..."
 msgstr "Rahmen-Leistung..."
 
-#: main.py:484
+#: main.py:487
 msgid "Home Laser"
 msgstr "Laser referenzieren"
 
-#: main.py:488
+#: main.py:491
 msgid "Test Connection"
 msgstr "Verbindung testen"
 
-#: main.py:492
+#: main.py:495
 msgid "Clear Errors ($X)"
 msgstr "Fehler löschen ($X)"
 
-#: main.py:496
+#: main.py:499
 msgid "Reset Falcon (soft-reset)"
 msgstr "Falcon zurücksetzen (Soft-Reset)"
 
-#: main.py:506
+#: main.py:509
 msgid "Import Key Sets..."
 msgstr "Klappenhöhen-Sätze importieren..."
 
-#: main.py:507
+#: main.py:510
 msgid "Import Matt's Key Heights"
 msgstr "Matts Klappenhöhen importieren"
 
-#: main.py:508
+#: main.py:511
 msgid "Export Key Sets..."
 msgstr "Klappenhöhen-Sätze exportieren..."
 
-#: main.py:514
+#: main.py:517
 msgid "Layout Options..."
 msgstr "Layout-Optionen..."
 
-#: main.py:521
+#: main.py:524
 msgid "Import Screw Specs..."
 msgstr "Schrauben-Spezifikationen importieren..."
 
-#: main.py:522
+#: main.py:525
 msgid "Import Matt's Specs"
 msgstr "Matts Spezifikationen importieren"
 
-#: main.py:523
+#: main.py:526
 msgid "Export Screw Specs..."
 msgstr "Schrauben-Spezifikationen exportieren..."
 
-#: main.py:539 main.py:552 main.py:573
+#: main.py:542 main.py:555 main.py:576
 msgid "Settings..."
 msgstr "Einstellungen..."
 
-#: main.py:553
+#: main.py:556
 msgid "Input Device..."
 msgstr "Eingabegerät..."
 
-#: main.py:560
+#: main.py:563
 msgid "Preset Library..."
 msgstr "Voreinstellungs-Bibliothek..."
 
-#: main.py:564
+#: main.py:567
 msgid "Harmonic Analysis (experimental)..."
 msgstr "Obertonanalyse (experimentell)..."
 
-#: main.py:567
+#: main.py:570
 msgid "Transfer Data"
 msgstr "Daten übertragen"
 
-#: main.py:568
+#: main.py:571
 msgid "Export Preset Library..."
 msgstr "Voreinstellungs-Bibliothek exportieren..."
 
-#: main.py:569
+#: main.py:572
 msgid "Import Preset Library..."
 msgstr "Voreinstellungs-Bibliothek importieren..."
 
-#: main.py:574
+#: main.py:577
 msgid "Capture Threshold..."
 msgstr "Aufnahme-Schwellwert..."
 
-#: main.py:579
+#: main.py:582
 msgid "Help"
 msgstr "Hilfe"
 
-#: main.py:583 ui_dialogs/guide.py:1456
+#: main.py:586 ui_dialogs/guide.py:1456
 msgid "Welcome"
 msgstr "Willkommen"
 
-#: main.py:584
+#: main.py:587
 msgid "User Guide..."
 msgstr "Benutzerhandbuch..."
 
-#: main.py:586
+#: main.py:589
 msgid "Open Log File"
 msgstr "Protokolldatei öffnen"
 
-#: main.py:588 ui_dialogs/guide.py:1503
+#: main.py:591 ui_dialogs/guide.py:1503
 msgid "About"
 msgstr "Über"
 
-#: main.py:863 ui_dialogs/guide.py:80 ui_dialogs/guide.py:742
+#: main.py:866 ui_dialogs/guide.py:80 ui_dialogs/guide.py:742
 msgid "Pad Maker"
 msgstr "Polster-Maker"
 
-#: main.py:868 main.py:3356 ui_dialogs/guide.py:81 ui_dialogs/guide.py:1083
+#: main.py:871 main.py:3359 ui_dialogs/guide.py:81 ui_dialogs/guide.py:1083
 msgid "Key Height Library"
 msgstr "Klappenhöhen-Bibliothek"
 
-#: main.py:873 main.py:3357 ui_dialogs/guide.py:82 ui_dialogs/guide.py:1091
+#: main.py:876 main.py:3360 ui_dialogs/guide.py:82 ui_dialogs/guide.py:1091
 msgid "Serial Lookup"
 msgstr "Seriennummern-Suche"
 
-#: main.py:878 main.py:3358 ui_dialogs/guide.py:83 ui_dialogs/guide.py:1096
+#: main.py:881 main.py:3361 ui_dialogs/guide.py:83 ui_dialogs/guide.py:1096
 msgid "Screw Specs"
 msgstr "Schrauben-Spezifikationen"
 
-#: main.py:882 main.py:3359 ui_dialogs/guide.py:84 ui_dialogs/guide.py:975
+#: main.py:885 main.py:3362 ui_dialogs/guide.py:84 ui_dialogs/guide.py:975
 msgid "Tooling"
 msgstr "Werkzeug"
 
-#: main.py:887 main.py:3360 ui_dialogs/guide.py:85 ui_dialogs/guide.py:1102
+#: main.py:890 main.py:3363 ui_dialogs/guide.py:85 ui_dialogs/guide.py:1102
 msgid "Tuner"
 msgstr "Stimmgerät"
 
-#: main.py:892 main.py:3361 ui_dialogs/guide.py:86 ui_dialogs/guide.py:1131
+#: main.py:895 main.py:3364 ui_dialogs/guide.py:86 ui_dialogs/guide.py:1131
 msgid "Analyzer"
 msgstr "Analysator"
 
-#: main.py:978
+#: main.py:981
 msgid "Enter pad sizes (e.g. 42.0x3):"
 msgstr "Polstergrößen eingeben (z. B. 42.0x3):"
 
-#: main.py:1004 main.py:2759 main.py:2847 main.py:2893
+#: main.py:1007 main.py:2762 main.py:2850 main.py:2896
 msgid "Load Pad Preset"
 msgstr "Polster-Voreinstellung laden"
 
-#: main.py:1014
+#: main.py:1017
 msgid "Save as Preset"
 msgstr "Als Voreinstellung speichern"
 
-#: main.py:1015
+#: main.py:1018
 msgid "View Notes"
 msgstr "Anmerkungen anzeigen"
 
-#: main.py:1018 main.py:2767 toner_tab.py:3153 ui_dialogs/gcode_settings.py:873
+#: main.py:1021 main.py:2770 toner_tab.py:3153 ui_dialogs/gcode_settings.py:873
 #: ui_dialogs/gcode_settings.py:879 ui_dialogs/gcode_settings.py:885
-#: ui_dialogs/sizing.py:2120 ui_dialogs/sizing.py:2124
-#: ui_dialogs/sizing.py:2130
+#: ui_dialogs/sizing.py:2119 ui_dialogs/sizing.py:2123
+#: ui_dialogs/sizing.py:2129
 msgid "Delete Preset"
 msgstr "Voreinstellung löschen"
 
-#: main.py:1041
+#: main.py:1044
 msgid "Materials"
 msgstr "Materialien"
 
-#: main.py:1054 ui_dialogs/common.py:193 ui_dialogs/guide.py:784
+#: main.py:1057 ui_dialogs/common.py:193 ui_dialogs/guide.py:784
 msgid "Center Hole"
 msgstr "Mittelloch"
 
-#: main.py:1058 toner_tab.py:7049
+#: main.py:1061 toner_tab.py:7049
 msgid "None"
 msgstr "Keine"
 
-#: main.py:1061
+#: main.py:1064
 msgid "Custom:"
 msgstr "Eigene:"
 
-#: main.py:1069 tooling_tab.py:241 tooling_tab.py:335 tooling_tab.py:429
+#: main.py:1072 tooling_tab.py:241 tooling_tab.py:335 tooling_tab.py:429
 #: tooling_tab.py:634
 msgid "Sheet Size"
 msgstr "Plattengröße"
 
-#: main.py:1073 main.py:3628
+#: main.py:1076 main.py:3631
 #, python-brace-format
 msgid "Width ({units}):"
 msgstr "Breite ({units}):"
 
-#: main.py:1079 main.py:3629
+#: main.py:1082 main.py:3632
 #, python-brace-format
 msgid "Height ({units}):"
 msgstr "Höhe ({units}):"
 
-#: main.py:1096 main.py:1503 tooling_tab.py:266 ui_dialogs/guide.py:799
+#: main.py:1099 main.py:1506 tooling_tab.py:266 ui_dialogs/guide.py:799
 msgid "Scrap Mode"
 msgstr "Verschnitt-Modus"
 
-#: main.py:1107 tooling_tab.py:269 ui_dialogs/machine.py:198
+#: main.py:1110 tooling_tab.py:269 ui_dialogs/machine.py:198
 msgid "Clear"
 msgstr "Leeren"
 
-#: main.py:1114
+#: main.py:1117
 msgid "Edge Bias"
 msgstr "Kantenbevorzugung"
 
-#: main.py:1135 main.py:1479
+#: main.py:1138 main.py:1482
 msgid "ctr"
 msgstr "ctr"
 
-#: main.py:1152
+#: main.py:1155
 msgid "Fit card to paper:"
 msgstr "Karton auf Papier anpassen:"
 
-#: main.py:1179
+#: main.py:1182
 msgid "Draw / Capture Shape..."
 msgstr "Form zeichnen / aufnehmen..."
 
-#: main.py:1181
+#: main.py:1184
 msgid "Draw Shape..."
 msgstr "Form zeichnen..."
 
-#: main.py:1189 toner_tab.py:701 toner_tab.py:3344
+#: main.py:1192 toner_tab.py:701 toner_tab.py:3344
 msgid "Unload"
 msgstr "Entladen"
 
-#: main.py:1193
+#: main.py:1196
 msgid "Output filename base (no extension):"
 msgstr "Basis für Ausgabedateiname (ohne Erweiterung):"
 
-#: main.py:1203 tooling_tab.py:288 tooling_tab.py:365 tooling_tab.py:459
+#: main.py:1206 tooling_tab.py:288 tooling_tab.py:365 tooling_tab.py:459
 #: tooling_tab.py:519 tooling_tab.py:885 ui_dialogs/guide.py:682
 msgid "Generate SVG"
 msgstr "SVG generieren"
 
-#: main.py:1204 tooling_tab.py:290 tooling_tab.py:367 tooling_tab.py:461
+#: main.py:1207 tooling_tab.py:290 tooling_tab.py:367 tooling_tab.py:461
 #: tooling_tab.py:521 tooling_tab.py:721 tooling_tab.py:889
 #: ui_dialogs/guide.py:681
 msgid "Generate G-code"
 msgstr "G-Code generieren"
 
-#: main.py:1206 tooling_tab.py:78 ui_dialogs/guide.py:683
+#: main.py:1209 tooling_tab.py:78 ui_dialogs/guide.py:683
 #: ui_dialogs/guide.py:935 ui_dialogs/guide.py:1061
 msgid "Frame & Cut"
 msgstr "Rahmen und schneiden"
 
-#: main.py:1222 tooling_tab.py:727
+#: main.py:1225 tooling_tab.py:727
 msgid "Preview before saving"
 msgstr "Vorschau vor dem Speichern"
 
-#: main.py:1235
+#: main.py:1238
 msgid "Live camera preview"
 msgstr "Live-Kameravorschau"
 
-#: main.py:1242
+#: main.py:1245
 msgid "Eject SD card after G-code export"
 msgstr "SD-Karte nach G-Code-Export auswerfen"
 
-#: main.py:1286
+#: main.py:1289
 #, python-brace-format
 msgid "Shape loaded ({n} pts)"
 msgstr "Form geladen ({n} Pkt.)"
 
-#: main.py:1290
+#: main.py:1293
 msgid "Using rectangle dimensions"
 msgstr "Rechteck-Abmessungen werden verwendet"
 
-#: main.py:1299
+#: main.py:1302
 msgid "centimeters"
 msgstr "Zentimeter"
 
-#: main.py:1302
+#: main.py:1305
 #, python-brace-format
 msgid ""
 "Draw Custom Shape - How to Use\n"
@@ -1434,11 +1434,11 @@ msgstr ""
 "\n"
 "Hinweis: Bei komplexen Formen kann die Generierung 5–10× länger dauern."
 
-#: main.py:1312
+#: main.py:1315
 msgid "Draw Custom Shape"
 msgstr "Eigene Form zeichnen"
 
-#: main.py:1369
+#: main.py:1372
 #, python-brace-format
 msgid ""
 "Placed {placed_count} pads on scrap #{scrap_num}.\n"
@@ -1451,39 +1451,39 @@ msgstr ""
 "Noch {remaining_count} Polster übrig.\n"
 "Maße anpassen und erneut auf 'Generieren' klicken."
 
-#: main.py:1378 main.py:1383
+#: main.py:1381 main.py:1386
 msgid "Scrap Generated"
 msgstr "Verschnitt generiert"
 
-#: main.py:1392
+#: main.py:1395
 msgid "A custom shape is loaded for the next scrap:"
 msgstr "Für den nächsten Verschnitt ist eine eigene Form geladen:"
 
-#: main.py:1402
+#: main.py:1405
 msgid "Re-capture from camera"
 msgstr "Erneut mit Kamera erfassen"
 
-#: main.py:1406
+#: main.py:1409
 msgid "Unload Shape"
 msgstr "Form entladen"
 
-#: main.py:1409
+#: main.py:1412
 msgid "Keep Shape"
 msgstr "Form behalten"
 
-#: main.py:1479 toner_tab.py:551 toner_tab.py:562
+#: main.py:1482 toner_tab.py:551 toner_tab.py:562
 msgid "off"
 msgstr "aus"
 
-#: main.py:1504
+#: main.py:1507
 msgid "Please select exactly one material to use Scrap Mode."
 msgstr "Bitte wählen Sie genau ein Material, um den Verschnitt-Modus zu verwenden."
 
-#: main.py:1512 main.py:1574 tooling_tab.py:1489 tooling_tab.py:1514
+#: main.py:1515 main.py:1577 tooling_tab.py:1489 tooling_tab.py:1514
 msgid "Clear Session?"
 msgstr "Sitzung leeren?"
 
-#: main.py:1513
+#: main.py:1516
 #, python-brace-format
 msgid ""
 "You have {remaining} pads remaining.\n"
@@ -1496,23 +1496,23 @@ msgstr ""
 "\n"
 "Fortfahren?"
 
-#: main.py:1548
+#: main.py:1551
 msgid "Done!"
 msgstr "Fertig!"
 
-#: main.py:1555
+#: main.py:1558
 #, python-brace-format
 msgid "{remaining} left, {pending} on this scrap ({count} scraps)"
 msgstr ""
 "{remaining} übrig, {pending} auf diesem Verschnitt ({count} "
 "Verschnittstücke)"
 
-#: main.py:1558
+#: main.py:1561
 #, python-brace-format
 msgid "{remaining} left ({count} scraps)"
 msgstr "{remaining} übrig ({count} Verschnittstücke)"
 
-#: main.py:1575
+#: main.py:1578
 #, python-brace-format
 msgid ""
 "You have {remaining} pads remaining.\n"
@@ -1523,15 +1523,15 @@ msgstr ""
 "\n"
 "Sitzung leeren?"
 
-#: main.py:1716 main.py:1733 main.py:2559 tooling_tab.py:1667
+#: main.py:1719 main.py:1736 main.py:2562 tooling_tab.py:1667
 msgid "Select Folder to Save G-code"
 msgstr "Ordner zum Speichern des G-Codes auswählen"
 
-#: main.py:1724 main.py:2417
+#: main.py:1727 main.py:2420
 msgid "Material Mismatch"
 msgstr "Material stimmt nicht überein"
 
-#: main.py:1725 main.py:2418
+#: main.py:1728 main.py:2421
 #, python-brace-format
 msgid ""
 "Current session is for {material}.\n"
@@ -1540,15 +1540,15 @@ msgstr ""
 "Die aktuelle Sitzung gilt für {material}.\n"
 "Leeren Sie die Sitzung, um das Material zu wechseln."
 
-#: main.py:1744 main.py:2436 tooling_tab.py:1607
+#: main.py:1747 main.py:2439 tooling_tab.py:1607
 msgid "Session Complete"
 msgstr "Sitzung abgeschlossen"
 
-#: main.py:1754 main.py:2447
+#: main.py:1757 main.py:2450
 msgid "No Pads Fit"
 msgstr "Keine Polster passen"
 
-#: main.py:1755 main.py:2448
+#: main.py:1758 main.py:2451
 #, python-brace-format
 msgid ""
 "No pads could be placed on this scrap.\n"
@@ -1561,19 +1561,19 @@ msgstr ""
 "Kleinstes verbleibendes Polster: {min_pad_size} mm\n"
 "Versuchen Sie ein größeres Verschnittstück."
 
-#: main.py:1772
+#: main.py:1775
 msgid "Scrap Mode Progress"
 msgstr "Verschnitt-Modus – Fortschritt"
 
-#: main.py:1799 tooling_tab.py:1743
+#: main.py:1802 tooling_tab.py:1743
 msgid "Remaining"
 msgstr "Verbleibend"
 
-#: main.py:1807
+#: main.py:1810
 msgid "On this scrap"
 msgstr "Auf diesem Verschnitt"
 
-#: main.py:1815 main.py:2372 main.py:2601 main.py:2604 main.py:2607
+#: main.py:1818 main.py:2375 main.py:2604 main.py:2607 main.py:2610
 #: toner_tab.py:4119 tooling_tab.py:1235 tooling_tab.py:1297
 #: tooling_tab.py:1750 tooling_tab.py:2071 tooling_tab.py:2629
 #: tooling_tab.py:2716 tooling_tab.py:2745 tooling_tab.py:2851
@@ -1582,7 +1582,7 @@ msgstr "Auf diesem Verschnitt"
 msgid "Done"
 msgstr "Fertig"
 
-#: main.py:1826 toner_tab.py:2447 toner_tab.py:6186 toner_tab.py:6483
+#: main.py:1829 toner_tab.py:2447 toner_tab.py:6186 toner_tab.py:6483
 #: tooling_tab.py:1759 tuner_tab.py:1404 ui_dialogs/guide.py:191
 #: ui_dialogs/guide.py:1423 ui_dialogs/guide.py:1477 ui_dialogs/history.py:116
 #: ui_dialogs/machine.py:948 ui_dialogs/machine.py:2697
@@ -1590,38 +1590,38 @@ msgstr "Fertig"
 msgid "Close"
 msgstr "Schließen"
 
-#: main.py:1871 tooling_tab.py:1791
+#: main.py:1874 tooling_tab.py:1791
 msgid "All done!"
 msgstr "Alles erledigt!"
 
-#: main.py:1874
+#: main.py:1877
 #, python-brace-format
 msgid "{placed} on scrap #{num}, {done} / {total} cut"
 msgstr "{placed} auf Verschnitt #{num}, {done} / {total} geschnitten"
 
-#: main.py:1879
+#: main.py:1882
 #, python-brace-format
 msgid "{done} / {total} pads complete"
 msgstr "{done} / {total} Polster fertig"
 
-#: main.py:1889 main.py:1898 main.py:1908
+#: main.py:1892 main.py:1901 main.py:1911
 msgid " (none)"
 msgstr " (keine)"
 
-#: main.py:1912
+#: main.py:1915
 #, python-brace-format
 msgid "{material} | {scraps} scrap(s) used"
 msgstr "{material} | {scraps} Verschnittstück(e) verwendet"
 
-#: main.py:1989
+#: main.py:1992
 msgid "Custom hole size must be a valid number."
 msgstr "Eigene Lochgröße muss eine gültige Zahl sein."
 
-#: main.py:1992
+#: main.py:1995
 msgid "Custom hole size must be greater than zero."
 msgstr "Eigene Lochgröße muss größer als null sein."
 
-#: main.py:2006 main.py:2012 main.py:2030 main.py:2089 main.py:2094
+#: main.py:2009 main.py:2015 main.py:2033 main.py:2092 main.py:2097
 #: toner_tab.py:6688 tooling_tab.py:944 tooling_tab.py:947 tooling_tab.py:1240
 #: tooling_tab.py:1302 tooling_tab.py:1662 tooling_tab.py:1706
 #: tooling_tab.py:1983 tooling_tab.py:2075 tooling_tab.py:2580
@@ -1631,25 +1631,25 @@ msgstr "Eigene Lochgröße muss größer als null sein."
 msgid "Error"
 msgstr "Fehler"
 
-#: main.py:2006
+#: main.py:2009
 msgid "No valid pad sizes entered."
 msgstr "Keine gültigen Polstergrößen eingegeben."
 
-#: main.py:2012
+#: main.py:2015
 #, python-brace-format
 msgid "A {hole} mm center hole is too big for the {size} mm pad."
 msgstr "Ein Mittelloch von {hole} mm ist zu groß für das {size}-mm-Polster."
 
-#: main.py:2019
+#: main.py:2022
 #, python-brace-format
 msgid "  … and {n} more"
 msgstr "  … und {n} weitere"
 
-#: main.py:2021
+#: main.py:2024
 msgid "Some lines skipped"
 msgstr "Einige Zeilen übersprungen"
 
-#: main.py:2022
+#: main.py:2025
 #, python-brace-format
 msgid ""
 "These lines couldn't be read as \"size x quantity\" and won't be cut:\n"
@@ -1665,15 +1665,15 @@ msgstr ""
 "\n"
 "Ohne sie fortfahren?"
 
-#: main.py:2030
+#: main.py:2033
 msgid "Only one pad size can use 'max' quantity at a time."
 msgstr "Nur eine Polstergröße darf gleichzeitig die Menge 'max' verwenden."
 
-#: main.py:2049
+#: main.py:2052
 msgid "Can't group a 'max' size"
 msgstr "Eine „max“-Größe lässt sich nicht gruppieren"
 
-#: main.py:2050
+#: main.py:2053
 #, python-brace-format
 msgid ""
 "{size} mm is set to 'max', but Labeled Zones is grouping {lo}–{hi} mm. A "
@@ -1688,7 +1688,7 @@ msgstr ""
 "Geben Sie {size} eine Stückzahl, oder verwenden Sie „max“ für eine Größe "
 "außerhalb dieses Bereichs, um den Rest zu füllen."
 
-#: main.py:2061
+#: main.py:2064
 msgid ""
 "Warning: The current font size is too large for some pads and the "
 "engraving will be skipped:\n"
@@ -1698,7 +1698,7 @@ msgstr ""
 "Gravur wird übersprungen:\n"
 "\n"
 
-#: main.py:2064
+#: main.py:2067
 msgid ""
 "\n"
 "Do you want to proceed?"
@@ -1706,28 +1706,28 @@ msgstr ""
 "\n"
 "Möchten Sie fortfahren?"
 
-#: main.py:2065
+#: main.py:2068
 msgid "Engraving Size Warning"
 msgstr "Warnung zur Gravurgröße"
 
-#: main.py:2075 tooling_tab.py:1019 tooling_tab.py:1166 tooling_tab.py:2766
+#: main.py:2078 tooling_tab.py:1019 tooling_tab.py:1166 tooling_tab.py:2766
 msgid "Sheet width and height must be valid numbers."
 msgstr "Plattenbreite und -höhe müssen gültige Zahlen sein."
 
-#: main.py:2079
+#: main.py:2082
 msgid "Sheet width and height must be greater than zero."
 msgstr "Plattenbreite und -höhe müssen größer als null sein."
 
-#: main.py:2089
+#: main.py:2092
 #, python-brace-format
 msgid "Unknown unit '{units}' in settings."
 msgstr "Unbekannte Einheit '{units}' in den Einstellungen."
 
-#: main.py:2094
+#: main.py:2097
 msgid "Please enter a base filename."
 msgstr "Bitte geben Sie einen Basisdateinamen ein."
 
-#: main.py:2237
+#: main.py:2240
 msgid ""
 "Finish or clear the current scrap session before loading a job from "
 "history."
@@ -1735,11 +1735,11 @@ msgstr ""
 "Beenden oder leeren Sie die aktuelle Verschnitt-Sitzung, bevor Sie einen "
 "Auftrag aus dem Verlauf laden."
 
-#: main.py:2292
+#: main.py:2295
 msgid "Job Loaded"
 msgstr "Auftrag geladen"
 
-#: main.py:2293
+#: main.py:2296
 msgid ""
 "Pad list, materials and sheet size are back.\n"
 "\n"
@@ -1751,19 +1751,19 @@ msgstr ""
 "Die benutzerdefinierte Form dieses Auftrags wurde nicht wiederhergestellt"
 " — zeichnen oder erfassen Sie das Stück, das Sie jetzt schneiden."
 
-#: main.py:2316 main.py:2521
+#: main.py:2319 main.py:2524
 msgid "No Materials Selected"
 msgstr "Keine Materialien ausgewählt"
 
-#: main.py:2316
+#: main.py:2319
 msgid "Please select at least one material."
 msgstr "Bitte wählen Sie mindestens ein Material aus."
 
-#: main.py:2323 main.py:2529
+#: main.py:2326 main.py:2532
 msgid "Preview"
 msgstr "Vorschau"
 
-#: main.py:2324 main.py:2530
+#: main.py:2327 main.py:2533
 msgid ""
 "Preview works with one material at a time.\n"
 "Please select a single material to preview its layout."
@@ -1772,30 +1772,30 @@ msgstr ""
 "Bitte wählen Sie ein einzelnes Material, um sein Layout in der Vorschau "
 "zu sehen."
 
-#: main.py:2344 main.py:2545
+#: main.py:2347 main.py:2548
 msgid "paper"
 msgstr "Papier"
 
-#: main.py:2344 main.py:2545
+#: main.py:2347 main.py:2548
 msgid "sheet"
 msgstr "Platte"
 
-#: main.py:2345 main.py:2546
+#: main.py:2348 main.py:2549
 #, python-brace-format
 msgid "Could not fit all '{material}' pieces on the specified {size_desc} size."
 msgstr ""
 "Es konnten nicht alle '{material}'-Stücke auf die angegebene "
 "{size_desc}-Größe passen."
 
-#: main.py:2358 main.py:2407 main.py:2424 tooling_tab.py:1625
+#: main.py:2361 main.py:2410 main.py:2427 tooling_tab.py:1625
 msgid "Select Folder to Save SVGs"
 msgstr "Ordner zum Speichern der SVG-Dateien auswählen"
 
-#: main.py:2372
+#: main.py:2375
 msgid "SVG files generated successfully."
 msgstr "SVG-Dateien erfolgreich erstellt."
 
-#: main.py:2376
+#: main.py:2379
 #, python-brace-format
 msgid ""
 "Something went wrong during generation:\n"
@@ -1806,15 +1806,15 @@ msgstr ""
 "\n"
 "{error}"
 
-#: main.py:2394 main.py:2630
+#: main.py:2397 main.py:2633
 msgid "Scrap Mode Error"
 msgstr "Verschnitt-Modus-Fehler"
 
-#: main.py:2395
+#: main.py:2398
 msgid "Please select exactly one material for scrap mode."
 msgstr "Bitte wählen Sie genau ein Material für den Verschnitt-Modus."
 
-#: main.py:2487 main.py:2686
+#: main.py:2490 main.py:2689
 #, python-brace-format
 msgid ""
 "Placed {placed_count} pads on scrap #{scrap_num}.\n"
@@ -1827,7 +1827,7 @@ msgstr ""
 "Alle Polster platziert! Sitzung abgeschlossen.\n"
 "Dateien gespeichert in: {save_dir}"
 
-#: main.py:2496 main.py:2698
+#: main.py:2499 main.py:2701
 #, python-brace-format
 msgid ""
 "Something went wrong:\n"
@@ -1838,21 +1838,21 @@ msgstr ""
 "\n"
 "{error}"
 
-#: main.py:2521
+#: main.py:2524
 msgid "Please select at least one material (G-code not supported for Exact Size)."
 msgstr ""
 "Bitte wählen Sie mindestens ein Material (G-Code wird für 'Exakte Größe' "
 "nicht unterstützt)."
 
-#: main.py:2569
+#: main.py:2572
 msgid "Working"
 msgstr "Wird ausgeführt"
 
-#: main.py:2579
+#: main.py:2582
 msgid "Generating G-code..."
 msgstr "G-Code wird generiert..."
 
-#: main.py:2601
+#: main.py:2604
 msgid ""
 "G-code files generated successfully.\n"
 "\n"
@@ -1862,7 +1862,7 @@ msgstr ""
 "\n"
 "SD-Karte sicher ausgeworfen – Sie können sie jetzt entfernen!"
 
-#: main.py:2604
+#: main.py:2607
 msgid ""
 "G-code files generated successfully.\n"
 "\n"
@@ -1872,11 +1872,11 @@ msgstr ""
 "\n"
 "Bitte werfen Sie die SD-Karte sicher aus, bevor Sie sie entfernen."
 
-#: main.py:2607
+#: main.py:2610
 msgid "G-code files generated successfully."
 msgstr "G-Code-Dateien erfolgreich erstellt."
 
-#: main.py:2612
+#: main.py:2615
 #, python-brace-format
 msgid ""
 "Something went wrong during G-code generation:\n"
@@ -1887,7 +1887,7 @@ msgstr ""
 "\n"
 "{error}"
 
-#: main.py:2631
+#: main.py:2634
 msgid ""
 "Please select exactly one material for scrap mode.\n"
 "(G-code not supported for Exact Size)"
@@ -1895,23 +1895,23 @@ msgstr ""
 "Bitte wählen Sie genau ein Material für den Verschnitt-Modus.\n"
 "(G-Code wird für 'Exakte Größe' nicht unterstützt.)"
 
-#: main.py:2806 main.py:2810
+#: main.py:2809 main.py:2813
 msgid "Save Pad Preset"
 msgstr "Polster-Voreinstellung speichern"
 
-#: main.py:2806
+#: main.py:2809
 msgid "Enter a name for this preset:"
 msgstr "Geben Sie einen Namen für diese Voreinstellung ein:"
 
-#: main.py:2810
+#: main.py:2813
 msgid "Cannot save an empty list."
 msgstr "Eine leere Liste kann nicht gespeichert werden."
 
-#: main.py:2832
+#: main.py:2835
 msgid "Duplicate Detected"
 msgstr "Duplikat erkannt"
 
-#: main.py:2833
+#: main.py:2836
 #, python-brace-format
 msgid ""
 "This pad list is identical to '{pname}' in '{lib}'.\n"
@@ -1922,26 +1922,26 @@ msgstr ""
 "\n"
 "Trotzdem speichern?"
 
-#: main.py:2844
+#: main.py:2847
 #, python-brace-format
 msgid "Preset '{name}' saved successfully."
 msgstr "Voreinstellung '{name}' erfolgreich gespeichert."
 
-#: main.py:2883
+#: main.py:2886
 #, python-brace-format
 msgid "Are you sure you want to delete the empty library '{lib}'?"
 msgstr "Möchten Sie die leere Bibliothek '{lib}' wirklich löschen?"
 
-#: main.py:2887
+#: main.py:2890
 #, python-brace-format
 msgid "Library '{lib}' deleted."
 msgstr "Bibliothek '{lib}' gelöscht."
 
-#: main.py:2905
+#: main.py:2908
 msgid "Delete Pad Preset"
 msgstr "Polster-Voreinstellung löschen"
 
-#: main.py:2905
+#: main.py:2908
 #, python-brace-format
 msgid ""
 "Are you sure you want to delete the preset '{preset}' from the '{lib}' "
@@ -1950,28 +1950,28 @@ msgstr ""
 "Möchten Sie die Voreinstellung '{preset}' wirklich aus der Bibliothek "
 "'{lib}' löschen?"
 
-#: main.py:2915
+#: main.py:2918
 #, python-brace-format
 msgid "Preset '{preset}' deleted."
 msgstr "Voreinstellung '{preset}' gelöscht."
 
-#: main.py:2917
+#: main.py:2920
 msgid "Could not find the preset to delete."
 msgstr "Die zu löschende Voreinstellung wurde nicht gefunden."
 
-#: main.py:2923 toner_tab.py:1427
+#: main.py:2926 toner_tab.py:1427
 msgid "Notes"
 msgstr "Anmerkungen"
 
-#: main.py:2923
+#: main.py:2926
 msgid "No preset loaded."
 msgstr "Keine Voreinstellung geladen."
 
-#: main.py:2936
+#: main.py:2939
 msgid "Import Pad Presets"
 msgstr "Polster-Voreinstellungen importieren"
 
-#: main.py:2958
+#: main.py:2961
 #, python-brace-format
 msgid ""
 "Could not import pad presets:\n"
@@ -1980,7 +1980,7 @@ msgstr ""
 "Polster-Voreinstellungen konnten nicht importiert werden:\n"
 "{error}"
 
-#: main.py:2976
+#: main.py:2979
 #, python-brace-format
 msgid ""
 "Could not fetch pad sets from stohrermusic.com:\n"
@@ -1991,7 +1991,7 @@ msgstr ""
 "\n"
 "{error}"
 
-#: main.py:2980
+#: main.py:2983
 #, python-brace-format
 msgid ""
 "Invalid data received from server:\n"
@@ -2002,19 +2002,19 @@ msgstr ""
 "\n"
 "{error}"
 
-#: main.py:2984
+#: main.py:2987
 msgid "No pad set data found on the server."
 msgstr "Keine Polster-Satz-Daten auf dem Server gefunden."
 
-#: main.py:2992
+#: main.py:2995
 msgid "Select Folder with Settings"
 msgstr "Ordner mit Einstellungen auswählen"
 
-#: main.py:3000
+#: main.py:3003
 msgid "No Settings Found"
 msgstr "Keine Einstellungen gefunden"
 
-#: main.py:3001
+#: main.py:3004
 msgid ""
 "No config files found in the selected folder.\n"
 "\n"
@@ -2027,7 +2027,7 @@ msgstr ""
 "sizing_presets.json, key_height_library.json, screw_specs.json, "
 "toner_data.json"
 
-#: main.py:3014
+#: main.py:3017
 #, python-brace-format
 msgid ""
 "These files are damaged, so nothing was imported:\n"
@@ -2038,7 +2038,7 @@ msgstr ""
 "\n"
 "{files}"
 
-#: main.py:3019
+#: main.py:3022
 #, python-brace-format
 msgid ""
 "The following files will be imported and will REPLACE your current "
@@ -2055,11 +2055,11 @@ msgstr ""
 "\n"
 "Möchten Sie wirklich fortfahren?"
 
-#: main.py:3023
+#: main.py:3026
 msgid "Confirm Import"
 msgstr "Import bestätigen"
 
-#: main.py:3056
+#: main.py:3059
 #, python-brace-format
 msgid ""
 "Successfully imported {count} file(s).\n"
@@ -2070,7 +2070,7 @@ msgstr ""
 "\n"
 "Importiert: {files}"
 
-#: main.py:3059
+#: main.py:3062
 #, python-brace-format
 msgid ""
 "Could not import settings:\n"
@@ -2079,27 +2079,27 @@ msgstr ""
 "Einstellungen konnten nicht importiert werden:\n"
 "{error}"
 
-#: main.py:3080 main.py:3900 tooling_tab.py:485 tooling_tab.py:553
+#: main.py:3083 main.py:3903 tooling_tab.py:485 tooling_tab.py:553
 #: tools/test_audit_2026_12.py:1131 tools/test_audit_2026_12.py:1132
-#: ui_dialogs/sizing.py:776 ui_dialogs/sizing.py:2231
+#: ui_dialogs/sizing.py:775 ui_dialogs/sizing.py:2230
 msgid "Felt"
 msgstr "Filz"
 
-#: main.py:3080 main.py:3900 tooling_tab.py:485 tooling_tab.py:553
-#: ui_dialogs/sizing.py:777 ui_dialogs/sizing.py:2232
+#: main.py:3083 main.py:3903 tooling_tab.py:485 tooling_tab.py:553
+#: ui_dialogs/sizing.py:776 ui_dialogs/sizing.py:2231
 msgid "Card"
 msgstr "Karton"
 
-#: main.py:3080 main.py:3900 tooling_tab.py:485 tooling_tab.py:553
-#: ui_dialogs/guide.py:832 ui_dialogs/sizing.py:774 ui_dialogs/sizing.py:2230
+#: main.py:3083 main.py:3903 tooling_tab.py:485 tooling_tab.py:553
+#: ui_dialogs/guide.py:832 ui_dialogs/sizing.py:773 ui_dialogs/sizing.py:2229
 msgid "Leather"
 msgstr "Leder"
 
-#: main.py:3120 main.py:3133 main.py:3193 toner_tab.py:1237
+#: main.py:3123 main.py:3136 main.py:3196 toner_tab.py:1237
 msgid "Input Device"
 msgstr "Eingabegerät"
 
-#: main.py:3121
+#: main.py:3124
 msgid ""
 "On Linux, audio input is locked to the system default.\n"
 "\n"
@@ -2111,19 +2111,19 @@ msgstr ""
 "Legen Sie Ihr bevorzugtes Gerät in den System-Audioeinstellungen fest\n"
 "(PulseAudio oder PipeWire)."
 
-#: main.py:3129
+#: main.py:3132
 msgid "No Devices"
 msgstr "Keine Geräte"
 
-#: main.py:3129 toner_tab.py:1280
+#: main.py:3132 toner_tab.py:1280
 msgid "No audio input devices found."
 msgstr "Keine Audio-Eingabegeräte gefunden."
 
-#: main.py:3142
+#: main.py:3145
 msgid "Select audio input device:"
 msgstr "Audio-Eingabegerät auswählen:"
 
-#: main.py:3144
+#: main.py:3147
 msgid ""
 "Showing devices with 44.1 kHz+ sample rate.\n"
 "Bluetooth headsets are excluded (sample rate too low)."
@@ -2131,25 +2131,25 @@ msgstr ""
 "Es werden Geräte mit mindestens 44,1 kHz Abtastrate angezeigt.\n"
 "Bluetooth-Headsets sind ausgeschlossen (Abtastrate zu niedrig)."
 
-#: main.py:3149 main.py:3152 tuner_tab.py:1282 tuner_tab.py:1285
+#: main.py:3152 main.py:3155 tuner_tab.py:1282 tuner_tab.py:1285
 msgid "System Default"
 msgstr "System-Standard"
 
-#: main.py:3194
+#: main.py:3197
 #, python-brace-format
 msgid "Audio input set to: {dev_name}"
 msgstr "Audio-Eingang eingestellt auf: {dev_name}"
 
-#: main.py:3198 main.py:3293 main.py:3434 ui_dialogs/gcode_settings.py:200
+#: main.py:3201 main.py:3296 main.py:3437 ui_dialogs/gcode_settings.py:200
 #: ui_dialogs/sizing.py:74
 msgid "Apply"
 msgstr "Anwenden"
 
-#: main.py:3206
+#: main.py:3209
 msgid "Capture Threshold"
 msgstr "Aufnahme-Schwellwert"
 
-#: main.py:3215
+#: main.py:3218
 msgid ""
 "Set the minimum signal level to trigger capture.\n"
 "Raise the threshold if chair noises or breathing\n"
@@ -2159,19 +2159,19 @@ msgstr ""
 "Erhöhen Sie den Schwellwert, falls Stuhlgeräusche oder\n"
 "Atmen Fehlaufnahmen auslösen."
 
-#: main.py:3224
+#: main.py:3227
 msgid "Current level:"
 msgstr "Aktueller Pegel:"
 
-#: main.py:3239
+#: main.py:3242
 msgid "Threshold:"
 msgstr "Schwellwert:"
 
-#: main.py:3303 main.py:3312 main.py:3426 main.py:3429
+#: main.py:3306 main.py:3315 main.py:3429 main.py:3432
 msgid "Feature Set"
 msgstr "Funktionsumfang"
 
-#: main.py:3314
+#: main.py:3317
 msgid ""
 "Choose which tabs to show.\n"
 "The Pad Maker is always on."
@@ -2179,23 +2179,23 @@ msgstr ""
 "Wählen Sie aus, welche Reiter angezeigt werden.\n"
 "Der Polster-Maker ist immer aktiv."
 
-#: main.py:3319
+#: main.py:3322
 msgid "Language"
 msgstr "Sprache"
 
-#: main.py:3336
+#: main.py:3339
 msgid " (restart to apply)"
 msgstr " (Neustart erforderlich)"
 
-#: main.py:3340
+#: main.py:3343
 msgid "Tool Tips"
 msgstr "Tooltipps"
 
-#: main.py:3344
+#: main.py:3347
 msgid "Show tool tips when hovering over settings"
 msgstr "Tooltipps anzeigen, wenn Sie mit der Maus über Einstellungen fahren"
 
-#: main.py:3347
+#: main.py:3350
 msgid ""
 "\n"
 "Tabs"
@@ -2203,7 +2203,7 @@ msgstr ""
 "\n"
 "Reiter"
 
-#: main.py:3384
+#: main.py:3387
 msgid ""
 "\n"
 "Experimental / In Progress"
@@ -2211,19 +2211,19 @@ msgstr ""
 "\n"
 "Experimentell / In Arbeit"
 
-#: main.py:3388
+#: main.py:3391
 msgid "Direct machine control (GRBL)"
 msgstr "Direkte Maschinensteuerung (GRBL)"
 
-#: main.py:3427
+#: main.py:3430
 msgid "Restart the app for the language change to take effect."
 msgstr "Starten Sie die App neu, damit die Sprachänderung wirksam wird."
 
-#: main.py:3430
+#: main.py:3433
 msgid "Changes will take effect next time you open the app."
 msgstr "Änderungen werden beim nächsten Start der App wirksam."
 
-#: main.py:3517
+#: main.py:3520
 #, python-brace-format
 msgid ""
 "Some saved files are damaged and could not be read:\n"
@@ -2235,7 +2235,7 @@ msgstr ""
 "\n"
 "{files}"
 
-#: main.py:3520
+#: main.py:3523
 msgid ""
 "A copy of each was kept, ending in .corrupt.bak. Help > Open Log File "
 "shows the folder."
@@ -2243,15 +2243,15 @@ msgstr ""
 "Von jeder wurde eine Kopie behalten, die auf .corrupt.bak endet. Hilfe > "
 "Protokolldatei öffnen zeigt den Ordner."
 
-#: main.py:3522
+#: main.py:3525
 msgid "Damaged File"
 msgstr "Beschädigte Datei"
 
-#: main.py:3541
+#: main.py:3544
 msgid "Log File"
 msgstr "Protokolldatei"
 
-#: main.py:3541
+#: main.py:3544
 #, python-brace-format
 msgid ""
 "No log file found.\n"
@@ -2260,11 +2260,11 @@ msgstr ""
 "Keine Protokolldatei gefunden.\n"
 "Erwartet unter: {log_path}"
 
-#: main.py:3573
+#: main.py:3576
 msgid "SD Card"
 msgstr "SD-Karte"
 
-#: main.py:3574
+#: main.py:3577
 #, python-brace-format
 msgid ""
 "The Falcon needs its SD card empty except for the one G-code file it will"
@@ -2281,11 +2281,11 @@ msgstr ""
 "\n"
 "Möchten Sie fortfahren?"
 
-#: main.py:4053
+#: main.py:4056
 msgid "Unexpected Error"
 msgstr "Unerwarteter Fehler"
 
-#: main.py:4054
+#: main.py:4057
 #, python-brace-format
 msgid ""
 "{exc_type}: {exc_value}\n"
@@ -2910,7 +2910,7 @@ msgstr ""
 msgid "Saved {path}"
 msgstr "Gespeichert: {path}"
 
-#: toner_tab.py:2426 ui_dialogs/gcode_settings.py:603 ui_dialogs/sizing.py:1170
+#: toner_tab.py:2426 ui_dialogs/gcode_settings.py:603 ui_dialogs/sizing.py:1169
 msgid "Load"
 msgstr "Laden"
 
@@ -2935,7 +2935,7 @@ msgid "Mutate..."
 msgstr "Variieren..."
 
 #: toner_tab.py:2437 toner_tab.py:2628 ui_dialogs/gcode_settings.py:609
-#: ui_dialogs/sizing.py:1186
+#: ui_dialogs/sizing.py:1185
 msgid "Rename"
 msgstr "Umbenennen"
 
@@ -2943,9 +2943,9 @@ msgstr "Umbenennen"
 msgid "Edit Notes..."
 msgstr "Anmerkungen bearbeiten..."
 
-#: toner_tab.py:2439 ui_dialogs/gcode_settings.py:612 ui_dialogs/sizing.py:420
-#: ui_dialogs/sizing.py:623 ui_dialogs/sizing.py:726 ui_dialogs/sizing.py:893
-#: ui_dialogs/sizing.py:1188
+#: toner_tab.py:2439 ui_dialogs/gcode_settings.py:612 ui_dialogs/sizing.py:419
+#: ui_dialogs/sizing.py:622 ui_dialogs/sizing.py:725 ui_dialogs/sizing.py:892
+#: ui_dialogs/sizing.py:1187
 msgid "Delete"
 msgstr "Löschen"
 
@@ -2981,9 +2981,9 @@ msgstr "{n} ausgewählt"
 
 #: toner_tab.py:2590 ui_dialogs/gcode_settings.py:835
 #: ui_dialogs/gcode_settings.py:840 ui_dialogs/gcode_settings.py:850
-#: ui_dialogs/gcode_settings.py:857 ui_dialogs/sizing.py:2085
-#: ui_dialogs/sizing.py:2088 ui_dialogs/sizing.py:2100
-#: ui_dialogs/sizing.py:2106
+#: ui_dialogs/gcode_settings.py:857 ui_dialogs/sizing.py:2084
+#: ui_dialogs/sizing.py:2087 ui_dialogs/sizing.py:2099
+#: ui_dialogs/sizing.py:2105
 msgid "Rename Preset"
 msgstr "Voreinstellung umbenennen"
 
@@ -4037,7 +4037,7 @@ msgstr "Nichts ausgewählt"
 msgid "Select at least one preset to export."
 msgstr "Wählen Sie mindestens eine Voreinstellung zum Exportieren aus."
 
-#: toner_tab.py:7083 ui_dialogs/presets_io.py:230 ui_dialogs/sizing.py:2155
+#: toner_tab.py:7083 ui_dialogs/presets_io.py:230 ui_dialogs/sizing.py:2154
 msgid "Export Successful"
 msgstr "Export erfolgreich"
 
@@ -4050,7 +4050,7 @@ msgstr ""
 "{count} Voreinstellungen exportiert nach:\n"
 "{path}"
 
-#: toner_tab.py:7086 ui_dialogs/presets_io.py:233 ui_dialogs/sizing.py:2159
+#: toner_tab.py:7086 ui_dialogs/presets_io.py:233 ui_dialogs/sizing.py:2158
 msgid "Export Error"
 msgstr "Exportfehler"
 
@@ -4067,7 +4067,7 @@ msgstr ""
 msgid "Import Tone Presets"
 msgstr "Klang-Voreinstellungen importieren"
 
-#: toner_tab.py:7110 ui_dialogs/sizing.py:2173
+#: toner_tab.py:7110 ui_dialogs/sizing.py:2172
 #, python-brace-format
 msgid ""
 "Could not read file:\n"
@@ -4194,7 +4194,7 @@ msgid "Height:"
 msgstr "Höhe:"
 
 #: tooling_tab.py:256 tooling_tab.py:350 tooling_tab.py:444 tooling_tab.py:649
-#: ui_dialogs/sizing.py:1411
+#: ui_dialogs/sizing.py:1410
 msgid "in"
 msgstr "Zoll"
 
@@ -4230,7 +4230,7 @@ msgstr "Groß (40–60 mm Polster)"
 msgid "Small (7–39.5mm pads)"
 msgstr "Klein (7–39,5 mm Polster)"
 
-#: tooling_tab.py:331 ui_dialogs/sizing.py:996
+#: tooling_tab.py:331 ui_dialogs/sizing.py:995
 msgid "Both"
 msgstr "Beide"
 
@@ -5909,7 +5909,7 @@ msgstr ""
 "Abstand zur Außenkante des Rings in Millimetern (nur bei der Option 'Von "
 "außen' verwendet)."
 
-#: ui_dialogs/gcode_settings.py:598 ui_dialogs/sizing.py:1167
+#: ui_dialogs/gcode_settings.py:598 ui_dialogs/sizing.py:1166
 msgid "Preset:"
 msgstr "Voreinstellung:"
 
@@ -5953,17 +5953,17 @@ msgstr ""
 "gemacht werden). Mindestens eine Voreinstellung muss erhalten bleiben."
 
 #: ui_dialogs/gcode_settings.py:772 ui_dialogs/gcode_settings.py:777
-#: ui_dialogs/sizing.py:2039 ui_dialogs/sizing.py:2042
+#: ui_dialogs/sizing.py:2038 ui_dialogs/sizing.py:2041
 msgid "Load Preset"
 msgstr "Voreinstellung laden"
 
 #: ui_dialogs/gcode_settings.py:773 ui_dialogs/gcode_settings.py:836
-#: ui_dialogs/gcode_settings.py:874 ui_dialogs/sizing.py:2039
-#: ui_dialogs/sizing.py:2085 ui_dialogs/sizing.py:2120
+#: ui_dialogs/gcode_settings.py:874 ui_dialogs/sizing.py:2038
+#: ui_dialogs/sizing.py:2084 ui_dialogs/sizing.py:2119
 msgid "Pick a preset from the dropdown first."
 msgstr "Wählen Sie zuerst eine Voreinstellung aus der Dropdown-Liste."
 
-#: ui_dialogs/gcode_settings.py:778 ui_dialogs/sizing.py:2042
+#: ui_dialogs/gcode_settings.py:778 ui_dialogs/sizing.py:2041
 #, python-brace-format
 msgid "Preset '{name}' not found."
 msgstr "Voreinstellung '{name}' nicht gefunden."
@@ -5972,11 +5972,11 @@ msgstr "Voreinstellung '{name}' nicht gefunden."
 msgid "the current values"
 msgstr "die aktuellen Werte"
 
-#: ui_dialogs/gcode_settings.py:784 ui_dialogs/sizing.py:2048
+#: ui_dialogs/gcode_settings.py:784 ui_dialogs/sizing.py:2047
 msgid "Discard unsaved changes?"
 msgstr "Ungespeicherte Änderungen verwerfen?"
 
-#: ui_dialogs/gcode_settings.py:785 ui_dialogs/sizing.py:2049
+#: ui_dialogs/gcode_settings.py:785 ui_dialogs/sizing.py:2048
 #, python-brace-format
 msgid ""
 "You have unsaved edits to {label}.\n"
@@ -5997,9 +5997,9 @@ msgstr "{label}-Voreinstellung speichern"
 msgid "Save the current {label} fields as a preset."
 msgstr "Speichert die aktuellen {label}-Felder als Voreinstellung."
 
-#: ui_dialogs/gcode_settings.py:811 ui_dialogs/sizing.py:1172
-#: ui_dialogs/sizing.py:2784 ui_dialogs/sizing.py:2798
-#: ui_dialogs/sizing.py:2802
+#: ui_dialogs/gcode_settings.py:811 ui_dialogs/sizing.py:1171
+#: ui_dialogs/sizing.py:2783 ui_dialogs/sizing.py:2797
+#: ui_dialogs/sizing.py:2801
 msgid "Save Preset"
 msgstr "Voreinstellung speichern"
 
@@ -6012,17 +6012,17 @@ msgstr ""
 "Ein oder mehrere {label}-Felder haben einen ungültigen Wert. Korrigieren "
 "Sie ihn, bevor Sie als Voreinstellung speichern."
 
-#: ui_dialogs/gcode_settings.py:841 ui_dialogs/sizing.py:2089
+#: ui_dialogs/gcode_settings.py:841 ui_dialogs/sizing.py:2088
 #, python-brace-format
 msgid "New name for '{old}':"
 msgstr "Neuer Name für '{old}':"
 
-#: ui_dialogs/gcode_settings.py:851 ui_dialogs/sizing.py:2100
-#: ui_dialogs/sizing.py:2798
+#: ui_dialogs/gcode_settings.py:851 ui_dialogs/sizing.py:2099
+#: ui_dialogs/sizing.py:2797
 msgid "Preset name cannot be empty."
 msgstr "Der Voreinstellungs-Name darf nicht leer sein."
 
-#: ui_dialogs/gcode_settings.py:858 ui_dialogs/sizing.py:2107
+#: ui_dialogs/gcode_settings.py:858 ui_dialogs/sizing.py:2106
 #, python-brace-format
 msgid "A preset named '{new}' already exists."
 msgstr "Eine Voreinstellung namens '{new}' existiert bereits."
@@ -6036,13 +6036,13 @@ msgstr ""
 "Mindestens eine {label}-Voreinstellung muss erhalten bleiben. Speichern "
 "Sie eine andere Voreinstellung, bevor Sie diese löschen."
 
-#: ui_dialogs/gcode_settings.py:886 ui_dialogs/sizing.py:2130
+#: ui_dialogs/gcode_settings.py:886 ui_dialogs/sizing.py:2129
 #, python-brace-format
 msgid "Delete preset '{name}'?"
 msgstr "Voreinstellung '{name}' löschen?"
 
 #: ui_dialogs/gcode_settings.py:937 ui_dialogs/gcode_settings.py:946
-#: ui_dialogs/sizing.py:1715
+#: ui_dialogs/sizing.py:1714
 msgid "Unsaved changes"
 msgstr "Ungespeicherte Änderungen"
 
@@ -6143,7 +6143,7 @@ msgstr "Keine Treffer"
 msgid "{n} of {total}"
 msgstr "{n} von {total}"
 
-#: ui_dialogs/guide.py:517 ui_dialogs/sizing.py:2543
+#: ui_dialogs/guide.py:517 ui_dialogs/sizing.py:2542
 #, python-brace-format
 msgid ""
 "{label}\n"
@@ -6336,13 +6336,13 @@ msgstr ""
 
 #: ui_dialogs/guide.py:759
 msgid ""
-"Sizes and sheet are in the unit set in Sizing Rules (in, mm or cm). Files"
-" are always in mm."
+"Pad sizes and files are always in mm; the sheet uses the unit set in "
+"Sizing Rules."
 msgstr ""
-"Größen und Platte sind in der Einheit aus den Größenregeln (Zoll, mm oder"
-" cm). Dateien sind immer in mm."
+"Polstergrößen und Dateien sind immer in mm; die Platte nutzt die Einheit "
+"aus den Größenregeln."
 
-#: ui_dialogs/guide.py:762 ui_dialogs/sizing.py:56 ui_dialogs/sizing.py:349
+#: ui_dialogs/guide.py:762 ui_dialogs/sizing.py:56 ui_dialogs/sizing.py:348
 msgid "Sizing Rules"
 msgstr "Größenregeln"
 
@@ -6527,7 +6527,7 @@ msgstr ""
 msgid "Files are named _scrap1, _scrap2 and so on."
 msgstr "Dateien werden _scrap1, _scrap2 usw. benannt."
 
-#: ui_dialogs/guide.py:812 ui_dialogs/sizing.py:918
+#: ui_dialogs/guide.py:812 ui_dialogs/sizing.py:917
 msgid "Labeled Zones"
 msgstr "Beschriftete Zonen"
 
@@ -6566,7 +6566,7 @@ msgstr ""
 msgid "Zones are off in Scrap Mode."
 msgstr "Im Verschnitt-Modus sind Zonen aus."
 
-#: ui_dialogs/guide.py:823 ui_dialogs/sizing.py:956
+#: ui_dialogs/guide.py:823 ui_dialogs/sizing.py:955
 msgid "Leather Locator Marks"
 msgstr "Positionsmarken auf Leder"
 
@@ -6600,12 +6600,12 @@ msgstr ""
 "eine eigene Leistung in LightBurn. G-Code graviert sie mit den "
 "Gravureinstellungen für Leder."
 
-#: ui_dialogs/guide.py:832 ui_dialogs/sizing.py:2851
+#: ui_dialogs/guide.py:832 ui_dialogs/sizing.py:2850
 #, python-brace-format
 msgid "{material} locator marks"
 msgstr "{material}: Positionsmarken"
 
-#: ui_dialogs/guide.py:834 ui_dialogs/sizing.py:1021
+#: ui_dialogs/guide.py:834 ui_dialogs/sizing.py:1020
 msgid "Adhesive Rings (beta)"
 msgstr "Kleberinge (Beta)"
 
@@ -9814,11 +9814,11 @@ msgstr "Keine lokalen Sätze gefunden."
 msgid "Export Selected"
 msgstr "Auswahl exportieren"
 
-#: ui_dialogs/presets_io.py:195 ui_dialogs/sizing.py:1284
-#: ui_dialogs/sizing.py:1297 ui_dialogs/sizing.py:1490
-#: ui_dialogs/sizing.py:1502 ui_dialogs/sizing.py:1569
-#: ui_dialogs/sizing.py:1581 ui_dialogs/sizing.py:1651
-#: ui_dialogs/sizing.py:1663
+#: ui_dialogs/presets_io.py:195 ui_dialogs/sizing.py:1283
+#: ui_dialogs/sizing.py:1296 ui_dialogs/sizing.py:1489
+#: ui_dialogs/sizing.py:1501 ui_dialogs/sizing.py:1568
+#: ui_dialogs/sizing.py:1580 ui_dialogs/sizing.py:1650
+#: ui_dialogs/sizing.py:1662
 msgid "No Selection"
 msgstr "Keine Auswahl"
 
@@ -9844,7 +9844,7 @@ msgstr "{title} speichern unter..."
 msgid "Successfully exported {count} sets."
 msgstr "{count} Sätze erfolgreich exportiert."
 
-#: ui_dialogs/presets_io.py:233 ui_dialogs/sizing.py:2159
+#: ui_dialogs/presets_io.py:233 ui_dialogs/sizing.py:2158
 #, python-brace-format
 msgid ""
 "Could not export presets:\n"
@@ -9867,7 +9867,7 @@ msgstr "{preset_type_name}s zum Importieren auswählen:"
 msgid "No presets found in file."
 msgstr "Keine Voreinstellungen in der Datei gefunden."
 
-#: ui_dialogs/presets_io.py:330 ui_dialogs/sizing.py:2208
+#: ui_dialogs/presets_io.py:330 ui_dialogs/sizing.py:2207
 msgid "Import Successful"
 msgstr "Import erfolgreich"
 
@@ -10090,7 +10090,7 @@ msgstr "Erweitert"
 msgid "Hidden corner."
 msgstr "Versteckte Ecke."
 
-#: ui_dialogs/sizing.py:99 ui_dialogs/sizing.py:1797
+#: ui_dialogs/sizing.py:99 ui_dialogs/sizing.py:1796
 msgid "Revert to Program Defaults"
 msgstr "Auf Programmstandardwerte zurücksetzen"
 
@@ -10103,7 +10103,7 @@ msgstr ""
 "zurück (mit Vorsicht verwenden – Ihre aktuellen Einstellungen hier werden"
 " gelöscht)."
 
-#: ui_dialogs/sizing.py:270 ui_dialogs/sizing.py:1352
+#: ui_dialogs/sizing.py:270 ui_dialogs/sizing.py:1351
 msgid "continue"
 msgstr "fortfahren"
 
@@ -10141,34 +10141,34 @@ msgstr ""
 msgid "Sheet Units"
 msgstr "Platteneinheiten"
 
-#: ui_dialogs/sizing.py:341
+#: ui_dialogs/sizing.py:340
 msgid "Inches (in)"
 msgstr "Zoll (in)"
 
-#: ui_dialogs/sizing.py:343
+#: ui_dialogs/sizing.py:342
 msgid "Centimeters (cm)"
 msgstr "Zentimeter (cm)"
 
-#: ui_dialogs/sizing.py:345
+#: ui_dialogs/sizing.py:344
 msgid "Millimeters (mm)"
 msgstr "Millimeter (mm)"
 
-#: ui_dialogs/sizing.py:361 ui_dialogs/sizing.py:451 ui_dialogs/sizing.py:644
-#: ui_dialogs/sizing.py:760
+#: ui_dialogs/sizing.py:360 ui_dialogs/sizing.py:450 ui_dialogs/sizing.py:643
+#: ui_dialogs/sizing.py:759
 msgid "Universal"
 msgstr "Universell"
 
-#: ui_dialogs/sizing.py:364 ui_dialogs/sizing.py:454 ui_dialogs/sizing.py:647
-#: ui_dialogs/sizing.py:763
+#: ui_dialogs/sizing.py:363 ui_dialogs/sizing.py:453 ui_dialogs/sizing.py:646
+#: ui_dialogs/sizing.py:762
 msgid "Per Size Range"
 msgstr "Pro Größenbereich"
 
-#: ui_dialogs/sizing.py:383 ui_dialogs/sizing.py:540 ui_dialogs/sizing.py:681
-#: ui_dialogs/sizing.py:837
+#: ui_dialogs/sizing.py:382 ui_dialogs/sizing.py:539 ui_dialogs/sizing.py:680
+#: ui_dialogs/sizing.py:836
 msgid "Range:"
 msgstr "Bereich:"
 
-#: ui_dialogs/sizing.py:388
+#: ui_dialogs/sizing.py:387
 msgid ""
 "Pick a defined size range to edit, or use Add Range below to create a new"
 " one."
@@ -10176,57 +10176,57 @@ msgstr ""
 "Wählen Sie einen definierten Größenbereich zum Bearbeiten oder verwenden "
 "Sie unten 'Bereich hinzufügen', um einen neuen anzulegen."
 
-#: ui_dialogs/sizing.py:391 ui_dialogs/sizing.py:549 ui_dialogs/sizing.py:689
-#: ui_dialogs/sizing.py:845
+#: ui_dialogs/sizing.py:390 ui_dialogs/sizing.py:548 ui_dialogs/sizing.py:688
+#: ui_dialogs/sizing.py:844
 msgid "Min Size (mm):"
 msgstr "Mindestgröße (mm):"
 
-#: ui_dialogs/sizing.py:395 ui_dialogs/sizing.py:555 ui_dialogs/sizing.py:693
-#: ui_dialogs/sizing.py:849
+#: ui_dialogs/sizing.py:394 ui_dialogs/sizing.py:554 ui_dialogs/sizing.py:692
+#: ui_dialogs/sizing.py:848
 msgid "Max Size (mm):"
 msgstr "Maximalgröße (mm):"
 
-#: ui_dialogs/sizing.py:400
+#: ui_dialogs/sizing.py:399
 msgid "Lower bound (inclusive) of this size range, in millimeters."
 msgstr "Untergrenze (inklusive) dieses Größenbereichs in Millimetern."
 
-#: ui_dialogs/sizing.py:404
+#: ui_dialogs/sizing.py:403
 msgid "Upper bound (inclusive) of this size range, in millimeters."
 msgstr "Obergrenze (inklusive) dieses Größenbereichs in Millimetern."
 
-#: ui_dialogs/sizing.py:416 ui_dialogs/sizing.py:619 ui_dialogs/sizing.py:722
-#: ui_dialogs/sizing.py:889
+#: ui_dialogs/sizing.py:415 ui_dialogs/sizing.py:618 ui_dialogs/sizing.py:721
+#: ui_dialogs/sizing.py:888
 msgid "Add Range"
 msgstr "Bereich hinzufügen"
 
-#: ui_dialogs/sizing.py:418 ui_dialogs/sizing.py:621 ui_dialogs/sizing.py:724
-#: ui_dialogs/sizing.py:891
+#: ui_dialogs/sizing.py:417 ui_dialogs/sizing.py:620 ui_dialogs/sizing.py:723
+#: ui_dialogs/sizing.py:890
 msgid "Update"
 msgstr "Aktualisieren"
 
-#: ui_dialogs/sizing.py:422
+#: ui_dialogs/sizing.py:421
 msgid "Add a new size range using the values entered above."
 msgstr "Fügt einen neuen Größenbereich mit den oben eingegebenen Werten hinzu."
 
-#: ui_dialogs/sizing.py:423 ui_dialogs/sizing.py:626 ui_dialogs/sizing.py:729
-#: ui_dialogs/sizing.py:896
+#: ui_dialogs/sizing.py:422 ui_dialogs/sizing.py:625 ui_dialogs/sizing.py:728
+#: ui_dialogs/sizing.py:895
 msgid "Save the values above into the currently selected range."
 msgstr "Speichert die oben eingegebenen Werte im aktuell ausgewählten Bereich."
 
-#: ui_dialogs/sizing.py:424 ui_dialogs/sizing.py:627 ui_dialogs/sizing.py:730
-#: ui_dialogs/sizing.py:897
+#: ui_dialogs/sizing.py:423 ui_dialogs/sizing.py:626 ui_dialogs/sizing.py:729
+#: ui_dialogs/sizing.py:896
 msgid "Delete the currently selected range."
 msgstr "Löscht den aktuell ausgewählten Bereich."
 
-#: ui_dialogs/sizing.py:429
+#: ui_dialogs/sizing.py:428
 msgid "Darts"
 msgstr "Zacken"
 
-#: ui_dialogs/sizing.py:433
+#: ui_dialogs/sizing.py:432
 msgid "Enable Darts"
 msgstr "Zacken aktivieren"
 
-#: ui_dialogs/sizing.py:438
+#: ui_dialogs/sizing.py:437
 msgid ""
 "When on, leather discs below the threshold size get a dart cutout so the "
 "leather can fold around the felt without bunching."
@@ -10235,11 +10235,11 @@ msgstr ""
 "Zackenausschnitt, damit sich das Leder ohne Falten um den Filz legen "
 "kann."
 
-#: ui_dialogs/sizing.py:463
+#: ui_dialogs/sizing.py:462
 msgid "Use Darts below (mm):"
 msgstr "Zacken verwenden unter (mm):"
 
-#: ui_dialogs/sizing.py:468
+#: ui_dialogs/sizing.py:467
 msgid ""
 "Pad sizes at or below this value get a darted cut. Larger pads are cut as"
 " a plain wrap with no darts."
@@ -10248,11 +10248,11 @@ msgstr ""
 "geschnitten. Größere Polster werden als glatte Umhüllung ohne Zacken "
 "geschnitten."
 
-#: ui_dialogs/sizing.py:473
+#: ui_dialogs/sizing.py:472
 msgid "Dart Safe Overwrap (Valley) (mm):"
 msgstr "Zackensicherheitsüberlappung (Tal) (mm):"
 
-#: ui_dialogs/sizing.py:478
+#: ui_dialogs/sizing.py:477
 msgid ""
 "How far each dart valley overlaps the felt edge. Larger values leave more"
 " material in the valleys (safer wrap, more bunching). 0.5 mm is a typical"
@@ -10262,11 +10262,11 @@ msgstr ""
 "mehr Material in den Tälern (sichere Umhüllung, mehr Faltenbildung). 0,5 "
 "mm ist ein typischer Standardwert."
 
-#: ui_dialogs/sizing.py:484
+#: ui_dialogs/sizing.py:483
 msgid "Dart Wrap Bonus (Adds to Tip) (mm):"
 msgstr "Zackenüberhang (an Spitze hinzufügen) (mm):"
 
-#: ui_dialogs/sizing.py:489
+#: ui_dialogs/sizing.py:488
 msgid ""
 "Extra material added to each dart tip. Larger values produce longer, "
 "pointier tips with more leather to wrap with."
@@ -10274,11 +10274,11 @@ msgstr ""
 "Zusätzliches Material an jeder Zackenspitze. Größere Werte ergeben "
 "längere, spitzere Spitzen mit mehr Leder zum Umhüllen."
 
-#: ui_dialogs/sizing.py:494
+#: ui_dialogs/sizing.py:493
 msgid "Dart Frequency Multiplier (1.0=Default):"
 msgstr "Zackenfrequenz-Multiplikator (1,0=Standard):"
 
-#: ui_dialogs/sizing.py:499
+#: ui_dialogs/sizing.py:498
 msgid ""
 "Scales the number of dart points. 1.0 = default count; >1.0 = more, finer"
 " points; <1.0 = fewer, chunkier points."
@@ -10286,23 +10286,23 @@ msgstr ""
 "Skaliert die Anzahl der Zackenspitzen. 1,0 = Standardanzahl; >1,0 = mehr,"
 " feinere Spitzen; <1,0 = weniger, gröbere Spitzen."
 
-#: ui_dialogs/sizing.py:513 ui_dialogs/sizing.py:592
+#: ui_dialogs/sizing.py:512 ui_dialogs/sizing.py:591
 msgid "Shape:"
 msgstr "Form:"
 
-#: ui_dialogs/sizing.py:515 ui_dialogs/sizing.py:594
+#: ui_dialogs/sizing.py:514 ui_dialogs/sizing.py:593
 msgid "Triangle"
 msgstr "Dreieck"
 
-#: ui_dialogs/sizing.py:521 ui_dialogs/sizing.py:600
+#: ui_dialogs/sizing.py:520 ui_dialogs/sizing.py:599
 msgid "Square"
 msgstr "Rechteck"
 
-#: ui_dialogs/sizing.py:526 ui_dialogs/sizing.py:610
+#: ui_dialogs/sizing.py:525 ui_dialogs/sizing.py:609
 msgid "Show Label on Dart Pads"
 msgstr "Beschriftung auf Zacken-Polstern anzeigen"
 
-#: ui_dialogs/sizing.py:530
+#: ui_dialogs/sizing.py:529
 msgid ""
 "Engrave the size number on darted leather pads. Helpful for sorting them "
 "out after cutting."
@@ -10310,7 +10310,7 @@ msgstr ""
 "Graviert die Größenzahl auf gezackte Leder-Polster. Hilfreich, um sie "
 "nach dem Schneiden zu sortieren."
 
-#: ui_dialogs/sizing.py:545
+#: ui_dialogs/sizing.py:544
 msgid ""
 "Pick a defined dart size range to edit, or use Add Range to define a new "
 "one."
@@ -10318,19 +10318,19 @@ msgstr ""
 "Wählen Sie einen definierten Zacken-Größenbereich zum Bearbeiten oder "
 "legen Sie mit 'Bereich hinzufügen' einen neuen an."
 
-#: ui_dialogs/sizing.py:553
+#: ui_dialogs/sizing.py:552
 msgid "Lower bound (inclusive) of this dart size range."
 msgstr "Untergrenze (inklusive) dieses Zacken-Größenbereichs."
 
-#: ui_dialogs/sizing.py:559
+#: ui_dialogs/sizing.py:558
 msgid "Upper bound (inclusive) of this dart size range."
 msgstr "Obergrenze (inklusive) dieses Zacken-Größenbereichs."
 
-#: ui_dialogs/sizing.py:561
+#: ui_dialogs/sizing.py:560
 msgid "Overwrap (Valley) (mm):"
 msgstr "Überlappung (Tal) (mm):"
 
-#: ui_dialogs/sizing.py:566
+#: ui_dialogs/sizing.py:565
 msgid ""
 "Overlap at the dart valleys for this range. Larger values leave more "
 "material in the valleys."
@@ -10338,19 +10338,19 @@ msgstr ""
 "Überlappung an den Zackentälern für diesen Bereich. Größere Werte lassen "
 "mehr Material in den Tälern."
 
-#: ui_dialogs/sizing.py:571
+#: ui_dialogs/sizing.py:570
 msgid "Wrap Bonus (Tip) (mm):"
 msgstr "Überhang (Spitze) (mm):"
 
-#: ui_dialogs/sizing.py:576
+#: ui_dialogs/sizing.py:575
 msgid "Extra material added to each dart tip for this range."
 msgstr "Zusätzliches Material an jeder Zackenspitze für diesen Bereich."
 
-#: ui_dialogs/sizing.py:580
+#: ui_dialogs/sizing.py:579
 msgid "Frequency Multiplier:"
 msgstr "Frequenz-Multiplikator:"
 
-#: ui_dialogs/sizing.py:585
+#: ui_dialogs/sizing.py:584
 msgid ""
 "Number of points multiplier for this range. 1.0 = default; >1.0 = more, "
 "finer points; <1.0 = fewer, chunkier points."
@@ -10358,7 +10358,7 @@ msgstr ""
 "Multiplikator für die Anzahl der Spitzen in diesem Bereich. 1,0 = "
 "Standard; >1,0 = mehr, feinere Spitzen; <1,0 = weniger, gröbere Spitzen."
 
-#: ui_dialogs/sizing.py:603
+#: ui_dialogs/sizing.py:602
 msgid ""
 "Dart wave shape for this range. Triangle = sharp linear ramps; Sine "
 "(slider centered) = smooth curves; Square = flats with steep transitions."
@@ -10367,36 +10367,36 @@ msgstr ""
 "Rampen; Sinus (Schieberegler in der Mitte) = sanfte Kurven; Rechteck = "
 "Plateaus mit steilen Übergängen."
 
-#: ui_dialogs/sizing.py:614
+#: ui_dialogs/sizing.py:613
 msgid "Engrave the size number on darted leather pads in this range."
 msgstr "Graviert die Größenzahl auf gezackte Leder-Polster in diesem Bereich."
 
-#: ui_dialogs/sizing.py:625
+#: ui_dialogs/sizing.py:624
 msgid "Add a new dart range using the values entered above."
 msgstr "Fügt einen neuen Zackenbereich mit den oben eingegebenen Werten hinzu."
 
-#: ui_dialogs/sizing.py:633
+#: ui_dialogs/sizing.py:632
 msgid "Engraving Settings (Standard Pads)"
 msgstr "Gravur-Einstellungen (Standardpolster)"
 
-#: ui_dialogs/sizing.py:654 ui_dialogs/sizing.py:700
+#: ui_dialogs/sizing.py:653 ui_dialogs/sizing.py:699
 msgid "Show Size Label"
 msgstr "Größenbeschriftung anzeigen"
 
-#: ui_dialogs/sizing.py:657
+#: ui_dialogs/sizing.py:656
 msgid "Engrave the pad-size number on each disc for identification."
 msgstr "Graviert die Polstergröße zur Identifizierung auf jede Scheibe."
 
-#: ui_dialogs/sizing.py:659 ui_dialogs/sizing.py:705
+#: ui_dialogs/sizing.py:658 ui_dialogs/sizing.py:704
 msgid "Font Sizes (mm)"
 msgstr "Schriftgrößen (mm)"
 
-#: ui_dialogs/sizing.py:670
+#: ui_dialogs/sizing.py:669
 #, python-brace-format
 msgid "Engraving font size in millimeters for {material} discs."
 msgstr "Gravur-Schriftgröße in Millimetern für {material}-Scheiben."
 
-#: ui_dialogs/sizing.py:686
+#: ui_dialogs/sizing.py:685
 msgid ""
 "Pick an engraving-settings range to edit, or use Add Range to define a "
 "new one."
@@ -10404,38 +10404,38 @@ msgstr ""
 "Wählen Sie einen Bereich der Gravur-Einstellungen zum Bearbeiten oder "
 "legen Sie mit 'Bereich hinzufügen' einen neuen an."
 
-#: ui_dialogs/sizing.py:697 ui_dialogs/sizing.py:853
+#: ui_dialogs/sizing.py:696 ui_dialogs/sizing.py:852
 msgid "Lower bound (inclusive) of this size range."
 msgstr "Untergrenze (inklusive) dieses Größenbereichs."
 
-#: ui_dialogs/sizing.py:698 ui_dialogs/sizing.py:854
+#: ui_dialogs/sizing.py:697 ui_dialogs/sizing.py:853
 msgid "Upper bound (inclusive) of this size range."
 msgstr "Obergrenze (inklusive) dieses Größenbereichs."
 
-#: ui_dialogs/sizing.py:703
+#: ui_dialogs/sizing.py:702
 msgid "Engrave the size number on pads in this size range."
 msgstr "Graviert die Größenzahl auf Polster in diesem Größenbereich."
 
-#: ui_dialogs/sizing.py:715
+#: ui_dialogs/sizing.py:714
 #, python-brace-format
 msgid "Engraving font size for {material} pads in this range."
 msgstr "Gravur-Schriftgröße für {material}-Polster in diesem Bereich."
 
-#: ui_dialogs/sizing.py:728
+#: ui_dialogs/sizing.py:727
 msgid "Add a new engraving-settings range using the values above."
 msgstr ""
 "Fügt einen neuen Bereich der Gravur-Einstellungen mit den obigen Werten "
 "hinzu."
 
-#: ui_dialogs/sizing.py:735
+#: ui_dialogs/sizing.py:734
 msgid "Engraving Placement"
 msgstr "Gravur-Platzierung"
 
-#: ui_dialogs/sizing.py:741
+#: ui_dialogs/sizing.py:740
 msgid "Darted leather: measure \"out\" from the dart valley"
 msgstr "Leder mit Zacken: „out“ vom Zackental aus messen"
 
-#: ui_dialogs/sizing.py:745
+#: ui_dialogs/sizing.py:744
 msgid ""
 "On darted leather pads the dart valley sits inside the cut edge, and "
 "deeper on bigger pads. With this on, the darted leather \"out\" value is "
@@ -10450,27 +10450,27 @@ msgstr ""
 "jeder Größe knapp innerhalb der Zacken hält. Aus: Messung von der "
 "Schnittkante bis zur Mitte der Zahl wie bisher."
 
-#: ui_dialogs/sizing.py:775
+#: ui_dialogs/sizing.py:774
 msgid "Darted leather"
 msgstr "Leder mit Zacken"
 
-#: ui_dialogs/sizing.py:778 ui_dialogs/sizing.py:2233
+#: ui_dialogs/sizing.py:777 ui_dialogs/sizing.py:2232
 msgid "Exact size"
 msgstr "Exakte Größe"
 
-#: ui_dialogs/sizing.py:809 ui_dialogs/sizing.py:867
+#: ui_dialogs/sizing.py:808 ui_dialogs/sizing.py:866
 msgid "out"
 msgstr "außen"
 
-#: ui_dialogs/sizing.py:811 ui_dialogs/sizing.py:869
+#: ui_dialogs/sizing.py:810 ui_dialogs/sizing.py:868
 msgid "mid"
 msgstr "Mitte"
 
-#: ui_dialogs/sizing.py:815 ui_dialogs/sizing.py:871
+#: ui_dialogs/sizing.py:814 ui_dialogs/sizing.py:870
 msgid "int"
 msgstr "int"
 
-#: ui_dialogs/sizing.py:826
+#: ui_dialogs/sizing.py:825
 msgid ""
 "Distance in millimeters from the chosen reference (out or int; mid does "
 "not use it)."
@@ -10478,7 +10478,7 @@ msgstr ""
 "Abstand in Millimetern von der gewählten Referenz (out oder int; mid "
 "verwendet ihn nicht)."
 
-#: ui_dialogs/sizing.py:842
+#: ui_dialogs/sizing.py:841
 msgid ""
 "Pick an engraving-placement range to edit, or use Add Range to define a "
 "new one."
@@ -10486,7 +10486,7 @@ msgstr ""
 "Wählen Sie einen Bereich der Gravur-Platzierung zum Bearbeiten oder legen"
 " Sie mit 'Bereich hinzufügen' einen neuen an."
 
-#: ui_dialogs/sizing.py:882
+#: ui_dialogs/sizing.py:881
 msgid ""
 "Distance from the chosen reference, in millimeters (out or int; mid does "
 "not use it)."
@@ -10494,13 +10494,13 @@ msgstr ""
 "Abstand von der gewählten Referenz in Millimetern (out oder int; mid "
 "verwendet ihn nicht)."
 
-#: ui_dialogs/sizing.py:895
+#: ui_dialogs/sizing.py:894
 msgid "Add a new engraving-placement range using the values above."
 msgstr ""
 "Fügt einen neuen Bereich der Gravur-Platzierung mit den obigen Werten "
 "hinzu."
 
-#: ui_dialogs/sizing.py:913
+#: ui_dialogs/sizing.py:912
 msgid ""
 "Settings most people never touch: labeled zones, leather locator marks, "
 "adhesive rings and SVG export compatibility."
@@ -10508,11 +10508,11 @@ msgstr ""
 "Einstellungen, die kaum jemand anfasst: beschriftete Zonen, "
 "Positionsmarken auf Leder, Kleberinge und SVG-Export-Kompatibilität."
 
-#: ui_dialogs/sizing.py:922
+#: ui_dialogs/sizing.py:921
 msgid "Group same-size pads into labeled zones"
 msgstr "Polster gleicher Größe in beschriftete Zonen gruppieren"
 
-#: ui_dialogs/sizing.py:927
+#: ui_dialogs/sizing.py:926
 msgid ""
 "Cut small pads in bordered blocks, one per size, with the size engraved "
 "beside them. Small discs look alike and their own number is often too "
@@ -10523,15 +10523,15 @@ msgstr ""
 "eigene Zahl ist oft zu klein zum Lesen, deshalb steht die Beschriftung "
 "auf der Platte statt auf dem Teil."
 
-#: ui_dialogs/sizing.py:934 ui_dialogs/sizing.py:972
+#: ui_dialogs/sizing.py:933 ui_dialogs/sizing.py:971
 msgid "Applies to pad sizes"
 msgstr "Gilt für Polstergrößen"
 
-#: ui_dialogs/sizing.py:938 ui_dialogs/sizing.py:976
+#: ui_dialogs/sizing.py:937 ui_dialogs/sizing.py:975
 msgid "to"
 msgstr "bis"
 
-#: ui_dialogs/sizing.py:944
+#: ui_dialogs/sizing.py:943
 msgid ""
 "Only pads in this range are grouped into zones. Larger pads nest normally"
 " at full density."
@@ -10539,15 +10539,15 @@ msgstr ""
 "Nur Polster in diesem Bereich werden in Zonen gruppiert. Größere werden "
 "normal mit voller Dichte geschachtelt."
 
-#: ui_dialogs/sizing.py:950
+#: ui_dialogs/sizing.py:949
 msgid "Zones use a grid, so they may increase material wastage."
 msgstr "Zonen nutzen ein Raster und können daher den Materialverschnitt erhöhen."
 
-#: ui_dialogs/sizing.py:960
+#: ui_dialogs/sizing.py:959
 msgid "Engrave felt locator marks on leather pads"
 msgstr "Filz-Positionsmarken auf Lederpolster gravieren"
 
-#: ui_dialogs/sizing.py:965
+#: ui_dialogs/sizing.py:964
 msgid ""
 "Marks on the leather showing where the felt goes, for centering it on "
 "pads that have no center hole. They land on the side facing up on the "
@@ -10558,7 +10558,7 @@ msgstr ""
 " Seite; schneiden Sie das Leder daher mit der Fleischseite (rauen Seite) "
 "nach oben, wenn Sie sie verwenden."
 
-#: ui_dialogs/sizing.py:981
+#: ui_dialogs/sizing.py:980
 msgid ""
 "Only leather pads in this range get marks. The default covers the sizes "
 "that get no center hole under the default sizing rules."
@@ -10566,15 +10566,15 @@ msgstr ""
 "Nur Lederpolster in diesem Bereich erhalten Marken. Die Vorgabe deckt die"
 " Größen ab, die nach den Standard-Größenregeln kein Mittelloch bekommen."
 
-#: ui_dialogs/sizing.py:988
+#: ui_dialogs/sizing.py:987
 msgid "Style:"
 msgstr "Stil:"
 
-#: ui_dialogs/sizing.py:991
+#: ui_dialogs/sizing.py:990
 msgid "Four lines"
 msgstr "Vier Linien"
 
-#: ui_dialogs/sizing.py:992
+#: ui_dialogs/sizing.py:991
 msgid ""
 "Four lines from near the edge in to where the felt edge should be. "
 "Centered when the gaps look equal all round."
@@ -10582,27 +10582,27 @@ msgstr ""
 "Vier Linien vom Rand nach innen bis dorthin, wo der Filzrand liegen soll."
 " Zentriert, wenn die Abstände ringsum gleich aussehen."
 
-#: ui_dialogs/sizing.py:994
+#: ui_dialogs/sizing.py:993
 msgid "Circle"
 msgstr "Kreis"
 
-#: ui_dialogs/sizing.py:995
+#: ui_dialogs/sizing.py:994
 msgid "A circle the size of the felt disc."
 msgstr "Ein Kreis in der Größe der Filzscheibe."
 
-#: ui_dialogs/sizing.py:997
+#: ui_dialogs/sizing.py:996
 msgid "The circle and the four lines together."
 msgstr "Kreis und vier Linien zusammen."
 
-#: ui_dialogs/sizing.py:1003
+#: ui_dialogs/sizing.py:1002
 msgid "Dashed"
 msgstr "Gestrichelt"
 
-#: ui_dialogs/sizing.py:1007
+#: ui_dialogs/sizing.py:1006
 msgid "Draw the marks as short dashes instead of solid lines."
 msgstr "Die Marken als kurze Striche statt durchgezogener Linien zeichnen."
 
-#: ui_dialogs/sizing.py:1010
+#: ui_dialogs/sizing.py:1009
 msgid ""
 "SVG output gives the marks their own layer (Options > Layer Colors). "
 "G-code engraves them at the leather engraving settings, so use SVG if "
@@ -10612,11 +10612,11 @@ msgstr ""
 "Ebenenfarben). G-Code graviert sie mit den Gravureinstellungen für Leder;"
 " verwenden Sie also SVG, wenn sie eine eigene Leistung brauchen."
 
-#: ui_dialogs/sizing.py:1026
+#: ui_dialogs/sizing.py:1025
 msgid "Add adhesive rings as a material"
 msgstr "Kleberinge als Material hinzufügen"
 
-#: ui_dialogs/sizing.py:1031
+#: ui_dialogs/sizing.py:1030
 msgid ""
 "Rings of double-sided tape, one per pad, for sticking a silicone wrap to "
 "the back of the card. Adds an Adhesive rings material to the Pad Maker, "
@@ -10627,11 +10627,11 @@ msgstr ""
 "Polster-Maker das Material „Kleberinge“ hinzu, mit eigener Ebenenfarbe "
 "und eigenen G-Code-Einstellungen. Beta."
 
-#: ui_dialogs/sizing.py:1043
+#: ui_dialogs/sizing.py:1042
 msgid "Wrap clearance:"
 msgstr "Abstand zur Umhüllung:"
 
-#: ui_dialogs/sizing.py:1062
+#: ui_dialogs/sizing.py:1061
 msgid ""
 "How far the ring's inner edge reaches past the edge of the wrap. Positive"
 " leaves extra ring showing. Negative keeps the ring's edge hidden under "
@@ -10641,7 +10641,7 @@ msgstr ""
 "hinausreicht. Positiv lässt zusätzlichen Ring sichtbar. Negativ hält die "
 "Ringkante unter der Umhüllung verborgen."
 
-#: ui_dialogs/sizing.py:1068
+#: ui_dialogs/sizing.py:1067
 msgid ""
 "The outer edge matches the card disc. Each ring's size is cut in its "
 "hole, or just under the ring when the hole is too small to read it."
@@ -10650,15 +10650,15 @@ msgstr ""
 "in sein Loch geschnitten oder direkt unter den Ring, wenn das Loch zu "
 "klein ist, um sie lesen zu können."
 
-#: ui_dialogs/sizing.py:1075
+#: ui_dialogs/sizing.py:1074
 msgid "Export Settings"
 msgstr "Export-Einstellungen"
 
-#: ui_dialogs/sizing.py:1078
+#: ui_dialogs/sizing.py:1077
 msgid "Enable Inkscape/Compatibility Mode (unitless SVG)"
 msgstr "Inkscape-/Kompatibilitätsmodus aktivieren (SVG ohne Einheiten)"
 
-#: ui_dialogs/sizing.py:1082
+#: ui_dialogs/sizing.py:1081
 msgid ""
 "Write SVGs without explicit unit attributes. Turn on if Inkscape (or "
 "other software) misinterprets the file scale. LightBurn does not need "
@@ -10668,15 +10668,15 @@ msgstr ""
 "diese Option, wenn Inkscape (oder andere Software) den Dateimaßstab "
 "falsch interpretiert. LightBurn benötigt dies nicht."
 
-#: ui_dialogs/sizing.py:1119
+#: ui_dialogs/sizing.py:1118
 msgid "Lesser-used settings"
 msgstr "Selten genutzte Einstellungen"
 
-#: ui_dialogs/sizing.py:1162
+#: ui_dialogs/sizing.py:1161
 msgid "Sizing Rules Preset"
 msgstr "Größenregeln-Voreinstellung"
 
-#: ui_dialogs/sizing.py:1175
+#: ui_dialogs/sizing.py:1174
 msgid ""
 "Saved snapshots of every value in this dialog. Pick one and click Load to"
 " fill the form below."
@@ -10684,7 +10684,7 @@ msgstr ""
 "Gespeicherte Momentaufnahmen aller Werte in diesem Dialog. Wählen Sie "
 "eine aus und klicken Sie auf 'Laden', um das Formular unten zu füllen."
 
-#: ui_dialogs/sizing.py:1178
+#: ui_dialogs/sizing.py:1177
 msgid ""
 "Fill the form below from the selected preset. Click Apply at the bottom "
 "to commit it to the app."
@@ -10692,7 +10692,7 @@ msgstr ""
 "Füllt das Formular unten aus der ausgewählten Voreinstellung. Klicken Sie"
 " unten auf 'Anwenden', um die Werte in die App zu übernehmen."
 
-#: ui_dialogs/sizing.py:1181
+#: ui_dialogs/sizing.py:1180
 msgid ""
 "Save the current form as a preset — overwrite an existing one or create a"
 " new one (you'll be asked)."
@@ -10700,19 +10700,19 @@ msgstr ""
 "Speichert das aktuelle Formular als Voreinstellung – Sie können eine "
 "vorhandene überschreiben oder eine neue anlegen (Sie werden gefragt)."
 
-#: ui_dialogs/sizing.py:1190
+#: ui_dialogs/sizing.py:1189
 msgid "Import..."
 msgstr "Importieren..."
 
-#: ui_dialogs/sizing.py:1192
+#: ui_dialogs/sizing.py:1191
 msgid "Export..."
 msgstr "Exportieren..."
 
-#: ui_dialogs/sizing.py:1195
+#: ui_dialogs/sizing.py:1194
 msgid "Rename the selected preset."
 msgstr "Die ausgewählte Voreinstellung umbenennen."
 
-#: ui_dialogs/sizing.py:1197
+#: ui_dialogs/sizing.py:1196
 msgid ""
 "Remove the selected preset (cannot be undone). At least one preset must "
 "remain."
@@ -10720,31 +10720,31 @@ msgstr ""
 "Entfernt die ausgewählte Voreinstellung (kann nicht rückgängig gemacht "
 "werden). Mindestens eine Voreinstellung muss erhalten bleiben."
 
-#: ui_dialogs/sizing.py:1200
+#: ui_dialogs/sizing.py:1199
 msgid "Add presets from a JSON file shared by another tech."
 msgstr "Voreinstellungen aus einer JSON-Datei eines anderen Technikers hinzufügen."
 
-#: ui_dialogs/sizing.py:1202
+#: ui_dialogs/sizing.py:1201
 msgid "Save the entire preset library to a JSON file you can share."
 msgstr ""
 "Speichert die gesamte Voreinstellungs-Bibliothek in einer JSON-Datei, die"
 " Sie weitergeben können."
 
-#: ui_dialogs/sizing.py:1284 ui_dialogs/sizing.py:1490
-#: ui_dialogs/sizing.py:1569 ui_dialogs/sizing.py:1651
+#: ui_dialogs/sizing.py:1283 ui_dialogs/sizing.py:1489
+#: ui_dialogs/sizing.py:1568 ui_dialogs/sizing.py:1650
 msgid "Select a range to update."
 msgstr "Wählen Sie einen zu aktualisierenden Bereich."
 
-#: ui_dialogs/sizing.py:1297 ui_dialogs/sizing.py:1502
-#: ui_dialogs/sizing.py:1581 ui_dialogs/sizing.py:1663
+#: ui_dialogs/sizing.py:1296 ui_dialogs/sizing.py:1501
+#: ui_dialogs/sizing.py:1580 ui_dialogs/sizing.py:1662
 msgid "Select a range to delete."
 msgstr "Wählen Sie einen zu löschenden Bereich."
 
-#: ui_dialogs/sizing.py:1337
+#: ui_dialogs/sizing.py:1336
 msgid "Range not updated"
 msgstr "Bereich nicht aktualisiert"
 
-#: ui_dialogs/sizing.py:1338
+#: ui_dialogs/sizing.py:1337
 #, python-brace-format
 msgid ""
 "You changed the range {range} without pressing Update.\n"
@@ -10756,19 +10756,19 @@ msgstr ""
 "\n"
 "Die geänderten Werte übernehmen?"
 
-#: ui_dialogs/sizing.py:1355
+#: ui_dialogs/sizing.py:1354
 msgid "Invalid Range"
 msgstr "Ungültiger Bereich"
 
-#: ui_dialogs/sizing.py:1355
+#: ui_dialogs/sizing.py:1354
 msgid "Min size must be less than max size."
 msgstr "Die Mindestgröße muss kleiner als die Maximalgröße sein."
 
-#: ui_dialogs/sizing.py:1363
+#: ui_dialogs/sizing.py:1362
 msgid "Felt Diameter Reduction (mm):"
 msgstr "Filzdurchmesser-Reduktion (mm):"
 
-#: ui_dialogs/sizing.py:1368
+#: ui_dialogs/sizing.py:1367
 msgid ""
 "How much smaller the felt disc is than the pad-cup size you enter. 0.75 "
 "mm means the felt disc is cut 0.75 mm under the stated diameter."
@@ -10777,11 +10777,11 @@ msgstr ""
 "ausfällt. 0,75 mm bedeutet, dass die Filzscheibe 0,75 mm unter dem "
 "angegebenen Durchmesser geschnitten wird."
 
-#: ui_dialogs/sizing.py:1374
+#: ui_dialogs/sizing.py:1373
 msgid "Card Additional Reduction (mm):"
 msgstr "Zusätzliche Karton-Reduktion (mm):"
 
-#: ui_dialogs/sizing.py:1379
+#: ui_dialogs/sizing.py:1378
 msgid ""
 "Extra reduction applied on top of the felt offset for the cardboard "
 "backing disc — keeps the card just under the felt."
@@ -10789,11 +10789,11 @@ msgstr ""
 "Zusätzliche Reduktion, die für die Karton-Rückseitenscheibe oben auf den "
 "Filz-Offset aufgeschlagen wird – hält den Karton knapp unter dem Filz."
 
-#: ui_dialogs/sizing.py:1384
+#: ui_dialogs/sizing.py:1383
 msgid "Leather Wrap Multiplier (1.00=default):"
 msgstr "Leder-Umhüllungs-Multiplikator (1,00=Standard):"
 
-#: ui_dialogs/sizing.py:1389
+#: ui_dialogs/sizing.py:1388
 msgid ""
 "Controls how much extra leather is added to wrap around the felt. 1.00 = "
 "standard wrap; raise to add more wrap, lower to take some away."
@@ -10802,11 +10802,11 @@ msgstr ""
 "hinzugefügt wird. 1,00 = Standardumhüllung; erhöhen für mehr Umhüllung, "
 "verringern für weniger."
 
-#: ui_dialogs/sizing.py:1395
+#: ui_dialogs/sizing.py:1394
 msgid "Min. Pad Size for Hole (mm):"
 msgstr "Min. Polstergröße für Mittelloch (mm):"
 
-#: ui_dialogs/sizing.py:1400
+#: ui_dialogs/sizing.py:1399
 msgid ""
 "Pads smaller than this size skip the center mounting hole automatically —"
 " they're too small for it to be useful."
@@ -10814,11 +10814,11 @@ msgstr ""
 "Polster, die kleiner als diese Größe sind, erhalten automatisch kein "
 "Mittelloch zur Befestigung – sie sind dafür zu klein."
 
-#: ui_dialogs/sizing.py:1407
+#: ui_dialogs/sizing.py:1406
 msgid "Felt Thickness:"
 msgstr "Filzdicke:"
 
-#: ui_dialogs/sizing.py:1416
+#: ui_dialogs/sizing.py:1415
 msgid ""
 "Thickness of the felt you're using. Feeds into the leather-wrap "
 "calculation so the wrap accounts for the felt's side wall."
@@ -10826,15 +10826,15 @@ msgstr ""
 "Dicke des verwendeten Filzes. Fließt in die Berechnung der Leder-"
 "Umhüllung ein, damit diese die Seitenwand des Filzes berücksichtigt."
 
-#: ui_dialogs/sizing.py:1681
+#: ui_dialogs/sizing.py:1680
 msgid "apply"
 msgstr "die Einstellungen anwenden"
 
-#: ui_dialogs/sizing.py:1688
+#: ui_dialogs/sizing.py:1687
 msgid "Save changes as a preset?"
 msgstr "Änderungen als Voreinstellung speichern?"
 
-#: ui_dialogs/sizing.py:1689
+#: ui_dialogs/sizing.py:1688
 msgid ""
 "You have edits that aren't captured in any preset.\n"
 "\n"
@@ -10850,7 +10850,7 @@ msgstr ""
 "Ja   – öffnet den Dialog 'Voreinstellung speichern'.\n"
 "Nein – zurück zum Größenregeln-Dialog, ohne anzuwenden."
 
-#: ui_dialogs/sizing.py:1716
+#: ui_dialogs/sizing.py:1715
 msgid ""
 "You have edits that aren't captured in any preset.\n"
 "\n"
@@ -10864,7 +10864,7 @@ msgstr ""
 "Nein      – Änderungen verwerfen und schließen.\n"
 "Abbrechen – weiter bearbeiten."
 
-#: ui_dialogs/sizing.py:1798
+#: ui_dialogs/sizing.py:1797
 msgid ""
 "Reset every value in this dialog to the program's original defaults? Your"
 " saved presets are not touched."
@@ -10872,11 +10872,11 @@ msgstr ""
 "Alle Werte in diesem Dialog auf die ursprünglichen Programmstandardwerte "
 "zurücksetzen? Ihre gespeicherten Voreinstellungen bleiben unberührt."
 
-#: ui_dialogs/sizing.py:2061
+#: ui_dialogs/sizing.py:2060
 msgid "save it as a preset"
 msgstr "es als Voreinstellung speichern"
 
-#: ui_dialogs/sizing.py:2125
+#: ui_dialogs/sizing.py:2124
 msgid ""
 "At least one sizing preset must remain. Save another preset before "
 "deleting this one."
@@ -10884,44 +10884,44 @@ msgstr ""
 "Mindestens eine Größen-Voreinstellung muss erhalten bleiben. Speichern "
 "Sie eine andere Voreinstellung, bevor Sie diese löschen."
 
-#: ui_dialogs/sizing.py:2140
+#: ui_dialogs/sizing.py:2139
 msgid "Export Presets"
 msgstr "Voreinstellungen exportieren"
 
-#: ui_dialogs/sizing.py:2140
+#: ui_dialogs/sizing.py:2139
 msgid "There are no sizing presets to export."
 msgstr "Es gibt keine Größen-Voreinstellungen zum Exportieren."
 
-#: ui_dialogs/sizing.py:2144
+#: ui_dialogs/sizing.py:2143
 msgid "Export Sizing Presets"
 msgstr "Größen-Voreinstellungen exportieren"
 
-#: ui_dialogs/sizing.py:2156
+#: ui_dialogs/sizing.py:2155
 #, python-brace-format
 msgid "Exported {count} preset(s)."
 msgstr "{count} Voreinstellung(en) exportiert."
 
-#: ui_dialogs/sizing.py:2164
+#: ui_dialogs/sizing.py:2163
 msgid "Import Sizing Presets"
 msgstr "Größen-Voreinstellungen importieren"
 
-#: ui_dialogs/sizing.py:2176
+#: ui_dialogs/sizing.py:2175
 msgid "File does not contain any sizing presets."
 msgstr "Die Datei enthält keine Größen-Voreinstellungen."
 
-#: ui_dialogs/sizing.py:2200
+#: ui_dialogs/sizing.py:2199
 msgid "No valid sizing presets found in that file."
 msgstr "Keine gültigen Größen-Voreinstellungen in dieser Datei gefunden."
 
-#: ui_dialogs/sizing.py:2244
+#: ui_dialogs/sizing.py:2243
 msgid "Pad Preview"
 msgstr "Polster-Vorschau"
 
-#: ui_dialogs/sizing.py:2285
+#: ui_dialogs/sizing.py:2284
 msgid "Preview pad size:"
 msgstr "Vorschau-Polstergröße:"
 
-#: ui_dialogs/sizing.py:2291
+#: ui_dialogs/sizing.py:2290
 msgid ""
 "Diameter (in mm) of the pad to render. The preview applies the parent "
 "dialog's sizing rules to this size."
@@ -10929,23 +10929,23 @@ msgstr ""
 "Durchmesser (in mm) des darzustellenden Polsters. Die Vorschau wendet die"
 " Größenregeln des übergeordneten Dialogs auf diese Größe an."
 
-#: ui_dialogs/sizing.py:2300
+#: ui_dialogs/sizing.py:2299
 msgid "Materials:"
 msgstr "Materialien:"
 
-#: ui_dialogs/sizing.py:2315
+#: ui_dialogs/sizing.py:2314
 msgid "Layout:"
 msgstr "Layout:"
 
-#: ui_dialogs/sizing.py:2317
+#: ui_dialogs/sizing.py:2316
 msgid "Layered (concentric)"
 msgstr "Geschichtet (konzentrisch)"
 
-#: ui_dialogs/sizing.py:2323
+#: ui_dialogs/sizing.py:2322
 msgid "Side by side"
 msgstr "Nebeneinander"
 
-#: ui_dialogs/sizing.py:2330
+#: ui_dialogs/sizing.py:2329
 msgid ""
 "Stack each material on the same center, like the layers of a finished "
 "pad. Smaller materials draw on top."
@@ -10953,7 +10953,7 @@ msgstr ""
 "Stapelt jedes Material auf demselben Mittelpunkt, wie die Schichten eines"
 " fertigen Polsters. Kleinere Materialien werden oben gezeichnet."
 
-#: ui_dialogs/sizing.py:2335
+#: ui_dialogs/sizing.py:2334
 msgid ""
 "Lay the discs out in a row at consistent scale, so you can compare "
 "diameters at a glance."
@@ -10961,36 +10961,36 @@ msgstr ""
 "Legt die Scheiben in einer Reihe mit gleichem Maßstab aus, sodass Sie die"
 " Durchmesser auf einen Blick vergleichen können."
 
-#: ui_dialogs/sizing.py:2688
+#: ui_dialogs/sizing.py:2687
 msgid "Save Sizing Preset"
 msgstr "Größen-Voreinstellung speichern"
 
-#: ui_dialogs/sizing.py:2713
+#: ui_dialogs/sizing.py:2712
 msgid "Save the current sizing-rules form as a preset."
 msgstr "Speichert das aktuelle Größenregeln-Formular als Voreinstellung."
 
-#: ui_dialogs/sizing.py:2721
+#: ui_dialogs/sizing.py:2720
 msgid "Overwrite existing:"
 msgstr "Vorhandene überschreiben:"
 
-#: ui_dialogs/sizing.py:2740
+#: ui_dialogs/sizing.py:2739
 msgid "Save as new preset:"
 msgstr "Als neue Voreinstellung speichern:"
 
-#: ui_dialogs/sizing.py:2784
+#: ui_dialogs/sizing.py:2783
 msgid "Pick a preset to overwrite."
 msgstr "Wählen Sie eine zu überschreibende Voreinstellung."
 
-#: ui_dialogs/sizing.py:2787
+#: ui_dialogs/sizing.py:2786
 msgid "Overwrite Preset"
 msgstr "Voreinstellung überschreiben"
 
-#: ui_dialogs/sizing.py:2788
+#: ui_dialogs/sizing.py:2787
 #, python-brace-format
 msgid "Overwrite '{target}' with the current values?"
 msgstr "'{target}' mit den aktuellen Werten überschreiben?"
 
-#: ui_dialogs/sizing.py:2803
+#: ui_dialogs/sizing.py:2802
 #, python-brace-format
 msgid ""
 "A preset named '{name}' already exists.\n"
@@ -10999,35 +10999,35 @@ msgstr ""
 "Eine Voreinstellung namens '{name}' existiert bereits.\n"
 "Verwenden Sie 'Überschreiben' oder wählen Sie einen anderen Namen."
 
-#: ui_dialogs/sizing.py:2817
+#: ui_dialogs/sizing.py:2816
 msgid "Layer Color Mapping"
 msgstr "Ebenenfarben-Zuordnung"
 
-#: ui_dialogs/sizing.py:2848
+#: ui_dialogs/sizing.py:2847
 #, python-brace-format
 msgid "{material} outline"
 msgstr "{material}: Umriss"
 
-#: ui_dialogs/sizing.py:2849
+#: ui_dialogs/sizing.py:2848
 #, python-brace-format
 msgid "{material} center hole"
 msgstr "{material}: Mittelloch"
 
-#: ui_dialogs/sizing.py:2850
+#: ui_dialogs/sizing.py:2849
 #, python-brace-format
 msgid "{material} engraving"
 msgstr "{material}: Gravur"
 
-#: ui_dialogs/sizing.py:2852
+#: ui_dialogs/sizing.py:2851
 #, python-brace-format
 msgid "{material} cut"
 msgstr "{material}: Schnitt"
 
-#: ui_dialogs/sizing.py:2871
+#: ui_dialogs/sizing.py:2870
 msgid "LightBurn layer color for this step's lines in the SVG output."
 msgstr "LightBurn-Ebenenfarbe für die Linien dieses Schritts in der SVG-Ausgabe."
 
-#: ui_dialogs/sizing.py:2873
+#: ui_dialogs/sizing.py:2872
 msgid ""
 "LightBurn layer color used for the adhesive rings in the SVG output: the "
 "cuts and the size number share it."
@@ -11035,11 +11035,11 @@ msgstr ""
 "LightBurn-Ebenenfarbe für die Kleberinge in der SVG-Ausgabe: Schnitte und"
 " Größenzahl teilen sie sich."
 
-#: ui_dialogs/sizing.py:2883
+#: ui_dialogs/sizing.py:2882
 msgid "Apply the color choices and close."
 msgstr "Farbauswahl anwenden und schließen."
 
-#: ui_dialogs/sizing.py:2884
+#: ui_dialogs/sizing.py:2883
 msgid "Close without changing layer colors."
 msgstr "Schließen, ohne Ebenenfarben zu ändern."
 
@@ -11793,4 +11793,14 @@ msgstr "Schließen, ohne Ebenenfarben zu ändern."
 #~ "LightBurn fragt nach der halben "
 #~ "Schnittfuge; dieser Dialog erwartet die "
 #~ "voll gemessene Breite."
+
+#~ msgid ""
+#~ "Sizes and sheet are in the unit"
+#~ " set in Sizing Rules (in, mm or"
+#~ " cm). Files are always in mm."
+#~ msgstr ""
+#~ "Größen und Platte sind in der "
+#~ "Einheit aus den Größenregeln (Zoll, mm"
+#~ " oder cm). Dateien sind immer in "
+#~ "mm."
 

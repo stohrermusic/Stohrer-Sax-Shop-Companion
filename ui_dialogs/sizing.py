@@ -335,9 +335,8 @@ class OptionsWindow:
 
         unit_frame = tk.LabelFrame(main_frame, text=_("Sheet Units"), bg=DIALOG_BG, padx=5, pady=5)
         unit_frame.pack(fill="x", pady=5)
-        unit_tip = ("Units used for pad-size and sheet-dimension entries "
-                    "throughout the app. Internal calculations and output "
-                    "files always use millimeters regardless of this setting.")
+        unit_tip = ("Units for the sheet's width and height. Pad sizes and "
+                    "output files are always in millimeters.")
         unit_in = tk.Radiobutton(unit_frame, text=_("Inches (in)"), variable=self.unit_var, value="in", bg=DIALOG_BG)
         unit_in.pack(side="left", padx=5)
         unit_cm = tk.Radiobutton(unit_frame, text=_("Centimeters (cm)"), variable=self.unit_var, value="cm", bg=DIALOG_BG)
