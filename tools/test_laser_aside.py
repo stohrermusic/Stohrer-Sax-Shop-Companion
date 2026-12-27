@@ -24,6 +24,7 @@ import tempfile
 import threading
 import time
 import traceback
+import types
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
@@ -46,6 +47,12 @@ import falcon_sender as fs  # noqa: E402
 import machine_control as mc  # noqa: E402
 import main as main_mod  # noqa: E402
 import ui_dialogs  # noqa: E402
+
+if not fs.HAS_PYSERIAL:
+    # The Intel Mac build has no pyserial (and hides the machine). Nothing here opens a
+    # port, so a stand-in for the module's exception is all the sender needs.
+    fs.serial = types.SimpleNamespace(SerialException=OSError)
+    fs.HAS_PYSERIAL = True
 
 results = []
 
