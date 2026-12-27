@@ -7,6 +7,7 @@ Provides die insert and die holder generation for laser-cutting acrylic tooling.
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 import logging
+import math
 import os
 import sys
 import tempfile
@@ -14,6 +15,7 @@ import webbrowser
 from collections import Counter
 
 from svg_engine import (
+    get_disc_diameter,
     _nest_discs, try_nest_partial, can_all_pads_fit,
     generate_die_svg, generate_die_svg_from_placed,
     generate_holder_svg, generate_kerf_test_svg, check_holder_sheet,
@@ -30,8 +32,8 @@ from gcode_engine import (
     generate_feeds_speeds_test_gcode,
     generate_tonehole_crescent_gcode, generate_die_organizer_gcode, NoCutSettingsError,
 )
-from config import engraving_is_set, TOOLING_GCODE_MATERIALS
-from ui_dialogs import GcodeSettingsWindow, SpeedPowerTestPreview, add_tooltip, gcode_file_note
+from config import engraving_is_set, file_name_part, unusable_laser_operations, TOOLING_GCODE_MATERIALS
+from ui_dialogs import GcodeSettingsWindow, SpeedPowerTestPreview, add_tooltip, gcode_file_note, laser_values_message, xtool_file_note
 
 IS_MACOS = sys.platform == 'darwin'
 
@@ -932,11 +934,33 @@ class ToolingTabMixin:
         self.die_size_entry.delete("1.0", tk.END)
         self.die_size_entry.insert("1.0", range_text)
 
-    def _parse_die_sizes(self):
-        """Parse die size input text into a sorted list of float sizes."""
+    def _die_sizes_to_make(self):
+        """The Die Inserts list as sizes, or None once what is wrong with it has been shown: nothing
+        in it, a size no ring can have, or an entry that cannot be read (left out only on a yes)."""
+        rejected = []
+        sizes = self._parse_die_sizes(rejected)
+        impossible = [s for s in sizes if not 0 < s < get_disc_diameter(s, 'die_ring', self.settings)]
+        if impossible:
+            messagebox.showerror(_("Error"), _("A die insert cannot be made for {size} mm.").format(size=f"{impossible[0]:g}"))
+            return None
+        if not sizes:
+            messagebox.showerror(_("Error"), _("No valid die sizes entered."))
+            return None
+        if rejected and not messagebox.askyesno(
+                _("Some sizes skipped"),
+                _("These sizes couldn't be read and won't be cut:\n\n{sizes}\n\nContinue without them?").format(
+                    sizes="\n".join(f"  • {part}" for part in rejected[:10]))):
+            return None
+        return sizes
+
+    def _parse_die_sizes(self, rejected=None):
+        """Parse die size input text into a sorted list of float sizes. What cannot be read goes
+        into `rejected`, when a list is given."""
         text = self.die_size_entry.get("1.0", tk.END).strip()
         if not text:
             return []
+        if rejected is None:
+            rejected = []
 
         try:
             step = float(self.die_step_var.get())
@@ -956,7 +980,10 @@ class ToolingTabMixin:
                 try:
                     lo = float(parts[0].strip())
                     hi = float(parts[1].strip())
+                    if not (math.isfinite(lo) and math.isfinite(hi)):
+                        raise ValueError(part)
                 except ValueError:
+                    rejected.append(part)
                     continue
                 if lo > hi:
                     lo, hi = hi, lo
@@ -966,9 +993,12 @@ class ToolingTabMixin:
                     current += step
             else:
                 try:
-                    sizes.add(float(part))
+                    size = float(part)
+                    if not math.isfinite(size):
+                        raise ValueError(part)
+                    sizes.add(size)
                 except ValueError:
-                    continue
+                    rejected.append(part)
 
         return sorted(sizes)
 
@@ -1169,9 +1199,8 @@ class ToolingTabMixin:
             return
 
         try:
-            sizes = self._parse_die_sizes()
-            if not sizes:
-                messagebox.showerror(_("Error"), _("No valid die sizes entered."))
+            sizes = self._die_sizes_to_make()
+            if sizes is None:
                 return
 
             width_mm, height_mm = self._get_die_sheet_mm()
@@ -1187,7 +1216,7 @@ class ToolingTabMixin:
                       "Try a larger sheet or fewer sizes, or use Scrap Mode.").format(n=len(sizes)))
                 return
 
-            base = self.die_filename_var.get().strip() or "my_dies"
+            base = file_name_part(self.die_filename_var.get().strip()) or "my_dies"
             save_path = filedialog.asksaveasfilename(
                 title=_("Save Die Insert SVG"),
                 defaultextension=".svg",
@@ -1204,7 +1233,8 @@ class ToolingTabMixin:
                                         count=len(placed), sheet_mm=(width_mm, height_mm))
 
             messagebox.showinfo(_("Done"),
-                _("Generated {n} die rings.\n\nSaved to: {path}").format(n=len(placed), path=save_path))
+                _("Generated {n} die rings.\n\nSaved to: {path}").format(n=len(placed), path=save_path)
+                + xtool_file_note(self.settings))
 
         except Exception as e:
             messagebox.showerror(_("Error"), _("Something went wrong:\n\n{e}").format(e=e))
@@ -1214,9 +1244,8 @@ class ToolingTabMixin:
         settings), or None once the error has been shown. Generate G-code
         and Frame & Cut both start here, so they refuse the same input in
         the same words."""
-        sizes = self._parse_die_sizes()
-        if not sizes:
-            messagebox.showerror(_("Error"), _("No valid die sizes entered."))
+        sizes = self._die_sizes_to_make()
+        if sizes is None:
             return None
 
         width_mm, height_mm = self._get_die_sheet_mm()
@@ -1245,7 +1274,7 @@ class ToolingTabMixin:
                 return
             pads, width_mm, height_mm, settings = job
 
-            base = self.die_filename_var.get().strip() or "my_dies"
+            base = file_name_part(self.die_filename_var.get().strip()) or "my_dies"
             save_path = filedialog.asksaveasfilename(
                 title=_("Save Die Insert G-code"),
                 defaultextension=".gcode",
@@ -1549,9 +1578,8 @@ class ToolingTabMixin:
 
         if not self.tooling_scrap_session['active']:
             # Starting new session
-            sizes = self._parse_die_sizes()
-            if not sizes:
-                messagebox.showerror(_("Error"), _("No valid die sizes entered."))
+            sizes = self._die_sizes_to_make()
+            if sizes is None:
                 return None
             pads = self._sizes_to_pads(sizes)
 
@@ -1602,7 +1630,7 @@ class ToolingTabMixin:
             self.tooling_scrap_session['scrap_count'] += 1
             scrap_num = self.tooling_scrap_session['scrap_count']
             save_dir = self.tooling_scrap_session['save_dir']
-            base = self.die_filename_var.get().strip() or "my_dies"
+            base = file_name_part(self.die_filename_var.get().strip()) or "my_dies"
             filename = os.path.join(save_dir, f"{base}_scrap{scrap_num}.svg")
 
             generate_die_svg_from_placed(placed, width_mm, height_mm, filename, settings)
@@ -1644,7 +1672,7 @@ class ToolingTabMixin:
             self.tooling_scrap_session['scrap_count'] += 1
             scrap_num = self.tooling_scrap_session['scrap_count']
             save_dir = self.tooling_scrap_session['save_dir']
-            base = self.die_filename_var.get().strip() or "my_dies"
+            base = file_name_part(self.die_filename_var.get().strip()) or "my_dies"
             filename = os.path.join(save_dir, f"{base}_scrap{scrap_num}.gcode")
 
             generate_die_gcode_from_placed(placed, width_mm, height_mm, filename, settings)
@@ -1908,9 +1936,9 @@ class ToolingTabMixin:
             _("2.  Pop out the 3 discs (10mm, 20mm, 30mm)"),
             _("3.  For each circle, measure the hole ID\n"
               "     and disc OD with calipers"),
-            _("4.  Kerf = hole ID \u2212 disc OD"),
+            _("4.  Kerf = (hole ID \u2212 disc OD) \u00f7 2"),
             _("5.  Average the 3 results for best accuracy"),
-            _("6.  Enter the full kerf value in:\n     {settings_path}").format(settings_path=settings_path),
+            _("6.  Enter that number in:\n     {settings_path}").format(settings_path=settings_path),
         ]
         for step in steps:
             tk.Label(dlg, text=step, bg=theme_bg, font=("Helvetica", 10),
@@ -1927,6 +1955,8 @@ class ToolingTabMixin:
             dlg.destroy()
 
         tk.Button(dlg, text=_("OK"), command=on_ok, width=10).pack(pady=(5, 15))
+        dlg.update_idletasks()      # some languages need more room than 420 x 310
+        dlg.geometry(f"{max(420, dlg.winfo_reqwidth())}x{max(310, dlg.winfo_reqheight())}")
 
     def _on_generate_kerf_svg(self):
         """Generate SVG kerf test pattern."""
@@ -1979,6 +2009,9 @@ class ToolingTabMixin:
                 cut_power = float(self.kerf_power_var.get())
             except (ValueError, TypeError):
                 messagebox.showerror(_("Invalid Input"), _("Speed and power must be valid numbers."))
+                return None
+            if unusable_laser_operations({"cut_speed": cut_speed, "cut_power": cut_power}):
+                messagebox.showerror(_("Invalid Input"), laser_values_message(mat_key, "cut"))
                 return None
             eng_mode = "line"
             eng_speed = 1000
@@ -2459,7 +2492,7 @@ class ToolingTabMixin:
                     self._engraving_not_set_notice(None, 'ids')):
                 return None
 
-            base = self.fs_filename_var.get().strip() or "speed_power_test"
+            base = file_name_part(self.fs_filename_var.get().strip()) or "speed_power_test"
             mat_name = self.fs_material_var.get().lower()
             legend_path = filedialog.asksaveasfilename(
                 title=_("Save Speed & Power Test Legend"),
@@ -2508,7 +2541,7 @@ class ToolingTabMixin:
                 if preview.result != "save":
                     return
 
-            base = self.fs_filename_var.get().strip() or "speed_power_test"
+            base = file_name_part(self.fs_filename_var.get().strip()) or "speed_power_test"
             # Named from what the dropdown shows, so the file name a
             # translated app suggests stays what it was.
             mat_name = self.fs_material_var.get().lower()
@@ -2556,7 +2589,7 @@ class ToolingTabMixin:
         try:
             variant = self.holder_variant_var.get()
             layer_count = int(self.holder_layer_count_var.get())
-            base = self.holder_filename_var.get().strip() or "die_holder"
+            base = file_name_part(self.holder_filename_var.get().strip()) or "die_holder"
 
             sheet_w, sheet_h = self._get_holder_sheet_mm()
             if sheet_w is None:
@@ -2594,7 +2627,8 @@ class ToolingTabMixin:
                              "small": _("Small (7\u201339.5mm)"),
                              "both": _("Both (Small + Large)")}[variant]
             messagebox.showinfo(_("Done"),
-                _("Generated {layer_count}-layer {variant_label} die holder.\n\nSaved to: {path}").format(layer_count=layer_count, variant_label=variant_label, path=save_path))
+                _("Generated {layer_count}-layer {variant_label} die holder.\n\nSaved to: {path}").format(layer_count=layer_count, variant_label=variant_label, path=save_path)
+                + xtool_file_note(self.settings))
 
         except Exception as e:
             messagebox.showerror(_("Error"), _("Something went wrong:\n\n{e}").format(e=e))
@@ -2649,7 +2683,7 @@ class ToolingTabMixin:
             if job is None:
                 return
             variant, layer_count, sheet_w, sheet_h = job
-            base = self.holder_filename_var.get().strip() or "die_holder"
+            base = file_name_part(self.holder_filename_var.get().strip()) or "die_holder"
 
             save_path = filedialog.asksaveasfilename(
                 title=_("Save Die Holder G-code"),
@@ -2690,7 +2724,7 @@ class ToolingTabMixin:
         """Generate SVG for the die organizer (upper or lower plate)."""
         try:
             variant = self.organizer_variant_var.get()
-            base = self.organizer_filename_var.get().strip() or "die_organizer"
+            base = file_name_part(self.organizer_filename_var.get().strip()) or "die_organizer"
 
             save_path = filedialog.asksaveasfilename(
                 title=_("Save Die Organizer SVG"),
@@ -2794,7 +2828,7 @@ class ToolingTabMixin:
             if job is None:
                 return
             variant = job[0]
-            base = self.organizer_filename_var.get().strip() or "die_organizer"
+            base = file_name_part(self.organizer_filename_var.get().strip()) or "die_organizer"
             save_path = filedialog.asksaveasfilename(
                 title=_("Save Die Organizer G-code"),
                 defaultextension=".gcode",
@@ -2808,11 +2842,7 @@ class ToolingTabMixin:
 
             self.settings["last_output_dir"] = os.path.dirname(save_path)
             info = self._write_organizer_gcode(job, save_path)
-            if info is None:
-                try:
-                    os.remove(save_path)        # nothing usable was written
-                except OSError:
-                    pass
+            if info is None:        # refused before anything was written: a file already there is the user's
                 return
             self._record_tooling_export("gcode", save_path, tool='die_organizer',
                                         description=self._organizer_description(variant), material=job[1],
@@ -3056,11 +3086,7 @@ class ToolingTabMixin:
 
             self.settings["last_output_dir"] = os.path.dirname(save_path)
             info = self._write_crescent_gcode(entries, material, save_path)
-            if info is None:
-                try:
-                    os.remove(save_path)        # nothing usable was written
-                except OSError:
-                    pass
+            if info is None:        # refused before anything was written: a file already there is the user's
                 return
             self._record_tooling_export("gcode", save_path, tool='tonehole_crescent',
                                         description=self._crescent_description(entries), material=material,
@@ -3141,7 +3167,8 @@ class ToolingTabMixin:
             self._record_tooling_export(kind, save_path, tool='tonehole_crescent',
                                         description=self._crescent_description(entries), material=None,
                                         count=sum(e['qty'] for e in entries))
-            messagebox.showinfo(_("Done"), _("Saved to: {d}").format(d=save_path))
+            messagebox.showinfo(_("Done"), _("Saved to: {d}").format(d=save_path)
+                                + (xtool_file_note(self.settings) if kind == "svg" else ""))
 
         except Exception as e:
             messagebox.showerror(_("Error"), _("Something went wrong:\n\n{e}").format(e=e))

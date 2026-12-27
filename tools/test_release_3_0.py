@@ -492,7 +492,7 @@ GUARDED_SUITES = (
     "test_scrap_pending", "test_sizing_presets_workflow", "test_smoke_ui", "test_tonehole_crescent",
     "test_toner_live", "test_tooltips", "test_tuner_canvas", "test_zone_labels",
     # the laser watch's app-level checks (2026-11-09, the connection work)
-    "test_laser_watch",
+    "test_laser_watch", "test_laser_aside",
     # the Analyzer tab (2026-11-10)
     "test_analyzer_tab",
     # the camera fallback's real-window checks (2026-11-09, the follow-up round)
@@ -503,6 +503,10 @@ GUARDED_SUITES = (
     "test_tls_context",
     # the audit's faults (2026-11-10: drives the reset handler and the bed check through the real boxes)
     "test_audit_fixes",
+    # the December 2026 audit's fixes (builds the app, drives dialogs on every tab)
+    "test_audit_2026_12",
+    # xTool Compatibility Mode (the Options tick and the Done boxes)
+    "test_xtool_mode",
 )
 
 

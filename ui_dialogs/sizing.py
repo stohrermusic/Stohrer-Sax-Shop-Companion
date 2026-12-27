@@ -137,6 +137,7 @@ class OptionsWindow:
         self.dart_shape_factor_var = tk.DoubleVar(value=self.settings.get("dart_shape_factor", 0.5))
 
         # Dart range mode vars
+        self._range_as_loaded = {}       # each range editor's fields as its selected range filled them in
         self.dart_range_mode_var = tk.StringVar(value=self.settings.get("dart_range_mode", "universal"))
         self.dart_ranges = list(self.settings.get("dart_ranges", []))
         self.selected_range_index = None
@@ -250,7 +251,7 @@ class OptionsWindow:
     def _is_dirty(self):
         """True if the form has unsaved edits relative to the baseline."""
         try:
-            return self._capture_form_to_dict() != self._baseline
+            return self._capture_form_to_dict() != self._baseline or bool(self._ranges_not_updated())
         except tk.TclError:
             # A numeric field is blank or mid-edit; that's an edit.
             return True
@@ -266,13 +267,16 @@ class OptionsWindow:
             self._capture_form_to_dict()
             return True
         except tk.TclError:
-            messagebox.showerror(
-                _("Invalid value"),
-                _("One of the numeric fields is empty or not a number.\n\n"
-                  "Please fix it before you {action}.").format(action=action or _("continue")),
-                parent=self.top,
-            )
+            self._say_bad_number(action or _("continue"))
             return False
+
+    def _say_bad_number(self, action):
+        messagebox.showerror(
+            _("Invalid value"),
+            _("One of the numeric fields is empty or not a number.\n\n"
+              "Please fix it before you {action}.").format(action=action),
+            parent=self.top,
+        )
 
     def _set_baseline_to_current(self):
         """Mark the current form state as the new clean baseline."""
@@ -331,9 +335,8 @@ class OptionsWindow:
 
         unit_frame = tk.LabelFrame(main_frame, text=_("Sheet Units"), bg=DIALOG_BG, padx=5, pady=5)
         unit_frame.pack(fill="x", pady=5)
-        unit_tip = ("Units used for pad-size and sheet-dimension entries "
-                    "throughout the app. Internal calculations and output "
-                    "files always use millimeters regardless of this setting.")
+        unit_tip = ("Units for the sheet's width and height. Pad sizes and "
+                    "output files are always in millimeters.")
         unit_in = tk.Radiobutton(unit_frame, text=_("Inches (in)"), variable=self.unit_var, value="in", bg=DIALOG_BG)
         unit_in.pack(side="left", padx=5)
         unit_cm = tk.Radiobutton(unit_frame, text=_("Centimeters (cm)"), variable=self.unit_var, value="cm", bg=DIALOG_BG)
@@ -1250,6 +1253,7 @@ class OptionsWindow:
         # 0.5 = Sine, the scale's neutral default (0.0 would be Triangle)
         self.range_shape_factor_var.set(r.get("shape_factor", 0.5))
         self.range_engraving_on_var.set(r.get("engraving_on", True))
+        self._range_as_loaded["_read_range_fields"] = self._read_range_fields()
 
     def _read_range_fields(self):
         """Read current editing fields into a range dict."""
@@ -1265,9 +1269,8 @@ class OptionsWindow:
 
     def _add_range(self):
         """Add a new range from the current editing fields."""
-        r = self._read_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_range_fields)
+        if r is None:
             return
         self.dart_ranges.append(r)
         self.dart_ranges.sort(key=lambda x: x["min_size"])
@@ -1279,9 +1282,8 @@ class OptionsWindow:
         if self.selected_range_index is None or self.selected_range_index >= len(self.dart_ranges):
             messagebox.showinfo(_("No Selection"), _("Select a range to update."))
             return
-        r = self._read_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_range_fields)
+        if r is None:
             return
         self.dart_ranges[self.selected_range_index] = r
         self.dart_ranges.sort(key=lambda x: x["min_size"])
@@ -1296,6 +1298,62 @@ class OptionsWindow:
         del self.dart_ranges[self.selected_range_index]
         self.selected_range_index = None
         self._refresh_range_combo()
+
+    # Each range editor: its mode switch, the range selected in it, its list, and its load / read / update
+    _RANGE_EDITORS = (
+        ("sizing_range_mode_var", "sizing_selected_range_index", "sizing_range_combo",
+         "_load_sizing_range_fields", "_read_sizing_range_fields", "_update_sizing_range"),
+        ("dart_range_mode_var", "selected_range_index", "range_combo",
+         "_load_range_fields", "_read_range_fields", "_update_range"),
+        ("eng_settings_range_mode_var", "eng_settings_selected_range_index", "eng_settings_range_combo",
+         "_load_eng_settings_range_fields", "_read_eng_settings_range_fields", "_update_eng_settings_range"),
+        ("eng_placement_range_mode_var", "eng_placement_selected_range_index", "eng_placement_range_combo",
+         "_load_eng_placement_range_fields", "_read_eng_placement_range_fields", "_update_eng_placement_range"),
+    )
+
+    def _ranges_not_updated(self):
+        """The range editors in use whose fields were changed since the selected range was loaded
+        into them, with Update not pressed. A field that is no number counts as changed."""
+        found = []
+        for editor in self._RANGE_EDITORS:
+            mode, selected, _combo, _load, read, _update = editor
+            if getattr(self, mode).get() != "range" or getattr(self, selected) is None:
+                continue
+            try:
+                changed = getattr(self, read)() != self._range_as_loaded.get(read)
+            except tk.TclError:
+                changed = True
+            if changed:
+                found.append(editor)
+        return found
+
+    def _settle_range_edits(self):
+        """Before Apply and Save: a range changed without pressing Update is taken in or left out as
+        the user says. False to stay in the dialog. Apply dropped such an edit without a word until
+        2026-12-26, and the pads were cut to the old numbers."""
+        for _mode, selected, combo, load, _read, update in self._ranges_not_updated():
+            answer = messagebox.askyesnocancel(
+                _("Range not updated"),
+                _("You changed the range {range} without pressing Update.\n\nUse the changed values?").format(
+                    range=getattr(self, combo).get()),
+                parent=self.top)
+            if answer is None:
+                return False
+            getattr(self, update)() if answer else getattr(self, load)(getattr(self, selected))
+        return not self._ranges_not_updated()        # an update refused (it said why) stays here too
+
+    def _range_from_fields(self, read):
+        """The range typed in a range editor's fields, or None once the user has been told what is
+        wrong with it (a blank field was the app's "Unexpected Error" box until 2026-12-26)."""
+        try:
+            r = read()
+        except tk.TclError:
+            self._say_bad_number(_("continue"))
+            return None
+        if r["min_size"] >= r["max_size"]:
+            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."), parent=self.top)
+            return None
+        return r
 
     # --- Sizing Fields Helper ---
 
@@ -1403,6 +1461,7 @@ class OptionsWindow:
         self.sizing_range_min_hole_var.set(r.get("min_hole_size", 16.5))
         self.sizing_range_felt_thick_var.set(r.get("felt_thickness", 3.175))
         self.sizing_range_felt_thick_unit_var.set(r.get("felt_thickness_unit", "mm"))
+        self._range_as_loaded["_read_sizing_range_fields"] = self._read_sizing_range_fields()
 
     def _read_sizing_range_fields(self):
         return {
@@ -1417,9 +1476,8 @@ class OptionsWindow:
         }
 
     def _add_sizing_range(self):
-        r = self._read_sizing_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_sizing_range_fields)
+        if r is None:
             return
         self.sizing_ranges.append(r)
         self.sizing_ranges.sort(key=lambda x: x["min_size"])
@@ -1430,9 +1488,8 @@ class OptionsWindow:
         if self.sizing_selected_range_index is None or self.sizing_selected_range_index >= len(self.sizing_ranges):
             messagebox.showinfo(_("No Selection"), _("Select a range to update."))
             return
-        r = self._read_sizing_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_sizing_range_fields)
+        if r is None:
             return
         self.sizing_ranges[self.sizing_selected_range_index] = r
         self.sizing_ranges.sort(key=lambda x: x["min_size"])
@@ -1487,6 +1544,7 @@ class OptionsWindow:
         fs = r.get("engraving_font_size", {})
         for mat, var in self.eng_settings_range_font_vars.items():
             var.set(fs.get(mat, 2.0))
+        self._range_as_loaded["_read_eng_settings_range_fields"] = self._read_eng_settings_range_fields()
 
     def _read_eng_settings_range_fields(self):
         return {
@@ -1497,9 +1555,8 @@ class OptionsWindow:
         }
 
     def _add_eng_settings_range(self):
-        r = self._read_eng_settings_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_eng_settings_range_fields)
+        if r is None:
             return
         self.eng_settings_ranges.append(r)
         self.eng_settings_ranges.sort(key=lambda x: x["min_size"])
@@ -1510,9 +1567,8 @@ class OptionsWindow:
         if self.eng_settings_selected_range_index is None or self.eng_settings_selected_range_index >= len(self.eng_settings_ranges):
             messagebox.showinfo(_("No Selection"), _("Select a range to update."))
             return
-        r = self._read_eng_settings_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_eng_settings_range_fields)
+        if r is None:
             return
         self.eng_settings_ranges[self.eng_settings_selected_range_index] = r
         self.eng_settings_ranges.sort(key=lambda x: x["min_size"])
@@ -1568,6 +1624,7 @@ class OptionsWindow:
             ml = loc.get(mat, {"mode": "from_outside", "value": 2.5})
             vars['mode'].set(ml.get("mode", "from_outside"))
             vars['value'].set(ml.get("value", 2.5))
+        self._range_as_loaded["_read_eng_placement_range_fields"] = self._read_eng_placement_range_fields()
 
     def _read_eng_placement_range_fields(self):
         return {
@@ -1580,9 +1637,8 @@ class OptionsWindow:
         }
 
     def _add_eng_placement_range(self):
-        r = self._read_eng_placement_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_eng_placement_range_fields)
+        if r is None:
             return
         self.eng_placement_ranges.append(r)
         self.eng_placement_ranges.sort(key=lambda x: x["min_size"])
@@ -1593,9 +1649,8 @@ class OptionsWindow:
         if self.eng_placement_selected_range_index is None or self.eng_placement_selected_range_index >= len(self.eng_placement_ranges):
             messagebox.showinfo(_("No Selection"), _("Select a range to update."))
             return
-        r = self._read_eng_placement_range_fields()
-        if r["min_size"] >= r["max_size"]:
-            messagebox.showerror(_("Invalid Range"), _("Min size must be less than max size."))
+        r = self._range_from_fields(self._read_eng_placement_range_fields)
+        if r is None:
             return
         self.eng_placement_ranges[self.eng_placement_selected_range_index] = r
         self.eng_placement_ranges.sort(key=lambda x: x["min_size"])
@@ -1622,7 +1677,7 @@ class OptionsWindow:
         as a preset first — they can either run the save flow (then commit
         and close) or back out to keep editing.
         """
-        if not self._form_is_valid(_("apply")):
+        if not self._form_is_valid(_("apply")) or not self._settle_range_edits():
             return
         if not self._is_dirty():
             self.save_options()
@@ -2002,7 +2057,7 @@ class OptionsWindow:
 
     def on_save_sizing_preset(self):
         """Open the Save Preset dialog (overwrite existing or save as new)."""
-        if not self._form_is_valid(_("save it as a preset")):
+        if not self._form_is_valid(_("save it as a preset")) or not self._settle_range_edits():
             return
         dlg = _pkg.SaveSizingPresetDialog(
             self.top,

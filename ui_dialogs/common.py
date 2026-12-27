@@ -188,6 +188,13 @@ class Tooltip:
         self._hide()
 
 
+def laser_values_message(material, operation):
+    """What is wrong with a speed or power (config.unusable_laser_operations), in words."""
+    label = {"hole": _("Center Hole"), "cut": _("Outer Cut")}.get(operation, _("Engraving"))
+    return _("{material}, {operation}: the speed must be above 0 and the power between 0 and 100.").format(
+        material=material_display_name(material), operation=label)
+
+
 def gcode_file_note():
     """The line every "G-code written to a file" message box ends with.
 
@@ -201,6 +208,15 @@ def gcode_file_note():
     the user guide. A function, so it follows the app's language.
     """
     return _("Send this file to the laser as it is. For LightBurn, use Generate SVG.")
+
+
+def xtool_file_note(settings):
+    """What to do with a new SVG in xTool Studio, as the last paragraph of
+    its Done box; empty unless xTool Compatibility Mode is on."""
+    if not settings.get("xtool_mode", False):
+        return ""
+    return "\n\n" + _("In xTool Studio: import the file, press Ungroup once, then Nest. "
+                      "Set the lines to Cut.")
 
 
 def add_tooltip(widget, text, **kwargs):

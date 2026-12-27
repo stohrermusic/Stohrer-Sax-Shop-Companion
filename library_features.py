@@ -4,6 +4,7 @@ import json
 import re
 
 from config import (
+    presets_in_file,
     read_json,
     ALL_KEY_HEIGHT_FIELDS, SCREW_SPECS_FILE, KEY_PRESET_FILE,
     save_presets, DEFAULT_SETTINGS, get_ssl_context
@@ -158,7 +159,7 @@ def convert_height(value, old_unit, new_unit):
     if new_unit == old_unit:
         return value
     try:
-        val = float(value)
+        val = float(str(value).replace(",", "."))          # "3,5", as much of Europe writes it
     except (TypeError, ValueError):
         return value
     if new_unit == "in" and old_unit == "mm":
@@ -339,8 +340,11 @@ class LibraryFeaturesMixin:
             
         active_library = self.key_library_var.get()
         if not active_library or active_library == _("All Libraries"):
-            messagebox.showwarning(_("Save Error"), _("Please select a specific library to save to."))
-            return
+            # Nothing to select on a new install: ask for one, as Save as Preset does for pads
+            active_library = (simpledialog.askstring(_("Library Name"), _("Enter a library name to save to:"),
+                                                     initialvalue="My Presets") or "").strip()
+            if not active_library:
+                return
 
         make = self.key_field_vars['make'].get()
         model = self.key_field_vars['model'].get()
@@ -369,7 +373,9 @@ class LibraryFeaturesMixin:
         
         self.key_presets[active_library][name] = data
         if save_presets(self.key_presets, KEY_PRESET_FILE):
-            self.on_key_library_selected() 
+            self.update_key_library_dropdown()
+            self.key_library_var.set(active_library)
+            self.on_key_library_selected()
             messagebox.showinfo(_("Preset Saved"), _("Preset '{name}' saved successfully to '{active_library}'.").format(name=name, active_library=active_library))
 
     def on_load_key_preset(self, selected_name):
@@ -497,6 +503,8 @@ class LibraryFeaturesMixin:
             imported_presets = read_json(filepath)
             if not isinstance(imported_presets, dict):
                 raise TypeError("File is not a valid key height set file.")
+            imported_presets = presets_in_file(
+                imported_presets, lambda p: isinstance(p, dict) and ("heights" in p or "make" in p))
             
             target_lib = ImportTargetWindow(self.root, list(self.key_presets.keys())).get_target_library()
             if not target_lib:
@@ -560,8 +568,8 @@ class LibraryFeaturesMixin:
             if not overwrite:
                 return
 
-        # Import into Matt's Library
-        self.key_presets[LIBRARY_NAME] = all_presets
+        # Import into Matt's Library: sets of the same name are replaced, any other the user keeps there stays
+        self.key_presets.setdefault(LIBRARY_NAME, {}).update(all_presets)
         count = len(all_presets)
 
         if count > 0:

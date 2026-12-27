@@ -73,7 +73,7 @@ MUST_SAY = [
     "keep your hands out of the bed",
     "flesh",                                            # locator marks: flesh side up
     "starting point, not tested",                       # adhesive ring defaults
-    "Kerf = hole diameter minus disc diameter",         # the Kerf Test's measuring step
+    "Kerf = (hole diameter − disc diameter) ÷ 2",        # the Kerf Test's measuring step
     "LightBurn asks for half",
     "Test on the material you will really cut",
     "DESIGNED BY PHIL NOY", "\"NOY\"", "noysaxophonesupplies.com",

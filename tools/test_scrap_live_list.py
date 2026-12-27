@@ -276,11 +276,10 @@ def main_test():
         set_box("16.0 x 60\n11.0 x 4")
         set_sheet(BIG, BIG)
         generate()
-        assert a.scrap_session['scrap_count'] == 2, jobs
-        assert jobs[-1][1] == 60 - n1 + 4, \
-            f"scrap 2 placed {jobs[-1][1]}, expected {60 - n1 + 4}"
-        assert a.scrap_session['remaining_pads'] == []
-        assert a.scrap_session['done'] == {16.0: 60, 11.0: 4}, a.scrap_session['done']
+        assert jobs[-1][1:] == (60 - n1 + 4, 2), \
+            f"scrap 2: {jobs[-1]}, expected {60 - n1 + 4} pads"
+        # All placed: the session is over and forgotten (Matt, 2026-12-26: "once its done, just clear it").
+        assert not a.scrap_session['active'] and not a.scrap_session['done'], a.scrap_session
         names = sorted(os.listdir(tmp))
         assert names == [f"live_felt_scrap1{ext}", f"live_felt_scrap2{ext}"], names
         assert all(os.path.getsize(os.path.join(tmp, n)) > 0 for n in names)

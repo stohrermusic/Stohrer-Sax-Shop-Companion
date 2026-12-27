@@ -290,6 +290,7 @@ SCHEMA = {
     "last_output_dir": Str(),
     "resonance_clicks": Int(),                               # a counter
     "compatibility_mode": Bool(),
+    "xtool_mode": Bool(),
     "darts_enabled": Bool(),
     "dart_threshold": Float(),
     "dart_overwrap": Float(), "dart_wrap_bonus": Float(), "dart_frequency_multiplier": Float(),
@@ -323,7 +324,7 @@ SCHEMA = {
     "gcode_settings": Dict({m: (CUT_ONLY_BLOCK if m in CUT_ONLY_MATERIALS else GCODE_BLOCK) for m in GCODE_MATERIALS}),
     "tuner_settings": TUNER_SETTINGS,
     "toner_settings": TONER_SETTINGS,
-    "visible_preset_fields": Dict({k: Bool() for k in ("serial", "reed", "ligature", "room", "preamp", "notes")}),
+    "visible_preset_fields": Dict({k: Bool() for k in ("serial", "reed", "ligature", "mic_position", "room", "preamp", "notes")}),
     "tooling_settings": TOOLING_SETTINGS,
     "filled_overscan_enabled": Bool(),
     "filled_overscan_mm": Float(),
@@ -339,6 +340,7 @@ SCHEMA = {
     "laser_bed_x_max": Float(), "laser_bed_y_max": Float(),
     "laser_seed_feed": Float(note="nothing reads this key"),
     "camera_polygon_inset_mm": Float(min=0, max=50),         # the Inset dialog: "a number 0-50"
+    "camera_move_laser_aside": Bool(),                        # Options > Machine
     "camera_detection_threshold_bias": Int(min=-80, max=80),  # the calibration dialog's slider
     "camera_detection_invert": Bool(),
     "camera_calibration_engrave_offset_mm": List(items=Float(), length=2, nullable=True),   # [x, y] mm, or None

@@ -177,8 +177,9 @@ def t_top_list():
     with open(p, "w") as f:
         json.dump([1, 2], f)
     assert te.load_tone_presets(p) == {"My Presets": {}}, "te.load_tone_presets(p) == {\"My Presets\": {}}"
-    assert not os.path.exists(p + ".corrupt.bak"), "not os.path.exists(p + \".corrupt.bak\")"
-check("top-level JSON list -> default, no .corrupt.bak", t_top_list)
+    with open(p + ".corrupt.bak") as f:
+        assert json.load(f) == [1, 2], "the file of another kind was not kept"
+check("top-level JSON list -> default, and a copy is kept (2026-12-26; before, none was)", t_top_list)
 
 def t_corrupt():
     p = os.path.join(TMP, "corrupt.json")

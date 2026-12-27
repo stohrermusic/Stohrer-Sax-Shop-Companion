@@ -648,7 +648,7 @@ def main():
 
     # No microphone: the error must survive a spectrum rebuild.
     app._toner_engine.synthetic_hz = None
-    app._toner_engine.start = lambda device=None: (False, "no microphone (test)")
+    app._toner_engine.start = lambda device=None, **_k: (False, "no microphone (test)")
     app._toner_start()
     app._toner_build_spectrum_bars()                 # the rebuild that used to wipe it
     root.update_idletasks()

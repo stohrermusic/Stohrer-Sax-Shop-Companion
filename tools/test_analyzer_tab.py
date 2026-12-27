@@ -334,7 +334,10 @@ def main():
             return (f"window {root.winfo_width()}x{root.winfo_height()}, page {app._toner_main_frame.winfo_width()}x"
                     f"{app._toner_main_frame.winfo_height()}, strip req {strip.winfo_reqwidth()} w {strip.winfo_width()} "
                     f"h {strip.winfo_height()} y {strip.winfo_y()}, need {W['need']}, columns {cols}")
-        assert btn.winfo_ismapped(), f"the Capture button is off the page: {strip_report()}"
+        try:        # the page has its width before the strip on it is laid out (a loaded machine, 2026-12-27)
+            settle(btn.winfo_ismapped, what="the strip's layout")
+        except AssertionError as e:
+            raise AssertionError(f"the Capture button is off the page: {strip_report()}") from e
         assert btn.winfo_rootx() + btn.winfo_width() <= root.winfo_rootx() + root.winfo_width(), "btn.winfo_rootx() + btn.winfo_width() <= root.winfo_rootx() + root.winfo_width()"
         texts = [w.cget("text") for w in widgets(app._toner_main_frame, tk.Label)]
         for label in ("HARMONICS", "off", "on", "MODE", "free", "guided"):
@@ -343,7 +346,9 @@ def main():
         btns = [w.cget("text") for w in widgets(app._toner_library_row, tk.Button)]
         assert btns == ["Preset Library"], btns      # Compare and Export chart live in the library now
         assert not widgets(app._toner_chart_frame, tk.Button), "the button is in the chart's frame again"
-        # nothing loaded: the chart says what to do
+        # nothing loaded: the chart says what to do (with no sound input, as on GitHub's Windows
+        # machine, it says that instead: test_audit_2026_12 has that case)
+        app._toner_error_state = None
         chart_now()
         assert any("Load a preset" in t for t in chart_texts()), chart_texts()
         app._toner_stop()
@@ -460,6 +465,7 @@ def main():
                 app._toner_show_harmonics(h)
                 app._toner_show_tuner(False)
                 run(150)
+                app._toner_error_state = None       # the ordinary empty chart, sound input or not
                 chart_now()
                 lines = [i for i in cv.find_withtag("chart") if cv.type(i) == "text"
                          and "intonation" in cv.itemcget(i, "text")]
@@ -1682,7 +1688,9 @@ def main():
         answers[:] = ["keep"]
         buttons["Load"].invoke()
         run(50)
-        assert app._toner_active_preset is None and app._toner_has_unsaved_run() and not answers and app._toner_library_win is not None, "Load did not ask, or did not stay"
+        assert app._toner_active_preset is None and app._toner_has_unsaved_run() and not answers and app._toner_library_win is not None, \
+            ("Load did not ask, or did not stay", str(buttons["Load"].cget("state")), app._toner_library_selected(),
+             app._toner_active_preset, app._toner_has_unsaved_run(), answers, app._toner_capture_state)
         answers[:] = ["keep"]
         buttons["Record first"].invoke()
         run(50)

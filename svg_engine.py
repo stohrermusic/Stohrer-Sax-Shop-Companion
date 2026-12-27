@@ -1993,8 +1993,138 @@ def can_all_pads_fit(pads, material, width_mm, height_mm, settings, polygon=None
     return fixed_placed == fixed_total
 
 
-def _render_svg_discs(dwg, placed, material, hole_dia_preset, settings, compatibility_mode, stroke_w):
-    """Render placed discs (outlines, holes, engravings) into an SVG drawing."""
+# ==========================================
+# XTOOL STUDIO MODE
+# ==========================================
+#
+# With settings["xtool_mode"] on, every SVG is written the way xTool Studio
+# needs it (measured in xTool Studio 1.12.9; docs/decisions/xtool-studio.md):
+#
+#   - plain numbers, no "mm" inside the drawing: with them it reads the
+#     shapes 3.78 times too big;
+#   - each part in one <g>, so one Ungroup after the import leaves every pad
+#     as one piece that Smart nesting moves whole;
+#   - what is engraved is a solid shape and what is cut is a line, because it
+#     sets solid shapes to Engrave and lines to Score or Cut. Its other nesting
+#     setting (Auto-Ungroup) breaks the groups up and keeps only what lies
+#     wholly inside an outline, so a number must not touch its cut line.
+#
+# Off, every file is byte for byte what it was.
+
+SVG_DIGIT_HEIGHT = 0.7          # a <text>'s digits stand this much of its font size
+XTOOL_LINE_MM = 0.2             # width of an engraved line drawn as a solid shape
+XTOOL_ROUND_CLEARANCE_MM = 0.5  # number to a round cut line, as the G-code engine keeps
+XTOOL_DART_CLEARANCE_MM = 0.2   # number to a dart's cut line
+
+
+def xtool_mode(settings):
+    """True when SVGs are to be written for xTool Studio."""
+    return bool(settings.get("xtool_mode", False))
+
+
+def _svg_part(dwg, into, settings):
+    """Where one part's shapes go: a group of its own in xTool mode, else
+    straight into `into` (the drawing), as always."""
+    return into.add(dwg.g()) if xtool_mode(settings) else into
+
+
+def _solid_path(dwg, contours, color):
+    """Closed contours, in drawing coordinates, as one filled shape."""
+    d = " ".join("M" + " L".join(f"{x:.4f},{y:.4f}" for x, y in c) + " Z" for c in contours if len(c) > 2)
+    return dwg.path(d=d, fill=color, fill_rule='evenodd', stroke='none')
+
+
+def _solid_line(dwg, points, color, width=XTOOL_LINE_MM):
+    """An open line of points as a filled band."""
+    left, right = [], []
+    for i, (x, y) in enumerate(points):
+        (ax, ay), (bx, by) = points[max(i - 1, 0)], points[min(i + 1, len(points) - 1)]
+        length = math.hypot(bx - ax, by - ay) or 1.0
+        nx, ny = -(by - ay) / length * width / 2, (bx - ax) / length * width / 2
+        left.append((x + nx, y + ny))
+        right.append((x - nx, y - ny))
+    return _solid_path(dwg, [left + right[::-1]], color)
+
+
+def _solid_circle_line(dwg, cx, cy, r, color, width=XTOOL_LINE_MM):
+    """A circle's line as a filled band."""
+    def ring(radius):
+        n = 180
+        return [(cx + radius * math.cos(2 * math.pi * i / n), cy + radius * math.sin(2 * math.pi * i / n))
+                for i in range(n)]
+    return _solid_path(dwg, [ring(r + width / 2), ring(r - width / 2)], color)
+
+
+def _solid_number(text, font_size, cx, center_y):
+    """A text's outlines in drawing coordinates (Y-down), its digits as tall
+    as the <text> of that font size, or None when the font lacks a character."""
+    from gcode_engine import FILLED_FONT, filled_text_contours
+    if not text or any(ch not in FILLED_FONT for ch in text):
+        return None
+    return [[(x, 2 * center_y - y) for x, y in contour]
+            for contour in filled_text_contours(text, font_size * SVG_DIGIT_HEIGHT, cx, center_y)]
+
+
+def _svg_text(dwg, part, text, cx, center_y, font_size, color, settings, compatibility_mode, **extra):
+    """Add a text centered on (cx, center_y): a <text>, or in xTool mode the
+    same digits as a solid shape."""
+    if xtool_mode(settings):
+        contours = _solid_number(text, font_size, cx, center_y)
+        if contours is not None:
+            part.add(_solid_path(dwg, contours, color))
+            return
+    baseline = center_y + font_size * 0.35
+    if compatibility_mode:
+        part.add(dwg.text(text, insert=(cx, baseline), text_anchor="middle",
+                          font_size=font_size, fill=color, **extra))
+    else:
+        part.add(dwg.text(text, insert=(f"{cx}mm", f"{baseline}mm"), text_anchor="middle",
+                          font_size=f"{font_size}mm", fill=color, **extra))
+
+
+def _dense(contours, step=0.15):
+    """The contours' points with none further apart than `step`."""
+    out = []
+    for c in contours:
+        for (ax, ay), (bx, by) in zip(c, c[1:] + c[:1]):
+            n = max(1, math.ceil(math.hypot(bx - ax, by - ay) / step))
+            out.extend((ax + (bx - ax) * i / n, ay + (by - ay) * i / n) for i in range(n))
+    return out
+
+
+def xtool_pad_number(text, font_size, offset_y, edge_at, clearance):
+    """A pad's number as solid contours around the disc's own center (Y-down),
+    clear of its cut line all round.
+
+    `offset_y` is where the settings put the number's middle (negative = up);
+    `edge_at(angle)` is the cut line's radius that way. The number stays put
+    when it is clear, else moves toward the center by as little as clears it,
+    and shrinks only when it does not fit in the middle either."""
+    contours = _solid_number(text, font_size, 0.0, 0.0)
+    if contours is None:
+        return None
+    pts = _dense(contours)
+
+    def clear(dy, scale=1.0):
+        return all(math.hypot(x * scale, y * scale + dy)
+                   <= edge_at(math.atan2(y * scale + dy, x * scale)) - clearance for x, y in pts)
+
+    dy, scale = offset_y, 1.0
+    step = math.copysign(0.05, -offset_y) if offset_y else 0.0
+    while step and not clear(dy):
+        dy += step
+        if dy * offset_y <= 0:
+            dy = 0.0
+            break
+    while not clear(dy, scale) and scale > 0.1:
+        scale *= 0.95
+    return [[(x * scale, y * scale + dy) for x, y in c] for c in contours]
+
+
+def _render_svg_discs(dwg, placed, material, hole_dia_preset, settings, compatibility_mode, stroke_w, into=None):
+    """Render placed discs (outlines, holes, engravings) into an SVG drawing
+    (`into`: the group to draw in, when it is not the drawing itself)."""
+    into = dwg if into is None else into
     if material == ADHESIVE_RING:
         # Its own renderer: none of the hole / dart / label-placement /
         # auto-fit / locator logic below applies to a ring of tape.
@@ -2002,8 +2132,10 @@ def _render_svg_discs(dwg, placed, material, hole_dia_preset, settings, compatib
         return
 
     layer_colors = settings.get("layer_colors", DEFAULT_SETTINGS["layer_colors"])
+    solid_numbers = {}      # xTool mode: one number shape per pad size and radius
 
     for pad_size, cx, cy, r in placed:
+        part = _svg_part(dwg, into, settings)
         sizing = get_sizing_for_size(pad_size, settings)
         eng_cfg = get_engraving_settings_for_size(pad_size, settings)
         plc_cfg = get_engraving_placement_for_size(pad_size, settings)
@@ -2034,13 +2166,13 @@ def _render_svg_discs(dwg, placed, material, hole_dia_preset, settings, compatib
             path_d = calculate_star_path(cx, cy, outer_r, inner_r, num_points=num_points,
                                          shape_factor=shape_factor, tip_angle=DART_TIP_ANGLE)
 
-            dwg.add(dwg.path(d=path_d, stroke=layer_colors[f'{material}_outline'], fill='none', stroke_width=stroke_w))
+            part.add(dwg.path(d=path_d, stroke=layer_colors[f'{material}_outline'], fill='none', stroke_width=stroke_w))
         else:
             # --- STANDARD CIRCLE LOGIC ---
             if compatibility_mode:
-                dwg.add(dwg.circle(center=(cx, cy), r=r, stroke=layer_colors[f'{material}_outline'], fill='none', stroke_width=stroke_w))
+                part.add(dwg.circle(center=(cx, cy), r=r, stroke=layer_colors[f'{material}_outline'], fill='none', stroke_width=stroke_w))
             else:
-                dwg.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{r}mm", stroke=layer_colors[f'{material}_outline'], fill='none', stroke_width=stroke_w))
+                part.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{r}mm", stroke=layer_colors[f'{material}_outline'], fill='none', stroke_width=stroke_w))
 
         hole_dia = 0
         if should_have_center_hole(pad_size, hole_dia_preset, settings):
@@ -2048,16 +2180,16 @@ def _render_svg_discs(dwg, placed, material, hole_dia_preset, settings, compatib
 
         if hole_dia > 0:
             if compatibility_mode:
-                dwg.add(dwg.circle(center=(cx, cy), r=hole_dia / 2, stroke=layer_colors[f'{material}_center_hole'], fill='none', stroke_width=stroke_w))
+                part.add(dwg.circle(center=(cx, cy), r=hole_dia / 2, stroke=layer_colors[f'{material}_center_hole'], fill='none', stroke_width=stroke_w))
             else:
-                dwg.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{hole_dia / 2}mm", stroke=layer_colors[f'{material}_center_hole'], fill='none', stroke_width=stroke_w))
+                part.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{hole_dia / 2}mm", stroke=layer_colors[f'{material}_center_hole'], fill='none', stroke_width=stroke_w))
 
         # --- Leather locator marks (own layer) ---
         if material == 'leather':
             loc = locator_mark_geometry(pad_size, r, settings)
             if loc is not None:
                 _render_svg_locator(dwg, cx, cy, loc, layer_colors.get('leather_locator', '#00E0E0'),
-                                    compatibility_mode, stroke_w)
+                                    compatibility_mode, stroke_w, part, xtool_mode(settings))
 
         font_size = eng_cfg.get("engraving_font_size", {}).get(material, 2.0)
 
@@ -2104,6 +2236,24 @@ def _render_svg_discs(dwg, placed, material, hole_dia_preset, settings, compatib
             vertical_adjust = font_size * 0.35
             label_y = engraving_y + vertical_adjust
             text_content = f"{pad_size:.1f}".rstrip('0').rstrip('.')
+
+            if xtool_mode(settings):
+                key = (pad_size, r)
+                if key not in solid_numbers:
+                    if is_dart_pad:
+                        def edge_at(angle, inner_r=inner_r, outer_r=outer_r, n=num_points, shape=shape_factor):
+                            wave = _wave_value(dart_wave_raw(n, angle, DART_TIP_ANGLE), shape)
+                            return (outer_r + inner_r) / 2 + (outer_r - inner_r) / 2 * wave
+                        clearance = XTOOL_DART_CLEARANCE_MM
+                    else:
+                        def edge_at(angle, r=r):
+                            return r
+                        clearance = XTOOL_ROUND_CLEARANCE_MM
+                    solid_numbers[key] = xtool_pad_number(text_content, font_size, engraving_y - cy,
+                                                          edge_at, clearance)
+                part.add(_solid_path(dwg, [[(cx + x, cy + y) for x, y in c] for c in solid_numbers[key]],
+                                     layer_colors[f'{material}_engraving']))
+                continue
 
             # Auto-fit: shift text toward center if it impinges on disc edge
             min_clearance = 0.5
@@ -2170,22 +2320,38 @@ def _render_svg_adhesive_rings(dwg, placed, settings, compatibility_mode, stroke
         geom = adhesive_ring_geometry(pad_size, settings)
         if geom["outer_r"] <= 0:
             continue
+        part = _svg_part(dwg, dwg, settings)
         # Raw numbers (no unit suffix) so svgwrite's Tiny 1.2 polyline
         # validator accepts them; the viewBox maps one unit to one mm.
         for stroke in adhesive_ring_number_strokes(geom, cx, cy):
-            dwg.add(dwg.polyline(points=[(round(x, 4), round(y, 4)) for x, y in stroke],
-                                 stroke=color, fill='none', stroke_width=stroke_w))
+            part.add(dwg.polyline(points=[(round(x, 4), round(y, 4)) for x, y in stroke],
+                                  stroke=color, fill='none', stroke_width=stroke_w))
         if geom["inner_r"] > 0:
-            dwg.add(dwg.circle(center=(_u(cx), _u(cy)), r=_u(geom["inner_r"]),
-                               stroke=color, fill='none', stroke_width=stroke_w))
-        dwg.add(dwg.circle(center=(_u(cx), _u(cy)), r=_u(geom["outer_r"]),
-                           stroke=color, fill='none', stroke_width=stroke_w))
+            part.add(dwg.circle(center=(_u(cx), _u(cy)), r=_u(geom["inner_r"]),
+                                stroke=color, fill='none', stroke_width=stroke_w))
+        part.add(dwg.circle(center=(_u(cx), _u(cy)), r=_u(geom["outer_r"]),
+                            stroke=color, fill='none', stroke_width=stroke_w))
 
 
-def _render_svg_locator(dwg, cx, cy, loc, color, compatibility_mode, stroke_w):
-    """Draw one disc's locator marks (from locator_mark_geometry) on their own layer."""
+def _render_svg_locator(dwg, cx, cy, loc, color, compatibility_mode, stroke_w, part=None, solid=False):
+    """Draw one disc's locator marks (from locator_mark_geometry) on their own
+    layer, into `part` (the disc's group) when given. `solid` (xTool mode):
+    as thin filled shapes, so they are engraved and never cut."""
+    part = dwg if part is None else part
+
     def _u(v):
         return v if compatibility_mode else f"{v}mm"
+
+    if solid:
+        for radius in loc["circles"]:
+            if loc["dashed"]:
+                for arc in locator_circle_points(radius, True):
+                    part.add(_solid_line(dwg, [(cx + x, cy + y) for x, y in arc], color))
+            else:
+                part.add(_solid_circle_line(dwg, cx, cy, radius, color))
+        for (x0, y0), (x1, y1) in loc["segments"]:
+            part.add(_solid_line(dwg, [(cx + x0, cy + y0), (cx + x1, cy + y1)], color))
+        return
 
     for radius in loc["circles"]:
         if loc["dashed"]:
@@ -2200,7 +2366,27 @@ def _render_svg_locator(dwg, cx, cy, loc, color, compatibility_mode, stroke_w):
                          stroke=color, stroke_width=stroke_w))
 
 
-def _render_svg_zones(dwg, zones, material, settings, compatibility_mode, stroke_w):
+def _render_svg_pads(dwg, placed, zones, material, hole_dia_preset, settings, compatibility_mode, stroke_w):
+    """Everything on a Pad Maker sheet: the discs, then the zones. In xTool
+    mode each zone is one group with its own discs in it, so it stays a
+    labeled block."""
+    if not (zones and xtool_mode(settings)):
+        _render_svg_discs(dwg, placed, material, hole_dia_preset, settings, compatibility_mode, stroke_w)
+        _render_svg_zones(dwg, zones, material, settings, compatibility_mode, stroke_w)
+        return
+
+    loose = list(placed)
+    for zone in zones:
+        inside = [d for d in loose if zone['x'] < d[1] < zone['x'] + zone['w']
+                  and zone['y'] < d[2] < zone['y'] + zone['h']]
+        loose = [d for d in loose if d not in inside]
+        block = _svg_part(dwg, dwg, settings)
+        _render_svg_discs(dwg, inside, material, hole_dia_preset, settings, compatibility_mode, stroke_w, block)
+        _render_svg_zones(dwg, [zone], material, settings, compatibility_mode, stroke_w, block)
+    _render_svg_discs(dwg, loose, material, hole_dia_preset, settings, compatibility_mode, stroke_w)
+
+
+def _render_svg_zones(dwg, zones, material, settings, compatibility_mode, stroke_w, into=None):
     """Draw zone borders and labels on the engraving layer.
 
     Border and label share the engraving color: the border is scored, not
@@ -2209,39 +2395,37 @@ def _render_svg_zones(dwg, zones, material, settings, compatibility_mode, stroke
     if not zones:
         return
 
+    into = dwg if into is None else into
     layer_colors = settings.get("layer_colors", DEFAULT_SETTINGS["layer_colors"])
     color = layer_colors[f'{material}_engraving']
 
     for zone in zones:
         font = zone['font']
-        # SVG text y is a baseline; the disc engraving path converts a visual
-        # center the same way, so the two agree.
         label_cx = zone['x'] + zone['w'] / 2
         label_cy = zone['y'] + zone['border'] + font / 2
-        label_y = label_cy + font * 0.35
 
-        if compatibility_mode:
-            dwg.add(dwg.rect(insert=(zone['x'], zone['y']),
-                             size=(zone['w'], zone['h']), stroke=color,
-                             fill='none', stroke_width=stroke_w))
+        if xtool_mode(settings):
+            def frame(m, zone=zone):
+                x0, y0 = zone['x'] - m, zone['y'] - m
+                x1, y1 = zone['x'] + zone['w'] + m, zone['y'] + zone['h'] + m
+                return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+            into.add(_solid_path(dwg, [frame(0.0), frame(-XTOOL_LINE_MM)], color))
+        elif compatibility_mode:
+            into.add(dwg.rect(insert=(zone['x'], zone['y']),
+                              size=(zone['w'], zone['h']), stroke=color,
+                              fill='none', stroke_width=stroke_w))
         else:
-            dwg.add(dwg.rect(insert=(f"{zone['x']}mm", f"{zone['y']}mm"),
-                             size=(f"{zone['w']}mm", f"{zone['h']}mm"), stroke=color,
-                             fill='none', stroke_width=stroke_w))
+            into.add(dwg.rect(insert=(f"{zone['x']}mm", f"{zone['y']}mm"),
+                              size=(f"{zone['w']}mm", f"{zone['h']}mm"), stroke=color,
+                              fill='none', stroke_width=stroke_w))
 
-        if compatibility_mode:
-            dwg.add(dwg.text(zone['label'], insert=(label_cx, label_y),
-                             text_anchor="middle", font_size=font, fill=color))
-        else:
-            dwg.add(dwg.text(zone['label'],
-                             insert=(f"{label_cx}mm", f"{label_y}mm"),
-                             text_anchor="middle", font_size=f"{font}mm",
-                             fill=color))
+        _svg_text(dwg, into, zone['label'], label_cx, label_cy, font, color, settings, compatibility_mode)
 
 
 def _create_svg_drawing(filename, width_mm, height_mm, settings):
-    """Create an SVG drawing with the correct settings."""
-    compatibility_mode = settings.get("compatibility_mode", False)
+    """Create an SVG drawing with the correct settings. xTool mode always
+    takes the unitless form (see XTOOL STUDIO MODE)."""
+    compatibility_mode = bool(settings.get("compatibility_mode", False)) or xtool_mode(settings)
     if compatibility_mode:
         dwg = svgwrite.Drawing(filename, size=(f"{width_mm}mm", f"{height_mm}mm"), viewBox=f"0 0 {width_mm} {height_mm}")
         stroke_w = 0.1
@@ -2278,8 +2462,7 @@ def nest_pads(pads, material, width_mm, height_mm, settings, polygon=None):
 def generate_svg(pads, material, width_mm, height_mm, filename, hole_dia_preset, settings, polygon=None):
     placed, zones = nest_pads_with_zones(pads, material, width_mm, height_mm, settings, polygon=polygon)
     dwg, compatibility_mode, stroke_w = _create_svg_drawing(filename, width_mm, height_mm, settings)
-    _render_svg_discs(dwg, placed, material, hole_dia_preset, settings, compatibility_mode, stroke_w)
-    _render_svg_zones(dwg, zones, material, settings, compatibility_mode, stroke_w)
+    _render_svg_pads(dwg, placed, zones, material, hole_dia_preset, settings, compatibility_mode, stroke_w)
     dwg.save()
 
 
@@ -2388,14 +2571,21 @@ def generate_svg_from_placed(placed, material, width_mm, height_mm, filename, ho
             Omitted by callers that never enabled labeled zones.
     """
     dwg, compatibility_mode, stroke_w = _create_svg_drawing(filename, width_mm, height_mm, settings)
-    _render_svg_discs(dwg, placed, material, hole_dia_preset, settings, compatibility_mode, stroke_w)
-    _render_svg_zones(dwg, zones, material, settings, compatibility_mode, stroke_w)
+    _render_svg_pads(dwg, placed, zones, material, hole_dia_preset, settings, compatibility_mode, stroke_w)
     dwg.save()
 
 
 # ==========================================
 # DIE INSERT SVG GENERATION
 # ==========================================
+
+def _svg_solid_arc_text(dwg, part, text, font_size, cx, cy, radius, center_angle, side, color):
+    """A text along an arc as solid letters (xTool mode): the same letters,
+    size and place as the polylines the other modes draw."""
+    from gcode_engine import filled_text_contours_arc
+    for glyph in filled_text_contours_arc(text, font_size, cx, 0.0, radius, center_angle, side):
+        part.add(_solid_path(dwg, [[(x, cy - y) for x, y in c] for c in glyph], color))
+
 
 def _render_svg_dies(dwg, placed, settings, compatibility_mode, stroke_w):
     """Render placed die rings (outer cut, inner cut, engravings) into an SVG drawing."""
@@ -2422,18 +2612,19 @@ def _render_svg_dies(dwg, placed, settings, compatibility_mode, stroke_w):
 
     for pad_size, cx, cy, r in placed:
         inner_r = pad_size / 2
+        part = _svg_part(dwg, dwg, settings)
 
         # Outer cut circle
         if compatibility_mode:
-            dwg.add(dwg.circle(center=(cx, cy), r=r, stroke=outer_cut_color, fill='none', stroke_width=stroke_w))
+            part.add(dwg.circle(center=(cx, cy), r=r, stroke=outer_cut_color, fill='none', stroke_width=stroke_w))
         else:
-            dwg.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{r}mm", stroke=outer_cut_color, fill='none', stroke_width=stroke_w))
+            part.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{r}mm", stroke=outer_cut_color, fill='none', stroke_width=stroke_w))
 
         # Inner cut circle (pad-sized hole)
         if compatibility_mode:
-            dwg.add(dwg.circle(center=(cx, cy), r=inner_r, stroke=inner_cut_color, fill='none', stroke_width=stroke_w))
+            part.add(dwg.circle(center=(cx, cy), r=inner_r, stroke=inner_cut_color, fill='none', stroke_width=stroke_w))
         else:
-            dwg.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{inner_r}mm", stroke=inner_cut_color, fill='none', stroke_width=stroke_w))
+            part.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{inner_r}mm", stroke=inner_cut_color, fill='none', stroke_width=stroke_w))
 
         # Engraving on ring (pad size label between inner and outer circles)
         if engrave_ring:
@@ -2447,19 +2638,13 @@ def _render_svg_dies(dwg, placed, settings, compatibility_mode, stroke_w):
                 font_size = 1.0
 
             if ring_location == "from_outside":
-                label_y = cy - (r - ring_offset) + font_size * 0.35
+                label_cy = cy - (r - ring_offset)
             else:  # centered
                 ring_center_r = (r + inner_r) / 2
-                label_y = cy - ring_center_r + font_size * 0.35
+                label_cy = cy - ring_center_r
 
-            if compatibility_mode:
-                dwg.add(dwg.text(text_content, insert=(cx, label_y),
-                                 text_anchor="middle", font_size=font_size,
-                                 fill=engraving_color))
-            else:
-                dwg.add(dwg.text(text_content, insert=(f"{cx}mm", f"{label_y}mm"),
-                                 text_anchor="middle", font_size=f"{font_size}mm",
-                                 fill=engraving_color))
+            _svg_text(dwg, part, text_content, cx, label_cy, font_size, engraving_color,
+                      settings, compatibility_mode)
 
         # "NOY" arced opposite the size number (Phil Noy credit on each
         # die insert). Only render if the ring size label was rendered too —
@@ -2476,7 +2661,11 @@ def _render_svg_dies(dwg, placed, settings, compatibility_mode, stroke_w):
             if credit_font < 1.0:
                 credit_font = 1.0
             ring_center_r = (r + inner_r) / 2
-            if engraving_mode == "filled":
+            if xtool_mode(settings):
+                _svg_solid_arc_text(dwg, part, "NOY", credit_font, cx, cy, ring_center_r,
+                                    -math.pi / 2.0, 'bottom', engraving_color)
+                noy_strokes = []
+            elif engraving_mode == "filled":
                 filled_spacing = acrylic_settings.get("filled_line_spacing", 0.15)
                 noy_strokes = get_filled_text_strokes_arc(
                     "NOY", credit_font,
@@ -2500,15 +2689,8 @@ def _render_svg_dies(dwg, placed, settings, compatibility_mode, stroke_w):
             font_size = cutout_font_size
             # Only engrave if inner disc is large enough
             if inner_r > font_size:
-                label_y = cy + font_size * 0.35
-                if compatibility_mode:
-                    dwg.add(dwg.text(text_content, insert=(cx, label_y),
-                                     text_anchor="middle", font_size=font_size,
-                                     fill=cutout_eng_color))
-                else:
-                    dwg.add(dwg.text(text_content, insert=(f"{cx}mm", f"{label_y}mm"),
-                                     text_anchor="middle", font_size=f"{font_size}mm",
-                                     fill=cutout_eng_color))
+                _svg_text(dwg, part, text_content, cx, cy, font_size, cutout_eng_color,
+                          settings, compatibility_mode)
 
 
 def generate_die_svg(pads, width_mm, height_mm, filename, settings):
@@ -2675,33 +2857,34 @@ def generate_holder_svg(variant, filename, settings, *,
         row = i // cols
         cx = spacing + HOLDER_OUTER_R + col * (outer_d + spacing)
         cy = spacing + HOLDER_OUTER_R + row * (outer_d + spacing)
+        part = _svg_part(dwg, dwg, settings)
 
         # Outer circle (always present)
         if compatibility_mode:
-            dwg.add(dwg.circle(center=(cx, cy), r=HOLDER_OUTER_R, stroke=cut_color, fill='none', stroke_width=stroke_w))
+            part.add(dwg.circle(center=(cx, cy), r=HOLDER_OUTER_R, stroke=cut_color, fill='none', stroke_width=stroke_w))
         else:
-            dwg.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{HOLDER_OUTER_R}mm", stroke=cut_color, fill='none', stroke_width=stroke_w))
+            part.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{HOLDER_OUTER_R}mm", stroke=cut_color, fill='none', stroke_width=stroke_w))
 
         if piece_type == 'magnet':
             # Center hole for magnet (6.5mm dia)
             if compatibility_mode:
-                dwg.add(dwg.circle(center=(cx, cy), r=HOLDER_MAGNET_HOLE_R, stroke=hole_color, fill='none', stroke_width=stroke_w))
+                part.add(dwg.circle(center=(cx, cy), r=HOLDER_MAGNET_HOLE_R, stroke=hole_color, fill='none', stroke_width=stroke_w))
             else:
-                dwg.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{HOLDER_MAGNET_HOLE_R}mm", stroke=hole_color, fill='none', stroke_width=stroke_w))
+                part.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{HOLDER_MAGNET_HOLE_R}mm", stroke=hole_color, fill='none', stroke_width=stroke_w))
 
         elif piece_type == 'pin':
             # Center alignment hole (3.5mm dia)
             if compatibility_mode:
-                dwg.add(dwg.circle(center=(cx, cy), r=HOLDER_PIN_HOLE_R, stroke=hole_color, fill='none', stroke_width=stroke_w))
+                part.add(dwg.circle(center=(cx, cy), r=HOLDER_PIN_HOLE_R, stroke=hole_color, fill='none', stroke_width=stroke_w))
             else:
-                dwg.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{HOLDER_PIN_HOLE_R}mm", stroke=hole_color, fill='none', stroke_width=stroke_w))
+                part.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{HOLDER_PIN_HOLE_R}mm", stroke=hole_color, fill='none', stroke_width=stroke_w))
 
         elif piece_type == 'ring':
             # Retaining ring: inner circle
             if compatibility_mode:
-                dwg.add(dwg.circle(center=(cx, cy), r=inner_r, stroke=cut_color, fill='none', stroke_width=stroke_w))
+                part.add(dwg.circle(center=(cx, cy), r=inner_r, stroke=cut_color, fill='none', stroke_width=stroke_w))
             else:
-                dwg.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{inner_r}mm", stroke=cut_color, fill='none', stroke_width=stroke_w))
+                part.add(dwg.circle(center=(f"{cx}mm", f"{cy}mm"), r=f"{inner_r}mm", stroke=cut_color, fill='none', stroke_width=stroke_w))
 
             eng_color = layer_colors.get('die_engraving', '#00E000')
             tooling = settings.get("tooling_settings", {})
@@ -2723,7 +2906,11 @@ def generate_holder_svg(variant, filename, settings, *,
             # to SVG Y-down by negating the Y component around cy.
             from gcode_engine import (get_text_strokes_arc,
                                        get_filled_text_strokes_arc)
-            if engraving_mode == "filled":
+            if xtool_mode(settings):
+                _svg_solid_arc_text(dwg, part, "DESIGNED BY PHIL NOY", font_size, cx, cy, ring_center_r,
+                                    math.pi / 2.0, 'top', eng_color)
+                credit_strokes = []
+            elif engraving_mode == "filled":
                 credit_strokes = get_filled_text_strokes_arc(
                     "DESIGNED BY PHIL NOY", font_size,
                     cx, 0.0, ring_center_r, math.pi / 2.0,
@@ -2756,10 +2943,31 @@ def generate_die_organizer_svg(variant, filename, settings=None):
     glue together with the four corner alignment holes. The SVG ships
     as-is, byte for byte, for LightBurn or other laser software. The G-code
     path reads the same drawing (read_die_organizer_drawing below).
-    ``settings`` is accepted for API symmetry but unused.
+
+    In xTool mode the same drawing is turned on its side, 330 mm across:
+    standing up it is taller than most xTool beds, and xTool Studio then
+    offers to shrink it to fit.
     """
-    import shutil
-    shutil.copyfile(die_organizer_asset_path(variant), filename)
+    source = die_organizer_asset_path(variant)
+    if not xtool_mode(settings or {}):
+        import shutil
+        shutil.copyfile(source, filename)
+        return
+    import xml.etree.ElementTree as ET
+    ns = "http://www.w3.org/2000/svg"
+    ET.register_namespace("", ns)
+    tree = ET.parse(source)
+    root = tree.getroot()
+    x, y, w, h = (float(v) for v in root.get("viewBox").split())
+    turned = ET.Element(f"{{{ns}}}g", {"transform": f"matrix(0,-1,1,0,{-y:g},{x + w:g})"})
+    turned.extend(list(root))
+    for child in list(root):
+        root.remove(child)
+    root.append(turned)
+    root.set("width", f"{h:g}mm")
+    root.set("height", f"{w:g}mm")
+    root.set("viewBox", f"0 0 {h:g} {w:g}")
+    tree.write(filename, encoding="utf-8", xml_declaration=True)
 
 
 def die_organizer_asset_path(variant):
@@ -3365,6 +3573,17 @@ def generate_tonehole_crescent_svg(entries, filename, settings):
     cut_color = layer_colors.get('die_outer_cut', '#FF0000')
     eng_color = layer_colors.get('die_engraving', '#00E000')
     dwg, compat, stroke_w = _create_svg_drawing(filename, width_mm, height_mm, settings)
+    if xtool_mode(settings):
+        for p in parts:     # a part and its number under it, one group
+            part = _svg_part(dwg, dwg, settings)
+            part.add(dwg.path(d=tonehole_crescent_svg_path(p['geom'], p['cx'], p['cy']),
+                              stroke=cut_color, fill='none', stroke_width=stroke_w))
+            if p['number'] is not None:
+                _svg_text(dwg, part, str(p['number']), p['label_x'],
+                          p['label_y'] - CRESCENT_LABEL_FONT_MM * 0.35,
+                          CRESCENT_LABEL_FONT_MM, eng_color, settings, compat)
+        dwg.save()
+        return parts
     for p in parts:
         if p['number'] is None:
             continue

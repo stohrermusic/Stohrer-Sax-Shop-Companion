@@ -43,6 +43,7 @@ History: `docs/decisions/nesting-and-scrap.md`.
 
 - **Size-label placement** (`engraving_location[material] = {mode, value}`, `darted_leather` its own key; radios out / mid / int). `from_outside`: centre `value` mm inside the cut edge, or, with `darted_out_from_valley` on a darted leather disc, `value` mm from the dart valley (`svg_engine.dart_valley_radius`) to the top of the number. `from_inside`: `value` mm outside the hole edge (or the centre with no hole). `centered` ("mid"): `(r + hole_r) / 2`. Both engines resolve the hole the same way. A dart tip always sits over the label (`dart_wave_raw` peaks at `DART_TIP_ANGLE`, negated in the Y-up G-code). Never change what a saved mode or value means; a new meaning is a new option.
 - **`compatibility_mode`** (unitless SVG): both modes share the root's `width`/`height`/`viewBox`. A new SVG element type in `_render_svg_discs()` or `_render_svg_dies()` branches on `compatibility_mode` like the others or emits only the unitless form.
+- **`xtool_mode`** (Options > xTool Compatibility Mode, Pad Maker and Tooling; not a sizing-preset key): every SVG for xTool Studio's Smart nesting. Any new SVG shape must, with it on, sit in its part's own `<g>` (`_svg_part`), use plain numbers, be a solid shape with no stroke if it is engraved (`_solid_path`, `_solid_line`, `_svg_text`) and a line if it is cut, and stay clear of the cut line. Off must stay byte-identical. Tests: `test_xtool_mode`. Why: `docs/decisions/xtool-studio.md`.
 - **Fonts**: `STROKE_FONT` (line mode) and `FILLED_FONT` (Roboto outlines, scan-line fill) carry digits, `.`, `-`, space and D E S I G N B Y P H L O. A new glyph goes into both (`tools/extract_font_outlines.py` for filled). Arc text (`get_text_strokes_arc`, `get_filled_text_strokes_arc`) is shared by the die SVG and G-code.
 - `generate_gcode_from_placed()` is the G-code entry point (grouping "layer" or "pad", air per layer). Engraving, then holes, then outer cuts is the only order that matters.
 
@@ -66,6 +67,7 @@ Allows users to place pads across multiple irregular scrap pieces instead of req
 
 - The pad list box stays editable and is re-read on every Generate and Frame & Cut: `_scrap_pads_for_this_scrap(pads)` subtracts the session's per-size `done` tally. `_scrap_record_result(remaining)` is the one commit point (SVG, G-code and `_frame_cut_scrap_advance` route through it, before anything overwrites `remaining_pads`).
 - `pending` (what the current scrap's nest placed) is set by `_scrap_set_pending` and cleared by `_scrap_record_result`; `_scrap_abandon_pending` runs from a `finally` in both scrap generators and `on_frame_and_cut`, so every non-commit exit restores Remaining.
+- A finished session is forgotten: every "all pads placed" message is followed by `_clear_scrap_session()`, so the next list is cut whole; the tick, the list and the sheet stay in the window (Matt, 2026-12-26).
 - No ordering search: the large-batch optimizer was removed. Do not reintroduce one without a measured win on a real list.
 
 Tests: `test_scrap_live_list`, `test_scrap_pending`, `test_scrap_partial_nest`. History: `docs/decisions/nesting-and-scrap.md`.
@@ -137,7 +139,7 @@ Accordion-style sections. Die inserts: small up to 39.5 mm (50 mm OD), large fro
 
 - **Section buttons**: one grid, three columns in one `uniform` group (`tooling-sections`), every button `sticky="ew"`, at least 22 characters or the longest label's need. The window is never narrower than the Tooling tab's content (`_fit_window_to_tabs`, chrome measured once by `_notebook_page_chrome_px()`). Gated per language in `test_release_3_0`. Do not change the open section's sunken look on Aqua without asking.
 - **Dies nest in rows from the bottom-left corner**: `svg_engine.nest_edge_bias(material, settings)` is the only reader of edge bias; `die_ring` always gets `DIE_NEST_EDGE_BIAS` ("s"). Nothing writes the shared settings.
-- **Zones never reach dies**: `ZONE_FREE_MATERIALS` (adhesive rings, `die_ring`) nest plainly in `nest_with_zones`. Only `compatibility_mode`, `gcode_return_speed`, the filled overscan, a pad material's `gcode_settings` when a test runs on it, and the `die_*` layer colours may move a Tooling output.
+- **Zones never reach dies**: `ZONE_FREE_MATERIALS` (adhesive rings, `die_ring`) nest plainly in `nest_with_zones`. Only `compatibility_mode`, `xtool_mode`, `gcode_return_speed`, the filled overscan, a pad material's `gcode_settings` when a test runs on it, and the `die_*` layer colours may move a Tooling output.
 
 **Die Organizer**: A fourth Tooling section. The two source SVGs (`tooling_assets/die_organizer_upper.svg` and `_lower.svg`, Matt's CAD output) are bundled as data assets. Generate SVG copies one byte-for-byte to the user's chosen path, as it always has. `build.py` bundles `tooling_assets/` via `--add-data`.
 
@@ -177,6 +179,7 @@ Frame & Cut streams a job to the laser: nesting preview (Adjust consumes nothing
 **Framing must always use M4, never M3**, whatever the power: M4 drops the beam to zero when the head stalls at a vertex or while the user jogs, M3 holds full S and scorches the material. `tools/test_framing_power.py` asserts it for `generate_polygon_framing_gcode` and `generate_framing_gcode`.
 
 - **Machine menu** (Options > Machine) exists only with the `experimental_machine_menu` toggle and pyserial. Laser items (`MACHINE_MENU_LASER_ITEMS`) need only the toggle; camera items (`MACHINE_MENU_CAMERA_ITEMS`) need a calibration; Camera Calibration is always on. A new item goes in one tuple. Everything that uses the camera stays behind `_camera_capture_ready()`.
+- **Move Laser Aside for Camera** (`camera_move_laser_aside`, off by default): `_move_laser_aside` homes, then parks the head at the back left before the shape dialog uses the camera. Always home first (a gantry pushed by hand); a failure never stops the capture. Tests: `test_laser_aside`.
 - `falcon_sender._stream_loop` opens every stream with `G4 P0.01` (wait for `ok`) and `$X`. Test mocks answer the wake line with `ok`.
 
 History: `docs/decisions/machine-integration.md`.
@@ -223,6 +226,7 @@ Tests: `test_tooling_frame_cut`, `test_tooling_e2e`, `test_release_3_0`, `test_f
 `cork` is a G-code material in `GCODE_PRESET_MATERIALS` and a Tooling material only (`config.TOOLING_GCODE_MATERIALS`). Its cut default is Matt's tested value; its kerf is not measured (no text may call it tested); its engraving ships at 0 and 0 on purpose.
 
 - A speed or power of 0 means "not set" (`config.engraving_is_set`), for any material. No generator may write `F0` or engrave at `S0`: leave the engraving out and write every cut.
+- **A cut or hole speed of 0 or less and a power outside 0 to 100 are refused** before a file is written, a stream starts or G-code Settings saves (`config.unusable_laser_operations`, `_laser_values_ok`; 2026-12-26).
 - Never silently: `_engraving_not_set_notice` in the Done box; Frame & Cut asks first (`_confirm_engraving_skipped`). The Speed & Power Test accepts 0 in its engraving fields.
 
 Tests: `test_cork_material`. History: `docs/decisions/tooling.md`.

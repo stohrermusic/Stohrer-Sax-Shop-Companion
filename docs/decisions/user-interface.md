@@ -185,3 +185,12 @@ Matt: "my usb mic is plugged in and seems to be working but the ssc (exe) shows 
 - Tried on this machine's real devices: a rescan, the USB mic chosen by name, a third of a second read from it. Not tried: plugging the mic in with the app open, which is Matt's to do on the next build.
 
 Gates: `test_config` (the lookup by name through the index moving both ways, the old profile, the rescan's order), `test_tuner_canvas` (the engines stopped and started round the rescan, never during a capture, every list read after one).
+
+## The audit's dialog fixes (2026-12-26)
+
+- **A changed range is never dropped on the way out.** Sizing Rules keeps four range editors whose fields count only once Update is pressed; Apply and Save Preset threw typed changes away in silence. `OptionsWindow._settle_range_edits` asks once per changed range (Yes puts it in, No leaves it, Cancel goes back). Choosing another range still replaces the fields, as before: that is visible.
+- **Import Settings from Folder rebuilds the tabs** (`main._rebuild_tabs_from_settings`) in place of refreshing a few fields by hand: the Tooling, Tuner and Analyzer tabs went on showing the old values and wrote them back over the imported ones on closing. A file that does not parse is named and nothing at all is imported.
+- **`config.file_name_part`** turns `\ / : * ? " < > |` in a typed name into `-`. On Windows a colon wrote the file into a hidden stream of an empty file and the Done box said it had worked.
+- **`config.presets_in_file`** reads both shapes a user can have: an export (flat, "[library] name") and a whole library file.
+- **Import Matt's Key Heights** merges into "Matt's Library" and no longer replaces the library, which held sets the user had saved there.
+- **`GcodeSettingsWindow._take_input_back`**: the save and rename boxes take the input grab and Tk does not give it back, so the main window could be used behind the dialog.

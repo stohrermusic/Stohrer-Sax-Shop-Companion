@@ -285,7 +285,9 @@ class Btn:
 
 
 def run_fake(sender):
+    followed = []
     return types.SimpleNamespace(
+        followed=followed, _follow_head=lambda: followed.append(True),
         _jog_step_var=types.SimpleNamespace(get=lambda: "1"), _sender=sender, _has_jogged=False,
         _finished=True, _stop_btn=Btn(), _state_var=types.SimpleNamespace(set=lambda v: None),
         _done_button_label="Start Frame", _pause_btn=Btn(), _resume_btn=Btn())
@@ -317,10 +319,12 @@ def a_jog_that_did_not_go_out_does_not_unlock_start_frame():
         fake = run_fake(Answering(answer))
         Run._on_jog_clicked(fake, 1, 0)
         assert fake._has_jogged is False and fake._stop_btn.calls == [], (answer, fake._stop_btn.calls)
+        assert fake.followed == [], "the position is followed after a jog that did not go out"
     for answer in (True, None):               # None: a stand-in or an older sender
         fake = run_fake(Answering(answer))
         Run._on_jog_clicked(fake, 1, 0)
         assert fake._has_jogged is True and fake._stop_btn.calls == [dict(state="normal")], (answer, fake._stop_btn.calls)
+        assert fake.followed == [True]
 
 
 def pause_and_resume_flip_only_when_the_byte_went_out():

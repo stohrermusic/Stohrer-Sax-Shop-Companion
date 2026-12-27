@@ -50,7 +50,7 @@ try:
         transpose_note, reverse_transpose_note, note_to_freq, player_note_name,
         compute_population_stats, percentile_rank,
         find_out_of_range_notes, note_name_to_midi,
-        unwrap_tone_import, TonePresetsImportError,
+        tone_presets_only, unwrap_tone_import, TonePresetsImportError,
         key_heights_link, key_heights_entry, key_heights_snapshot,
     )
     from intonation import IntonationError, run_from_captures, overlay as intonation_overlay
@@ -1258,8 +1258,8 @@ class TonerTabMixin:
                         mic_var.set(name)
                         break
 
-            listbox = tk.Listbox(input_frame, height=min(6, len(dev_names)),
-                                  width=45, font=("Helvetica", 9))
+            listbox = tk.Listbox(input_frame, height=min(6, len(dev_names)), exportselection=False,
+                                  width=45, font=("Helvetica", 9))       # text marked elsewhere keeps the pick
             listbox.pack(fill="x", pady=(0, 6))
             for name in dev_names:
                 listbox.insert(tk.END, name)
@@ -2130,7 +2130,10 @@ class TonerTabMixin:
         runs, prims = self._toner_chart_prims(w, h)
         self._toner_chart_last_prims = prims
         intonation_chart.draw_on_canvas(cv, prims, tag="chart")
-        if not any(r.readings for r in runs):
+        has_data = any(r.readings for r in runs)
+        if getattr(self, '_toner_error_state', None):
+            self._toner_draw_error_on_chart(cv, 44 if has_data else h / 2)
+        elif not has_data:
             if any(sum(r.left_out.values()) for r in runs):
                 text = _("No take matched its note.")
             elif self._toner_active_preset or self._toner_compare_runs:
@@ -2429,7 +2432,7 @@ class TonerTabMixin:
         # row 2: the presets
         row2 = tk.Frame(frame, bg=bg)
         row2.pack(fill="x", pady=(0, 5))
-        button(row2, _("New Preset..."), lambda: self._toner_new_preset(dlg))
+        b_new = button(row2, _("New Preset..."), lambda: self._toner_new_preset(dlg))
         button(row2, _("Mutate..."), self._toner_mutate_preset, one=True)
         button(row2, _("Rename"), self._toner_rename_preset, one=True)
         button(row2, _("Edit Notes..."), self._toner_edit_preset_notes, one=True)
@@ -2437,7 +2440,8 @@ class TonerTabMixin:
         # row 3: files
         row3 = tk.Frame(frame, bg=bg)
         row3.pack(fill="x")
-        button(row3, _("Import Audio File..."), lambda: [self._toner_library_close(), self._toner_import_audio_file()])
+        b_audio = button(row3, _("Import Audio File..."), lambda: [self._toner_library_close(), self._toner_import_audio_file()])
+        self._lib_idle_btns = [b_record, b_new, b_audio]
         button(row3, _("Import presets..."), lambda: [self._toner_import_presets(), self._toner_refresh_preset_list()])
         button(row3, _("Export presets..."), self._toner_export_presets)
         tk.Button(row3, text=_("Close"), command=self._toner_library_close).pack(side="right")
@@ -2459,10 +2463,14 @@ class TonerTabMixin:
             return
         try:
             keys = self._toner_library_selected()
-            one = len(keys) == 1
+            # While a capture runs, everything that would take its preset or its run away waits
+            idle = self._toner_capture_state is None
+            one = idle and len(keys) == 1
             for b in self._lib_one_btns:
                 b.configure(state="normal" if one else "disabled")
-            ok = 2 <= len(keys) <= len(intonation_chart.LINE_STYLES)
+            for b in self._lib_idle_btns:
+                b.configure(state="normal" if idle else "disabled")
+            ok = idle and 2 <= len(keys) <= len(intonation_chart.LINE_STYLES)
             self._lib_compare_btn.configure(state="normal" if ok else "disabled")
             self._lib_export_btn.configure(state="normal" if self._toner_chart_has_data() else "disabled")
         except tk.TclError:
@@ -3020,6 +3028,8 @@ class TonerTabMixin:
 
     def _toner_new_preset(self, parent_dlg):
         """Create a new horn preset via guided dialog."""
+        if not self._toner_settle_unsaved_run("load"):       # the new preset becomes the loaded one
+            return
         dlg = tk.Toplevel(parent_dlg)
         dlg.title(_("New Tone Preset"))
         dlg.resizable(False, False)
@@ -3071,7 +3081,7 @@ class TonerTabMixin:
     def _toner_mutate_preset(self):
         """Duplicate selected preset with editable fields, save as new."""
         key = self._toner_selected_preset_key()
-        if key is None:
+        if key is None or not self._toner_settle_unsaved_run("load"):
             return
         lib_name, preset_name = key
         source = self._toner_presets[lib_name][preset_name]
@@ -3115,6 +3125,9 @@ class TonerTabMixin:
                 return
 
             data = self._toner_collect_preset_data(fields, notes_text)
+            for key in data:                        # a field Settings hides is copied, not emptied
+                if key in source and key not in fields and key not in ('notes', 'created', 'sessions', 'key_heights'):
+                    data[key] = source[key]
             if is_sandbox:
                 data['sandbox'] = True
             self._toner_presets[lib][name] = data
@@ -3146,9 +3159,8 @@ class TonerTabMixin:
             save_tone_presets(self._toner_presets, TONER_DATA_FILE)
             if (self._toner_active_library == lib_name and
                     self._toner_active_preset == preset_name):
-                self._toner_active_library = None
-                self._toner_active_preset = None
-                self._toner_active_session = None
+                self._toner_unload_preset()
+            self._toner_chart_changed()             # it may have been in a comparison too
             self._toner_refresh_preset_list()
             self._preset_info_text.configure(state="normal")
             self._preset_info_text.delete("1.0", tk.END)
@@ -3236,6 +3248,7 @@ class TonerTabMixin:
             is_sb = (self._toner_active_session or {}).get('sandbox')
             label_text = "[sandbox] Play anything..." if is_sb else "Play anything..."
 
+        self._toner_library_refresh_buttons()        # the library may be open: its buttons wait
         self._toner_stable_note = ""
         self._toner_stable_count = 0
         self._toner_capture_btn.configure(text=_("Stop"))
@@ -3334,6 +3347,8 @@ class TonerTabMixin:
                 btn.pack(side="left", padx=(0, 10), **({"before": mode} if mode is not None else {}))
         else:
             btn.pack_forget()
+        if hasattr(self, '_analyzer_strip_changed'):
+            self._analyzer_strip_changed()
 
     def _toner_unload_preset(self):
         """Unload the active preset."""
@@ -3782,6 +3797,7 @@ class TonerTabMixin:
                 self._toner_save_active_session()
 
         self._toner_capture_state = None
+        self._toner_library_refresh_buttons()
         # the slider is free again unless a preset holds it (a preset's horn type is its own)
         self._toner_lock_sax_selector(bool(self._toner_active_preset))
         self._toner_capture_frames = []
@@ -4062,6 +4078,9 @@ class TonerTabMixin:
 
         def done_with_notes():
             dlg.destroy()
+            # A record-first run kept for now is saved nowhere yet: it stays
+            if self._toner_has_unsaved_run():
+                return
             # Clear session — it's saved, don't carry it to the next preset
             session_lib = self._toner_active_library
             session_prof = self._toner_active_preset
@@ -6378,17 +6397,13 @@ class TonerTabMixin:
         tbl_cv.pack(side="left", fill="both", expand=True, padx=5, pady=5)
         tbl_sb.pack(side="right", fill="y")
 
-        # Header
-        thdr = tk.Frame(tbl_inner, bg=bg)
-        thdr.pack(fill="x")
-        for text, w in [("Preset", 20), ("Sess", 5), ("Caps", 5),
-                        ("Notes", 5), ("Cmpx", 5), ("Warm", 5)]:
-            tk.Label(thdr, text=text, width=w, bg=bg, fg=fg,
-                     font=("Helvetica", 8, "bold")).pack(side="left")
+        # Header: one grid with the rows, since a width in characters is wider in bold
+        for col, (text, w) in enumerate([("Preset", 20), ("Sess", 5), ("Caps", 5),
+                                         ("Notes", 5), ("Cmpx", 5), ("Warm", 5)]):
+            tk.Label(tbl_inner, text=text, width=w, bg=bg, fg=fg,
+                     font=("Helvetica", 8, "bold")).grid(row=0, column=col)
 
-        for name, fp in grp['per_preset']:
-            trow = tk.Frame(tbl_inner, bg=bg)
-            trow.pack(fill="x")
+        for row, (name, fp) in enumerate(grp['per_preset'], start=1):
             # Find session count from preset_list
             n_sess = 0
             for pn, pd in preset_list:
@@ -6398,18 +6413,11 @@ class TonerTabMixin:
                     break
             disp_name = name[:20] + "\u2026" if len(name) > 20 else name
             td = fp.get('descriptors', {})
-            tk.Label(trow, text=disp_name, width=20, bg=bg, fg=fg,
-                     font=("Helvetica", 8), anchor="w").pack(side="left")
-            tk.Label(trow, text=str(n_sess), width=5, bg=bg, fg=fg,
-                     font=("Helvetica", 8)).pack(side="left")
-            tk.Label(trow, text=str(fp['capture_count']), width=5, bg=bg,
-                     fg=fg, font=("Helvetica", 8)).pack(side="left")
-            tk.Label(trow, text=str(fp['note_count']), width=5, bg=bg,
-                     fg=fg, font=("Helvetica", 8)).pack(side="left")
-            for key in ['richness', 'warmth']:
-                tk.Label(trow, text=f"{td.get(key, 0):.0%}", width=5,
-                         bg=bg, fg=fg,
-                         font=("Helvetica", 8)).pack(side="left")
+            cells = [disp_name, n_sess, fp['capture_count'], fp['note_count'],
+                     f"{td.get('richness', 0):.0%}", f"{td.get('warmth', 0):.0%}"]
+            for col, cell in enumerate(cells):
+                tk.Label(tbl_inner, text=str(cell), bg=bg, fg=fg,
+                         font=("Helvetica", 8)).grid(row=row, column=col, sticky="w" if col == 0 else "")
 
         # Context text
         ctx = (f"Group average across {grp['preset_count']} presets "
@@ -6499,12 +6507,16 @@ class TonerTabMixin:
         device = input_device_for(self.settings)      # by name: the index moves when devices come and go
         if sys.platform == 'linux':
             device = None  # Linux/PulseAudio: device selection unreliable, use system default
-        success, err = self._toner_engine.start(device=device)
+        # A capture left running on the way to another tab goes on where it stood: with its
+        # clock back at 0, a guided note waited for as long as the run had already lasted.
+        success, err = self._toner_engine.start(device=device, keep_clock=self._toner_capture_state is not None)
         if not success:
             self._toner_error_state = ("audio", err)
             self._toner_draw_audio_error()
             return
 
+        if getattr(self, '_toner_error_state', None):
+            self._toner_chart_changed()              # the chart showed it
         self._toner_error_state = None
         self._toner_running = True
         self._toner_pacer.reset()
@@ -6530,6 +6542,21 @@ class TonerTabMixin:
         c.create_text(c.winfo_width() / 2, c.winfo_height() / 2,
                       text=_("Audio error: {err}").format(err=state[1]),
                       fill="#FF4444", font=("Helvetica", 12), tags="error")
+        self._toner_chart_changed()
+
+    def _toner_draw_error_on_chart(self, cv, y):
+        """The audio error in words on the chart, the one view that is always
+        shown (the spectrum canvas above is hidden while HARMONICS is off,
+        and a dead sound input then said nothing at all)."""
+        kind, err = self._toner_error_state
+        w = cv.winfo_width()
+        text = _("Audio error: {err}").format(err=err) if kind == "audio" else err
+        item = cv.create_text(w / 2, y, text=text, fill="#CC0000", width=max(60, w - 80), justify="center",
+                              font=("Helvetica", 12), tags=("chart", "error"))
+        if kind == "stream":
+            cv.create_text(w / 2, cv.bbox(item)[3] + 14, text=_("Click here to retry"), fill="#0066CC",
+                           font=("Helvetica", 11, "underline"), tags=("chart", "error", "error_retry"))
+            cv.tag_bind("error_retry", "<Button-1>", lambda e: self._toner_retry())
 
     def _toner_stop(self):
         """Stop the toner (audio + animation)."""
@@ -6637,6 +6664,7 @@ class TonerTabMixin:
                           tags=("error", "error_retry"))
             c.tag_bind("error_retry", "<Button-1>",
                        lambda e: self._toner_retry())
+        self._toner_chart_changed()
 
     def _toner_retry(self):
         """Retry starting the toner after a stream error."""
@@ -7085,7 +7113,7 @@ class TonerTabMixin:
         # A wrapped file carries the libraries with a format version;
         # one this app does not read yet is refused, and the file is left alone.
         try:
-            imported = unwrap_tone_import(imported)
+            imported = tone_presets_only(unwrap_tone_import(imported))
         except TonePresetsImportError as e:
             if "newer" in str(e):
                 reason = _("It was written by a newer version of the program. Update the app to import it.")

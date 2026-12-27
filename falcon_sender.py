@@ -774,6 +774,31 @@ class FalconSender:
     # Jog
     # ------------------------------------------------------------------
 
+    def jog_and_wait(self, x=None, y=None, feed=2000, timeout_s=30.0):
+        """Jog to an absolute MACHINE position and block until the head is
+        there. Returns ``(success, message)`` like ``home``; the same rule
+        applies: no stream may be running.
+
+        A refused jog (out of travel, say) leaves the controller Idle where
+        it was, so an Idle head that is still not there after 2 s has failed.
+        """
+        if self.jog(x=x, y=y, feed=feed, machine=True) is False:
+            return (False, "not connected")
+        t0 = time.monotonic()
+        while time.monotonic() - t0 < timeout_s:
+            time.sleep(0.1)
+            st = self.get_status() or {}
+            state, pos = str(st.get('state') or ''), st.get('mpos')
+            if state.startswith('Alarm'):
+                return (False, state)
+            if state.startswith('Idle'):
+                if pos and all(want is None or abs(have - want) < 1.0
+                               for have, want in zip(pos, (x, y))):
+                    return (True, "ok")
+                if time.monotonic() - t0 > 2.0:
+                    return (False, "the head did not move")
+        return (False, "timeout")
+
     def jog(self, x=None, y=None, z=None, feed=2000, relative=False,
             machine=False):
         """Send a jog command. Uses Grbl 1.1 `$J=` syntax (cancellable).

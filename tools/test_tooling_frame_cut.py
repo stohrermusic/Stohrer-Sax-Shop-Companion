@@ -1123,10 +1123,10 @@ def main():
 
     def machine_menu_laser_items_need_only_the_toggle():
         try:
-            assert set(app._machine_menu_indices) == set(LASER_ITEMS) | {"camera_cal", "inset"}, \
+            assert set(app._machine_menu_indices) == set(LASER_ITEMS) | {"camera_cal", "inset", "laser_aside"}, \
                 sorted(app._machine_menu_indices)
             assert set(main_mod.MACHINE_MENU_LASER_ITEMS) == set(LASER_ITEMS)
-            assert tuple(main_mod.MACHINE_MENU_CAMERA_ITEMS) == ("inset",)
+            assert tuple(main_mod.MACHINE_MENU_CAMERA_ITEMS) == ("inset", "laser_aside")
             for port in (None, "COM7"):
                 gate(True, port, False)
                 st = menu_states()

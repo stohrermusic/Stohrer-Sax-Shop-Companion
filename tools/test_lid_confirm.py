@@ -87,6 +87,7 @@ def make_dialog(**attrs):
     def fake_destroy():
         d._destroyed += 1
     d.destroy = fake_destroy
+    d.winfo_exists = lambda: False         # no window here to take the grab back
     for k, v in attrs.items():
         setattr(d, k, v)
     return d
@@ -331,6 +332,7 @@ def main_test():
         class Stub(MachineControlMixin):
             root = None
             _falcon_homed_this_session = True
+            _laser_parked_aside = False
 
         opened = []
 

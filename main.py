@@ -20,7 +20,7 @@ from config import (
     get_ssl_context, get_input_devices, migrate_analyzer_tab,
     rescan_input_devices, set_input_device, input_device_for,
     setup_logging, get_log_file,
-    settings_to_sizing_preset, settings_to_gcode_presets,
+    settings_to_sizing_preset, settings_to_gcode_presets, file_name_part, presets_in_file,
 )
 
 # Initialize translations BEFORE importing UI modules. Any module-level
@@ -29,7 +29,10 @@ from config import (
 from i18n import init_translation
 init_translation(load_settings().get("language", "en"))
 
-from svg_engine import check_for_oversized_engravings, try_nest_partial, generate_svg_from_placed, nest_with_zones  # noqa: E402
+from svg_engine import (  # noqa: E402
+    check_for_oversized_engravings, try_nest_partial, generate_svg_from_placed, nest_with_zones,
+    should_have_center_hole, get_disc_diameter,
+)
 from gcode_engine import generate_gcode_from_placed  # noqa: E402
 import tkinter.font as tkfont  # noqa: E402
 from ui_dialogs import (  # noqa: E402
@@ -38,7 +41,7 @@ from ui_dialogs import (  # noqa: E402
     ImportPresetsWindow, ExportPresetsWindow, WebImportPresetsWindow, ImportTargetWindow,
     PolygonDrawWindow, GcodeSettingsWindow,
     UserGuideWindow, AboutDialog, PadNotesWindow, NestingPreviewWindow,
-    JobHistoryWindow, gcode_file_note, WelcomeWindow, QuickStartWindow
+    JobHistoryWindow, gcode_file_note, xtool_file_note, WelcomeWindow, QuickStartWindow
 )
 from library_features import LibraryFeaturesMixin  # noqa: E402
 from tooling_tab import ToolingTabMixin  # noqa: E402
@@ -268,6 +271,9 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         # decide whether to auto-home or skip. Reset on Machine > Reset
         # (soft-reset loses position).
         self._falcon_homed_this_session = False
+        # Parked at the back left for the camera and not moved since
+        # (_move_laser_aside): Frame & Cut then asks for a move first.
+        self._laser_parked_aside = False
 
         # --- Scrap Mode Session State ---
         self.scrap_session = {
@@ -410,6 +416,9 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                 self.set_background_color(widget, color)
 
     def create_menus(self):
+        # One tick, in the Options menu of both tabs that write SVGs.
+        self.xtool_mode_var = tk.BooleanVar(value=bool(self.settings.get("xtool_mode", False)))
+
         # --- Pad Generator Menu ---
         self.pad_menu = tk.Menu(self.root)
         
@@ -435,6 +444,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         pad_options_menu.add_separator()
         pad_options_menu.add_command(label=_("G-code Settings..."), command=self.open_gcode_settings_window)
         pad_options_menu.add_separator()
+        pad_options_menu.add_checkbutton(label=_("xTool Compatibility Mode"), variable=self.xtool_mode_var,
+                                         command=self._on_xtool_mode_changed)
 
         # Machine submenu — direct Falcon serial control + camera
         # setup. Gated behind the Feature Set experimental toggle;
@@ -459,6 +470,13 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                 label=_("Camera-Polygon Inset Margin..."),
                 command=self._on_machine_inset_settings)
             self._machine_menu_indices['inset'] = (
+                machine_menu.index('end'))
+            self.laser_aside_var = tk.BooleanVar(
+                value=self.settings.get("camera_move_laser_aside", False))
+            machine_menu.add_checkbutton(
+                label=_("Move Laser Aside for Camera"), variable=self.laser_aside_var,
+                command=lambda: self._save_checkbox("camera_move_laser_aside", self.laser_aside_var))
+            self._machine_menu_indices['laser_aside'] = (
                 machine_menu.index('end'))
             machine_menu.add_command(
                 label=_("Framing Power..."),
@@ -522,6 +540,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         tooling_options_menu = tk.Menu(self.tooling_menu, tearoff=0)
         self.tooling_menu.add_cascade(label=_("Options"), menu=tooling_options_menu)
         tooling_options_menu.add_command(label=_("Settings..."), command=self._open_tooling_gcode_settings)
+        tooling_options_menu.add_checkbutton(label=_("xTool Compatibility Mode"), variable=self.xtool_mode_var,
+                                             command=self._on_xtool_mode_changed)
         # Camera Calibration lives in Pad Maker > Options > Machine —
         # it's a calibration workflow that produces a card as a
         # byproduct of running it, not a standalone tool, so it doesn't
@@ -651,8 +671,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         and Linux, 2026-11-11)."""
         try:
             dropped = self._cancel_width_restore("superseded: the Analyzer was selected again")
-            if getattr(self, '_analyzer_widened', None):
-                return
+            widened = getattr(self, '_analyzer_widened', None)
             screen_w = self.root.winfo_screenwidth()
             # the decision is by what ONE row needs, whatever the strip stands at now
             self._toner_strip_two_rows(False)
@@ -673,9 +692,20 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
             if new_w <= cur_w:
                 return
             self.root.geometry(f"{new_w}x{h}")
-            self._analyzer_widened = (cur_w, new_w)
+            # widened before, and still that wide: leaving goes back to the width it had at first
+            self._analyzer_widened = (widened[0] if widened and widened[1] == cur_w else cur_w, new_w)
         except tk.TclError:
             pass
+
+    def _analyzer_strip_changed(self):
+        """The strip shows more or less than it did (a loaded preset's name, its microphone and
+        Unload): make room for it, as on selecting the tab. Until 2026-12-26 only selecting did,
+        and with a preset loaded Capture was off the page at the window's own size."""
+        try:
+            if self.notebook.select() == str(self.toner_tab_frame):
+                self._widen_for_analyzer()
+        except (AttributeError, tk.TclError):
+            pass            # the tabs are still being built
 
     def _unwiden_after_analyzer(self):
         """On leaving the Analyzer tab: the width goes back to what it was
@@ -1301,7 +1331,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         # camera; the app's own live preview must not be holding it.
         self._release_live_camera()
         dialog = PolygonDrawWindow(self.root, unit=unit,
-                                     settings=self.settings)
+                                     settings=self.settings,
+                                     before_camera=self._move_laser_aside)
         # Camera-captured / overlay-traced polygons come back in
         # absolute machine-mm; adopt those (inset + LB-machine
         # tracking applied inside _adopt_camera_polygon).
@@ -1444,6 +1475,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
 
         # Center button label shows its internal state (off/ctr)
         center_btn = self._edge_bias_buttons.get("center")
+        if active in ("off", "center"):             # at start too, where nothing has been pressed yet
+            self._last_center_mode = active
         if center_btn:
             last_center = getattr(self, '_last_center_mode', 'off')
             center_btn.configure(text=_("off") if last_center == "off" else _("ctr"))
@@ -1712,6 +1745,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
 
         if not pads:
             messagebox.showinfo(_("Session Complete"), _("All pads have been placed!"))
+            self._clear_scrap_session()
             return None
 
         placed, remaining, any_placed = try_nest_partial(
@@ -1975,6 +2009,13 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
             messagebox.showerror(_("Error"), _("No valid pad sizes entered."))
             return None
 
+        for material in (m for m, v in self.material_vars.items() if v.get() and m != 'adhesive_ring'):
+            for size in sorted(p['size'] for p in pads):
+                if should_have_center_hole(size, hole_dia, self.settings) and hole_dia >= get_disc_diameter(size, material, self.settings):
+                    messagebox.showerror(_("Error"), _("A {hole} mm center hole is too big for the {size} mm pad.").format(
+                        hole=f"{hole_dia:g}", size=f"{size:g}"))
+                    return None
+
         if rejected:
             shown = "\n".join(f"  • {ln}" for ln in rejected[:10])
             if len(rejected) > 10:
@@ -2055,6 +2096,10 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         if not base:
             messagebox.showerror(_("Error"), _("Please enter a base filename."))
             return None
+        if file_name_part(base) != base:                # the name the files get, shown where it was typed
+            base = file_name_part(base)
+            self.filename_entry.delete(0, tk.END)
+            self.filename_entry.insert(0, base)
 
         card_paper_dims = self._get_card_paper_dimensions_mm()
 
@@ -2327,7 +2372,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
             self._record_job("svg", generated, pads, params,
                              placed_count=last_placed, save_dir=save_dir)
             save_settings(self.settings)
-            messagebox.showinfo(_("Done"), _("SVG files generated successfully."))
+            messagebox.showinfo(_("Done"), _("SVG files generated successfully.") + xtool_file_note(self.settings))
 
         except Exception as e:
             print(f"An error occurred during SVG generation: {e}")
@@ -2376,6 +2421,15 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                         _("Current session is for {material}.\n"
                         "Clear session to switch materials.").format(material=self.scrap_session['material']))
                     return
+                # A session started by Frame & Cut has no folder yet (as in _scrap_begin_partial)
+                if not self.scrap_session.get('save_dir'):
+                    save_dir = filedialog.askdirectory(
+                        title=_("Select Folder to Save SVGs"),
+                        initialdir=self.settings.get("last_output_dir", ""))
+                    if not save_dir:
+                        return
+                    self.settings["last_output_dir"] = save_dir
+                    self.scrap_session['save_dir'] = save_dir
                 hole_dia = self.scrap_session['hole_dia']
 
             # The box is live: nest what it says now, minus what's already cut.
@@ -2383,6 +2437,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
 
             if not pads:
                 messagebox.showinfo(_("Session Complete"), _("All pads have been placed!"))
+                self._clear_scrap_session()
                 return
 
             # Attempt partial placement
@@ -2435,6 +2490,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                     _("Placed {placed_count} pads on scrap #{scrap_num}.\n\n"
                     "All pads placed! Session complete.\n"
                     "Files saved to: {save_dir}").format(placed_count=placed_count, scrap_num=scrap_num, save_dir=save_dir))
+                self._clear_scrap_session()     # done: the next list starts fresh
             else:
                 self._show_scrap_continue_dialog(placed_count, scrap_num, remaining_count)
 
@@ -2466,6 +2522,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
             supported_materials = [m for m, var in self.material_vars.items() if var.get() and m != "exact_size"]
             if not supported_materials:
                 messagebox.showwarning(_("No Materials Selected"), _("Please select at least one material (G-code not supported for Exact Size)."))
+                return
+            if not self._laser_values_ok(supported_materials, params):
                 return
 
             use_preview = self.preview_var.get()
@@ -2577,6 +2635,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                     "(G-code not supported for Exact Size)"))
                 return
             material = selected_materials[0]
+            if not self._laser_values_ok([material], params):
+                return
 
             # Get scrap dimensions (polygon or rectangle)
             mat_w, mat_h, mat_polygon = self._get_material_dimensions(
@@ -2630,6 +2690,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                     "All pads placed! Session complete.\n"
                     "Files saved to: {save_dir}").format(placed_count=placed_count, scrap_num=scrap_num, save_dir=save_dir)
                     + "\n\n" + gcode_file_note())
+                self._clear_scrap_session()     # done: the next list starts fresh
             else:
                 # The flag goes by position: several suites stand in for this
                 # dialog with a `lambda *args`, which takes no keywords.
@@ -2832,7 +2893,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         # Delete individual preset
         selected_preset = self.pad_preset_var.get()
 
-        if not selected_preset or selected_preset.startswith("Load"):
+        if not selected_preset or selected_preset == _("Load Pad Preset"):
             messagebox.showwarning(_("Delete Error"), _("Please load a set to delete."))
             return
 
@@ -2885,6 +2946,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
             imported_presets = read_json(filepath)
             if not isinstance(imported_presets, dict):
                 raise TypeError("File is not a valid preset dictionary.")
+            imported_presets = presets_in_file(
+                imported_presets, lambda p: isinstance(p, str) or (isinstance(p, dict) and isinstance(p.get("pads"), str)))
 
             target_lib = ImportTargetWindow(self.root, list(self.pad_presets.keys())).get_target_library()
             if not target_lib:
@@ -2943,6 +3006,18 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                 "key_height_library.json, screw_specs.json, toner_data.json"))
             return
 
+        damaged = []
+        for name in found_files:
+            try:
+                if not isinstance(read_json(os.path.join(folder, name)), dict):
+                    damaged.append(name)
+            except (OSError, ValueError):
+                damaged.append(name)
+        if damaged:
+            messagebox.showerror(_("Import Error"), _("These files are damaged, so nothing was imported:\n\n{files}").format(
+                files="\n".join(f"  • {f}" for f in damaged)))
+            return
+
         file_list = "\n".join(f"  • {f}" for f in found_files)
         msg = _("The following files will be imported and will REPLACE your current settings:\n\n"
                 "{file_list}\n\n"
@@ -2951,7 +3026,12 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         if not messagebox.askyesno(_("Confirm Import"), msg):
             return
 
+        # A recording not saved yet: where does it go? The Analyzer's library is about to be reloaded.
+        if not self._toner_settle_unsaved_run("load"):
+            return
+
         try:
+            self._toner_flush_save()
             import_config_files(folder, found_files)
 
             # Reload all data from the newly imported files
@@ -2972,6 +3052,7 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
 
             # Update UI elements that depend on settings
             self.refresh_widgets_from_settings()
+            self._rebuild_tabs_from_settings()
             self.apply_resonance_theme()
 
             messagebox.showinfo(_("Import Complete"),
@@ -3426,6 +3507,23 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         save_settings(self.settings)
         return self.open_welcome()
 
+    def report_damaged_files(self):
+        """Name the saved files that could not be read at this launch, and say
+        that a copy was kept: the program opens without what was in them, and
+        until 2026-12-26 nobody was told. From the real launch path only, like
+        maybe_show_welcome."""
+        import config
+        damaged = dict(config.damaged_files)
+        config.damaged_files.clear()
+        if not damaged:
+            return
+        message = _("Some saved files are damaged and could not be read:\n\n{files}").format(
+            files="\n".join(f"  • {name}" for name in damaged))
+        if all(damaged.values()):
+            message += "\n\n" + _("A copy of each was kept, ending in .corrupt.bak. "
+                                  "Help > Open Log File shows the folder.")
+        messagebox.showwarning(_("Damaged File"), message)
+
     def _open_log_file(self):
         """Show the log file selected in the system file manager.
 
@@ -3524,11 +3622,35 @@ $driveEject.Namespace(17).ParseName("{drive_letter}").InvokeVerb("Eject")
         except Exception:
             return False
 
+    def _on_xtool_mode_changed(self):
+        """Options > xTool Compatibility Mode: kept from the click on."""
+        self.settings["xtool_mode"] = bool(self.xtool_mode_var.get())
+        save_settings(self.settings)
+
     def update_ui_from_settings(self):
         self.unit_label.config(text=_("Width ({units}):").format(units=self.settings['units']))
         self.height_label.config(text=_("Height ({units}):").format(units=self.settings['units']))
         # Sizing Rules can switch the adhesive ring material on or off.
         self._refresh_adhesive_ring_ui()
+
+    def _rebuild_tabs_from_settings(self):
+        """Build the Tooling, Tuner and Analyzer tabs again after an import. They read their
+        settings, and the Analyzer its tone library, only while being built, and write them back:
+        until 2026-12-26 the old values replaced the imported ones on exit, and the old tone
+        library replaced the imported one at the next capture. The import runs from the Pad Maker
+        tab, so neither audio tab is running."""
+        self._toner_library_close()
+        mic_checked = self._toner_mic_checked
+        for frame, init, create in (
+                (self.tooling_tab_frame, self._init_tooling_state, self.create_tooling_tab),
+                (self.tuner_tab_frame, self._init_tuner_state, self.create_tuner_tab),
+                (self.toner_tab_frame, self._init_toner_state, self.create_toner_tab)):
+            for child in frame.winfo_children():
+                child.destroy()
+            init()
+            create(frame)
+        self._toner_mic_checked = mic_checked        # its notice shows once per run of the app
+        self._refresh_machine_ui_state()             # the new Tooling buttons' Frame & Cut
 
     def refresh_widgets_from_settings(self):
         """Repopulate main-tab widgets from self.settings after an import.
@@ -3540,6 +3662,7 @@ $driveEject.Namespace(17).ParseName("{drive_letter}").InvokeVerb("Eject")
         Options-Apply where resetting mid-session sheet edits would be rude.
         """
         self.update_ui_from_settings()
+        self.xtool_mode_var.set(bool(self.settings.get("xtool_mode", False)))
         self.width_entry.delete(0, tk.END)
         self.width_entry.insert(0, self.settings["sheet_width"])
         self.height_entry.delete(0, tk.END)
@@ -3998,7 +4121,7 @@ if __name__ == '__main__':
     # suite) reaches this line. On an after(), so the main window is up
     # first and startup is no slower.
     if not tour:
-        root.after(600, app.maybe_show_welcome)
+        root.after(600, lambda: (app.report_damaged_files(), app.maybe_show_welcome()))
 
     if tour == 'all':
         # Full walk: every tab and dialog, screenshot each when --shots is

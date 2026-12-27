@@ -154,6 +154,7 @@ class App(MachineControlMixin):
         self.falcon_port = "TEST"
         self._falcon_detect_attempted = True
         self._falcon_homed_this_session = False
+        self._laser_parked_aside = False
         self.custom_polygon = None
         self.custom_polygon_outline = None
         self._custom_polygon_lb_machine = None
@@ -279,6 +280,31 @@ def position_opts_into_the_lid_question():
     assert machine(lambda: app._frame_cut_position(run), script=["cancelled"]) is None
 check("position: the jog-only dialog streams nothing, opts into the lid question, carries the Auto Locate target; "
       "cancelled stops the run", position_opts_into_the_lid_question)
+
+
+def a_parked_laser_is_moved_first():
+    app = App(_laser_parked_aside=True)
+    run = FrameCutRun(sender=object())
+    assert machine(lambda: app._frame_cut_position(run), script=["cancelled"]) is None
+    assert runs[0]["kw"]["require_jog_first"] is True and app._laser_parked_aside is True, "a cancel moved nothing"
+    assert machine(lambda: app._frame_cut_position(run)) is True and app._laser_parked_aside is False
+    machine(lambda: app._frame_cut_position(run))
+    assert runs[-1]["kw"]["require_jog_first"] is False, "the head may have been pushed there by hand"
+check("position: a laser parked at the back for the camera has to be moved before Start Frame, once",
+      a_parked_laser_is_moved_first)
+
+
+def homing_in_any_of_the_windows_is_remembered():
+    for step in ("_frame_cut_position", "_frame_cut_frame", "_frame_cut_cut"):
+        app = App()
+        run = FrameCutRun(sender=object(), material="felt", framing_lines=["M5"], gcode_text="M5", g92=(0.0, 0.0),
+                          tooling_job=lambda: None, job={})
+        machine(lambda: getattr(app, step)(run))
+        assert app._falcon_homed_this_session is False
+        runs[0]["kw"]["on_homed"]()
+        assert app._falcon_homed_this_session is True, step
+check("homing from the position, framing or cut window is remembered for the next run",
+      homing_in_any_of_the_windows_is_remembered)
 
 
 def pad_job_on_a_camera_scrap():

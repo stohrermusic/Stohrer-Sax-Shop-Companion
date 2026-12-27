@@ -307,3 +307,13 @@ Matt: "plus leave a note out by hand", after reading that a sibling program has 
 Choices made without asking, each the plainest one: a right-click menu (the chart had no other free gesture: a click highlights a run); the note goes from every run on the chart, not from one; the list is in memory and belongs to the runs shown, so a load, an unload or a new comparison starts clean, as the highlight does. Not done, and offered to Matt: saving the list with the preset, so a horn's stray note stays out for good.
 
 Gates: `test_intonation` (`without_notes`), `test_intonation_chart` (`note_at`), `test_analyzer_tab` (the menu's items, two notes, the export, a redraw, put back, a change of runs, the presets untouched).
+
+## The audit's Analyzer fixes (2026-12-26)
+
+- **A run kept for now ("Keep for now") survives Done** on the capture summary, New Preset and Mutate; each settles it through `_toner_settle_unsaved_run` first.
+- **The library's buttons wait while a capture runs** (Load, Capture, Record first, Compare, New Preset, Mutate, Rename, Edit Notes, Delete, Import Audio File): loading another preset in the middle filed the rest of the notes under it.
+- **`TonerEngine.start(keep_clock=True)`** when a capture is on: the engine restarts on coming back to the tab and the audio clock went to zero, so the note being recorded waited for as long as the whole run had already lasted.
+- **The strip asks for room whenever what it shows changes** (`main._analyzer_strip_changed`, called from `_toner_update_load_unload_btn`), not only on selecting the tab: a loaded preset's name, microphone and Unload pushed Capture off the page at the window's own size. Leaving the tab still goes back to the first width.
+- **Accents on the PNG chart**: Pillow's built-in font has no accented letters and drew boxes. A text with one is drawn in a system font (`intonation_chart._font_for`); a chart without them is byte for byte as before.
+- **Import presets takes tone presets only** (`toner_engine.tone_presets_only`): a pad preset file went in and broke the list.
+- Not changed, for Matt: a second capture on a loaded preset writes no WAV. Recording it would let the re-analysis at the end replace the first captures.

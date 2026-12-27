@@ -1292,6 +1292,7 @@ class TunerTabMixin:
                 mic_combo = ttk.Combobox(mic_row, textvariable=mic_var,
                                          values=dev_names, state="readonly", width=35)
                 mic_combo.pack(side="left")
+                mic_combo.device_var = mic_var      # a box shows nothing once its variable is collected
                 add_tooltip(mic_combo,
                             _("Pick a specific input device, or System "
                               "Default to use whatever your OS has selected. "

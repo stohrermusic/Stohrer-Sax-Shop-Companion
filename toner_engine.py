@@ -385,8 +385,9 @@ class TonerEngine:
     def set_sensitivity(self, value):
         self._sensitivity = max(0, min(100, int(value)))
 
-    def start(self, device=None):
-        """Start audio capture. Returns (success, error_message)."""
+    def start(self, device=None, keep_clock=False):
+        """Start audio capture. Returns (success, error_message). `keep_clock` leaves the
+        audio clock where it stood, for a capture that goes on after a pause."""
         if not AUDIO_AVAILABLE:
             return False, "Audio libraries not available.\nInstall numpy and sounddevice:\n  pip install numpy sounddevice"
 
@@ -397,7 +398,8 @@ class TonerEngine:
         self._window = np.hanning(FFT_SIZE).astype(np.float32)
         self._last_device = device
         self._stale_count = 0
-        self._samples_in = 0
+        if not keep_clock:
+            self._samples_in = 0
         self.last_error = None
 
         if self.synthetic_hz:
@@ -2133,6 +2135,25 @@ def unwrap_tone_import(data):
     return data
 
 
+def tone_presets_only(data):
+    """An unwrapped import file, flat or nested, with only its tone presets (a dict with a list of
+    sessions, or a horn type): any JSON file was taken before, a pad preset file's lists too.
+    Raises TonePresetsImportError when the file holds something and none of it is one."""
+    def is_preset(p):
+        return isinstance(p, dict) and isinstance(p.get("sessions", []), list) and ("sessions" in p or "horn_type" in p)
+    kept = {}
+    for name, value in data.items():
+        if is_preset(value):
+            kept[name] = value
+        elif isinstance(value, dict):
+            presets = {k: v for k, v in value.items() if is_preset(v)}
+            if presets or not value:
+                kept[name] = presets
+    if data and not kept:
+        raise TonePresetsImportError("no tone preset in the file")
+    return kept
+
+
 # ---------------------------------------------------------------------------
 # The Key Heights link (2026-11-11). Matt: "analyzer should have an option to enter in
 # key heights, and to link a horn to an entry in the key heights library"; "that link
@@ -2192,7 +2213,7 @@ def load_tone_presets(filepath):
             from config import read_json
             data = read_json(filepath)
             if not isinstance(data, dict):
-                return {DEFAULT_LIBRARY: {}}
+                raise TypeError("not a preset library")
 
             # Check if this is the old flat format (preset names at top level
             # with a 'sessions' LIST inside — in nested format the values

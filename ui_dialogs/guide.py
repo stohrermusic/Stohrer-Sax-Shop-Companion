@@ -627,7 +627,7 @@ class UserGuideWindow(tk.Toplevel):
 
     def _fig_kerf(self, cv, W, H):
         """A kerf test disc in the hole it came out of, the gap drawn wide so
-        it can be seen: kerf = hole minus disc."""
+        it can be seen: hole minus disc is the gap on both sides, two kerfs."""
         from svg_engine import KERF_TEST_DIAMETERS
         hole_d = KERF_TEST_DIAMETERS[1]
         shown_gap = 1.0                     # mm, exaggerated for the picture
@@ -649,7 +649,7 @@ class UserGuideWindow(tk.Toplevel):
         cv.create_text(tx, cy - 10, anchor="w", fill=ink, font=("Helvetica", 9), width=tw,
                        text=_("disc: measure its diameter"))
         cv.create_text(tx, cy + 10, anchor="w", fill=ink, font=("Helvetica", 9, "bold"), width=tw,
-                       text=_("kerf = hole − disc"))
+                       text=_("kerf = (hole − disc) ÷ 2"))
         cv.create_text(tx, cy + 30, anchor="w", fill=self.FIGURE_FAINT, font=("Helvetica", 8), width=tw,
                        text=_("(the gap is drawn wider than it really is)"))
         cv.create_text(cx, H - 6, anchor="s", width=2 * (rh + 40), justify="center",
@@ -756,8 +756,8 @@ class UserGuideWindow(tk.Toplevel):
         self._bullet(_("\"max\" as the quantity (18.0 x max) fills the rest of the sheet with "
                     "that size. Only one \"max\" line per sheet."))
         self._bullet(_("Exact size cuts the disc at the size typed, with no offset. SVG only."))
-        self._bullet(_("Sizes and sheet are in the unit set in Sizing Rules (in, mm or cm). "
-                    "Files are always in mm."))
+        self._bullet(_("Pad sizes and files are always in mm; the sheet uses the unit set in "
+                    "Sizing Rules."))
 
         self._sub(_("Sizing Rules"))
         self._body(_("Options > Sizing Rules... decides how big each disc is for the pad "
@@ -862,10 +862,10 @@ class UserGuideWindow(tk.Toplevel):
                   "material and each step: engraving, center hole, outer cut."))
         self._bullet(_("Engraving mode: Line (single stroke) or Filled. Fill density and overscan "
                     "apply to Filled."))
-        self._bullet(_("Kerf width: enter the full measured kerf (LightBurn asks for half). When "
-                       "outputting G-code or using Frame & Cut, the app compensates every cut, in "
-                       "the appropriate direction, automatically. Measure it with Tooling > Kerf "
-                       "Test."))
+        self._bullet(_("Kerf width: enter the number the Kerf Test gives you (LightBurn and xTool Studio "
+                       "ask for half of it). When outputting G-code or using Frame & Cut, the app "
+                       "compensates every cut, in the appropriate direction, automatically. Measure "
+                       "it with Tooling > Kerf Test."))
         self._bullet(_("Air assist per step, return-to-home speed, and Cut grouping: by layer "
                     "(all engravings, all holes, all cuts) or by pad."))
         self._bullet(_("Each material has its own presets: Load, Save, Rename, Delete."))
@@ -907,6 +907,20 @@ class UserGuideWindow(tk.Toplevel):
                      "for your SVG outputs, and then set LightBurn to always treat that color as "
                      "the same type of layer, saving you time."))
 
+        self._sub(_("xTool lasers"))
+        self._body(_("Tick Options > xTool Compatibility Mode (Pad Maker or Tooling). Every SVG is then "
+                     "ready for xTool Studio, which can nest your pads on your scraps:"))
+        self._steps([
+            _("Generate SVG, on a sheet big enough for every pad."),
+            _("Import the file in xTool Studio. If it asks to scale it, keep the size."),
+            _("Press Ungroup once, then Nest."),
+            _("Mark your scraps, one or several: Extract outline finds them with the camera, "
+              "Draw area draws them. Start nesting."),
+            _("Set the lines to Cut, with your material's speed and power."),
+        ])
+        self._bullet(_("Pads that do not fit land to the right, and would be cut there. Select them and "
+                       "switch Output off."))
+
         self._sub(_("Machine integration"))
         self._steps([
             _("File > Feature Set..., under Experimental / In Progress: tick \"Direct machine "
@@ -945,6 +959,8 @@ class UserGuideWindow(tk.Toplevel):
         ])
         self._bullet(_("This unlocks \"Get from camera\", the shape dialog's live overlay, Try "
                     "Auto Locate, Re-capture from camera and \"Live camera preview\"."))
+        self._bullet(_("Options > Machine > Move Laser Aside for Camera: homes, then parks at the back "
+                    "left before a capture."))
         self._bullet(_("Live camera preview closes while another window needs the camera "
                     "and returns with the next Frame & Cut."))
         self._bullet(_("\"Camera #1 could not be opened; showing camera #2.\": the saved camera is "
@@ -1002,9 +1018,9 @@ class UserGuideWindow(tk.Toplevel):
         self._steps([
             _("Pick the material and cut the test: three discs, 10, 20 and 30 mm."),
             _("Pop the discs out and measure each hole and disc with calipers."),
-            _("Kerf = hole diameter minus disc diameter."),
-            _("Enter that full kerf in G-code Settings (LightBurn asks for half). The app "
-              "compensates every cut."),
+            _("Kerf = (hole diameter − disc diameter) ÷ 2."),
+            _("Enter that number in G-code Settings. The app does the rest. (LightBurn asks "
+              "for half of it.)"),
         ])
         self._bullet(_("It cuts at the material's settings; untick \"Use existing G-code settings "
                     "for this material\" to try others."))

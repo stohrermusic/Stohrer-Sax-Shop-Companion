@@ -258,13 +258,13 @@ def get_input_devices():
         return devices
     except Exception:
         return []
-APP_VERSION = "3.01"
+APP_VERSION = "3.1"
 
 def _detect_build_date():
     # In a PyInstaller-frozen build, the exe's mtime is the build time —
     # preserved across zip/installer copies on all three platforms.
     # Falls back to the manual date when running from source.
-    manual = "2026-11-26"
+    manual = "2026-12-27"
     if getattr(sys, 'frozen', False):
         try:
             import datetime
@@ -603,6 +603,44 @@ GCODE_CUT_ONLY_KEYS = (
 )
 
 
+def presets_in_file(data, is_preset):
+    """The presets a preset file holds, by name. An export is flat; a copy of the program's own
+    library file has the libraries around them, and those come out as the export writes them,
+    "[library] name". What is not a preset is left out; a file with none raises TypeError."""
+    found = {}
+    for name, value in data.items() if isinstance(data, dict) else ():
+        if is_preset(value):
+            found[name] = value
+        elif isinstance(value, dict):
+            found.update({f"[{name}] {inner}": v for inner, v in value.items() if is_preset(v)})
+    if data and not found:
+        raise TypeError("File is not a valid preset dictionary.")
+    return found
+
+
+def file_name_part(text):
+    """`text` as part of a file name: what the system does not allow in one becomes "-". Windows took
+    "Bari: low" as an empty file called "Bari" and a stream nobody sees, and "a/b" is a folder."""
+    bad = '<>:"/\\|?*' if sys.platform == "win32" else "/"
+    return "".join("-" if c in bad or ord(c) < 32 else c for c in text)
+
+
+def unusable_laser_operations(mat_settings, operations=("engraving", "filled_engraving", "hole", "cut")):
+    """The operations of a material's G-code settings whose numbers no laser can run: a speed of 0
+    or less (written as F0 or F-100, which stops the job with an error) or a power outside 0-100."""
+    bad = []
+    for op in operations:
+        if f"{op}_speed" not in mat_settings:       # adhesive rings are only cut
+            continue
+        try:
+            fine = float(mat_settings[f"{op}_speed"]) > 0 and 0 <= float(mat_settings.get(f"{op}_power", 0)) <= 100
+        except (TypeError, ValueError):
+            fine = False
+        if not fine:
+            bad.append(op)
+    return bad
+
+
 def engraving_is_set(speed, power):
     """True when an engraving speed and power are usable.
 
@@ -781,6 +819,10 @@ DEFAULT_SETTINGS = {
     "last_output_dir": "",
     "resonance_clicks": 0, 
     "compatibility_mode": False,
+    # Options > xTool Compatibility Mode: every SVG written for xTool Studio
+    # (svg_engine, "XTOOL STUDIO MODE"). Not part of a sizing preset: it says
+    # which laser the shop has, and loading a preset must not turn it off.
+    "xtool_mode": False,
     
     # DART / STAR SETTINGS
     "darts_enabled": True,
@@ -1098,6 +1140,7 @@ DEFAULT_SETTINGS = {
         "serial": False,
         "reed": True,
         "ligature": False,
+        "mic_position": False,
         "room": False,
         "preamp": False,
         "notes": True,
@@ -1227,6 +1270,10 @@ DEFAULT_SETTINGS = {
     # from being placed where a chunk of leather might actually be
     # missing relative to what the camera reported.
     "camera_polygon_inset_mm": 3.0,
+    # Options > Machine: home the laser and park it at the back left of the
+    # bed before the shape dialog uses the camera. Off by default: nobody's
+    # machine starts moving by itself after an update.
+    "camera_move_laser_aside": False,
     # Bias applied to Otsu's auto-threshold in scrap-outline detection
     # (CameraCaptureDialog slider). 0 = use Otsu as-is. Positive =
     # less sensitive (raise threshold), negative = more sensitive.
@@ -1503,18 +1550,35 @@ def _write_json_atomic(path, data):
         json.dump(data, f, indent=2)
     os.replace(tmp_path, path)
 
+# The files found damaged while loading: {name: the name of its copy, or None if none
+# could be made}. The app tells the user at launch (main.report_damaged_files).
+damaged_files = {}
+
+
 def _preserve_corrupt_file(path):
     """Keep a copy of an unparseable config file before defaults take over.
 
     Without this, the next save would permanently overwrite data that
-    might be hand-recoverable (e.g. a truncated preset library).
+    might be hand-recoverable (e.g. a truncated preset library). An earlier
+    copy is never overwritten: different damage gets a copy of its own.
     """
+    name = os.path.basename(path)
+    damaged_files[name] = None
     try:
-        backup = path + ".corrupt.bak"
-        if os.path.exists(path) and not os.path.exists(backup):
+        with open(path, 'rb') as f:
+            raw = f.read()
+        backup, n = path + ".corrupt.bak", 1
+        while os.path.exists(backup):
+            with open(backup, 'rb') as f:
+                if f.read() == raw:
+                    break
+            n += 1
+            backup = f"{path}.{n}.corrupt.bak"
+        else:
             shutil.copy2(path, backup)
             logging.getLogger(__name__).warning(
                 "Could not parse %s — copy preserved at %s", path, backup)
+        damaged_files[name] = os.path.basename(backup)
     except OSError as e:
         logging.getLogger(__name__).warning(
             "could not keep a copy of the unreadable %s before defaults replace it: %s", path, e)
@@ -1532,13 +1596,13 @@ def load_presets(file_path, preset_type_name="Preset"):
         try:
             data = read_json(file_path)
             if not isinstance(data, dict):
-                data = {}
-        except (json.JSONDecodeError, TypeError):
+                raise TypeError("not a preset library")
+        except (ValueError, TypeError):     # no JSON, or bytes no text has (both are ValueErrors)
             _preserve_corrupt_file(file_path)
             data = {}
 
-    # Migration logic for old flat files (legacy support)
-    if data and not any(isinstance(v, dict) for v in data.values()):
+    # Migration logic for old flat files (legacy support): each preset a line of text
+    if any(isinstance(v, str) for v in data.values()) and not any(isinstance(v, dict) for v in data.values()):
         print(f"Migrating old {preset_type_name} file...")
         new_data = {"My Presets": data}
         if save_presets(new_data, file_path):
@@ -1551,7 +1615,12 @@ def load_presets(file_path, preset_type_name="Preset"):
         else:
             return {}
 
-    return data if data else {}
+    # A library that is none (a number, a list) is left out; the others still load.
+    if not all(isinstance(v, dict) for v in data.values()):
+        _preserve_corrupt_file(file_path)
+        data = {k: v for k, v in data.items() if isinstance(v, dict)}
+
+    return data
 
 def save_presets(presets, file_path):
     try:

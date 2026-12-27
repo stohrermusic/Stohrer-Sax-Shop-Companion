@@ -8,16 +8,22 @@ from tkinter import messagebox, ttk, simpledialog
 
 
 from config import (
-    DEFAULT_SETTINGS, GCODE_CUT_ONLY_MATERIALS,
+    DEFAULT_SETTINGS, GCODE_CUT_ONLY_MATERIALS, unusable_laser_operations,
 )
 
-from .common import DIALOG_BG, add_tooltip, add_tooltips, bind_mousewheel
+from .common import DIALOG_BG, add_tooltip, add_tooltips, bind_mousewheel, laser_values_message
 import ui_dialogs as _pkg   # the dialogs suites stand in for are looked up through the package at call time
 
 
 # ==========================================
 # G-CODE SETTINGS DIALOG
 # ==========================================
+
+def _fill_density(spacing):
+    """The Fill density slider's place (0 to 100) for a line spacing in mm: 0.3 is 0, 0.08 is 100.
+    Rounded, so a place saved comes back as itself; cut off, it slipped a step on half of them."""
+    return max(0, min(100, round((0.3 - spacing) / 0.22 * 100)))
+
 
 class GcodeSettingsWindow:
     """Dialog for configuring G-code laser settings per material."""
@@ -363,9 +369,7 @@ class GcodeSettingsWindow:
         current_spacing = mat_settings.get("filled_line_spacing", default_spacing)
         # Map line spacing to density: less=0.3mm, more=0.08mm
         # Slider value 0-100, density = 0.3 - (slider/100) * 0.22
-        density_val = int((0.3 - current_spacing) / 0.22 * 100)
-        density_val = max(0, min(100, density_val))
-        density_var = tk.IntVar(value=density_val)
+        density_var = tk.IntVar(value=_fill_density(current_spacing))
         self.vars[mat_key]['fill_density'] = density_var
 
         density_frame = tk.Frame(frame, bg=DIALOG_BG)
@@ -447,7 +451,7 @@ class GcodeSettingsWindow:
         self.vars[mat_key][op_key]['power'] = power_var
         self.vars[mat_key][op_key]['passes'] = passes_var
 
-        row_lbl = tk.Label(frame, text=op_label, bg=DIALOG_BG)
+        row_lbl = tk.Label(frame, text=_(op_label), bg=DIALOG_BG)
         row_lbl.grid(row=i, column=0, sticky="w", padx=5, pady=2)
         speed_ent = tk.Entry(frame, textvariable=speed_var, width=10)
         speed_ent.grid(row=i, column=1, padx=5, pady=2)
@@ -483,11 +487,10 @@ class GcodeSettingsWindow:
         kerf_unit = tk.Label(frame, text=_("mm"), bg=DIALOG_BG)
         kerf_unit.grid(row=kerf_row, column=2, sticky="w", padx=5, pady=(8, 2))
         add_tooltips(
-            _("Full kerf width measured from a calibration cut on this "
-            "material (hole ID minus disc OD). The app splits this in half "
-            "automatically — outer cuts expand by half-kerf, hole "
-            "cuts shrink by half-kerf. Note: LightBurn asks for half-kerf; "
-            "this dialog wants the full measured width."),
+            _("The width the beam removes. From the Kerf Test: (hole diameter "
+            "− disc diameter) ÷ 2. The app moves every cut by half of it, "
+            "discs outward and holes inward. LightBurn asks for half of this "
+            "number."),
             kerf_lbl, kerf_entry, kerf_unit,
         )
 
@@ -714,8 +717,7 @@ class GcodeSettingsWindow:
         v['filled_engraving']['passes'].set(int(g("filled_engraving_passes", 1)))
 
         spacing = g("filled_line_spacing", 0.15)
-        density_val = int((0.3 - spacing) / 0.22 * 100)
-        v['fill_density'].set(max(0, min(100, density_val)))
+        v['fill_density'].set(_fill_density(spacing))
 
         v['hole']['speed'].set(int(g("hole_speed", 300)))
         v['hole']['power'].set(g("hole_power", 30))
@@ -799,6 +801,7 @@ class GcodeSettingsWindow:
             title=_("Save {label} Preset").format(label=mat_label),
             intro=_("Save the current {label} fields as a preset.").format(label=mat_label),
         )
+        self._take_input_back()
         result = dlg.result
         if result is None:
             return
@@ -810,11 +813,19 @@ class GcodeSettingsWindow:
                                    "Fix it before saving as a preset.").format(label=mat_label),
                                  parent=self.top)
             return
+        if not self._laser_values_ok(mat_key, snapshot):
+            return
         self.gcode_presets.setdefault(mat_key, {})[target] = snapshot
         self.gcode_presets_save_callback()
         self.active_preset_name[mat_key] = target
         self._set_material_baseline(mat_key)
         self._refresh_gcode_preset_combo(mat_key, select=target)
+
+    def _take_input_back(self):
+        """After a window opened from this one: closing it lets the grab go, and the main window
+        behind could be used, a second G-code Settings opened over this one."""
+        if self.top.winfo_exists():
+            self.top.grab_set()
 
     def _on_rename_gcode_preset(self, mat_key):
         combo = self.preset_combos[mat_key]
@@ -831,6 +842,7 @@ class GcodeSettingsWindow:
             initialvalue=old,
             parent=self.top,
         )
+        self._take_input_back()
         if new is None:
             return
         new = new.strip()
@@ -882,9 +894,23 @@ class GcodeSettingsWindow:
 
     def _on_apply_clicked(self):
         """Apply button: warn about dirty materials, then commit + close."""
+        for mat_key, _label in self.active_materials:
+            if not self._laser_values_ok(mat_key, self._capture_material_to_dict(mat_key)):
+                return
         if not self._prompt_dirty(context="apply"):
             return
         self._on_save()
+
+    def _laser_values_ok(self, mat_key, values):
+        """False, once said, when a speed or power is one the laser cannot run. An engraving at
+        0 is not wrong: it means not set (engraving_is_set). A field that is no number is
+        reported by the save itself."""
+        for op in [] if values.get("_invalid") else unusable_laser_operations(values):
+            if "engraving" in op and values[f"{op}_speed"] == 0 and 0 <= values[f"{op}_power"] <= 100:
+                continue
+            messagebox.showerror(_("Invalid Input"), laser_values_message(mat_key, op), parent=self.top)
+            return False
+        return True
 
     def _on_cancel_clicked(self):
         """Cancel button / window X: warn about dirty materials, then close."""
@@ -1045,8 +1071,11 @@ class GcodeSettingsWindow:
 
         # Global G-code settings
         try:
-            self.settings["gcode_return_speed"] = self.return_speed_var.get()
-        except tk.TclError:
+            return_speed = self.return_speed_var.get()
+            if return_speed <= 0:
+                raise ValueError("a return speed of 0 or less")
+            self.settings["gcode_return_speed"] = return_speed
+        except (tk.TclError, ValueError):
             messagebox.showerror(_("Invalid Input"), _("Return speed must be a valid number."), parent=self.top)
             return
         self.settings["gcode_cut_grouping"] = self.grouping_var.get()
@@ -1085,9 +1114,7 @@ class GcodeSettingsWindow:
 
             # Reset fill density
             default_spacing = mat_defaults.get("filled_line_spacing", 0.15)
-            density_val = int((0.3 - default_spacing) / 0.22 * 100)
-            density_val = max(0, min(100, density_val))
-            self.vars[mat_key]['fill_density'].set(density_val)
+            self.vars[mat_key]['fill_density'].set(_fill_density(default_spacing))
 
             # Reset other operations
             for op_key, _label in self.OPERATIONS:
