@@ -179,6 +179,7 @@ Frame & Cut streams a job to the laser: nesting preview (Adjust consumes nothing
 **Framing must always use M4, never M3**, whatever the power: M4 drops the beam to zero when the head stalls at a vertex or while the user jogs, M3 holds full S and scorches the material. `tools/test_framing_power.py` asserts it for `generate_polygon_framing_gcode` and `generate_framing_gcode`.
 
 - **Machine menu** (Options > Machine) exists only with the `experimental_machine_menu` toggle and pyserial. Laser items (`MACHINE_MENU_LASER_ITEMS`) need only the toggle; camera items (`MACHINE_MENU_CAMERA_ITEMS`) need a calibration; Camera Calibration is always on. A new item goes in one tuple. Everything that uses the camera stays behind `_camera_capture_ready()`.
+- **Move Laser Aside for Camera** (`camera_move_laser_aside`, off by default): `_move_laser_aside` homes, then parks the head at the back left before the shape dialog uses the camera. Always home first (a gantry pushed by hand); a failure never stops the capture. Tests: `test_laser_aside`.
 - `falcon_sender._stream_loop` opens every stream with `G4 P0.01` (wait for `ok`) and `$X`. Test mocks answer the wake line with `ok`.
 
 History: `docs/decisions/machine-integration.md`.

@@ -48,9 +48,12 @@ class PolygonDrawWindow(tk.Toplevel):
     CLOSE_THRESHOLD = 15  # Pixels - how close to first point to auto-close
     OVERLAY_REFRESH_MS = 200  # 5 fps for the live camera underlay
 
-    def __init__(self, parent, unit="in", settings=None):
+    def __init__(self, parent, unit="in", settings=None, before_camera=None):
+        """`before_camera(window)`: called before the camera is used, until it
+        returns True (the laser is out of the way: main._move_laser_aside)."""
         super().__init__(parent)
         self.unit = unit
+        self._before_camera = before_camera
         self.polygon_closed = False
         self.result = None  # Will hold the final polygon or None if cancelled
 
@@ -238,6 +241,7 @@ class PolygonDrawWindow(tk.Toplevel):
                                   _("No cameras detected."), parent=self)
             return
 
+        self._clear_the_view()
         dlg = _pkg.CameraCaptureDialog(
             self, camera_index=cam_idx,
             calibration_path=camera_capture.default_calibration_path(),
@@ -272,6 +276,15 @@ class PolygonDrawWindow(tk.Toplevel):
         # capture); no state change needed here.
         self.status_var.set(
             _("Captured {n} points from camera").format(n=len(self.points)))
+
+    def _clear_the_view(self):
+        """Get the laser out of the picture, once per window: nothing else
+        can move it while this window is open."""
+        if self._before_camera is None:
+            return
+        if self._before_camera(self):
+            self._before_camera = None
+        self.grab_set()         # the "moving" window took it
 
     def _resolve_camera_index(self):
         """Same resolver pattern as the dialogs in main.py: persisted
@@ -352,6 +365,7 @@ class PolygonDrawWindow(tk.Toplevel):
                                   _("No cameras detected."), parent=self)
             self._show_camera_var.set(False)
             return
+        self._clear_the_view()
         self._camera_index = cam_idx
         self.status_var.set(_("Opening camera for overlay..."))
 
@@ -3163,7 +3177,7 @@ class FalconRunDialog(tk.Toplevel):
                   show_pause_resume=True, show_cut_button=True,
                   stop_needs_confirm=True, done_button_label=None,
                   require_jog_first=False, remind_lid_on_advance=False,
-                  auto_locate_target=None, is_homed=False):
+                  auto_locate_target=None, is_homed=False, on_homed=None):
         super().__init__(parent)
         self.title(title or _("Sending to Falcon"))
         self.configure(bg=DIALOG_BG)
@@ -3240,9 +3254,10 @@ class FalconRunDialog(tk.Toplevel):
         # before homing means MPos drift could send the head to the
         # wrong place. is_homed reflects the parent app's "homed in this
         # session" tracking; the dialog's own Home button updates it
-        # when homing succeeds.
+        # when homing succeeds, and on_homed() tells the app.
         self._auto_locate_target = auto_locate_target
         self._is_homed = is_homed
+        self._on_homed = on_homed
 
         # Hook up callbacks. Marshal each to the Tk thread.
         sender.on_status = lambda s: self.after(0, self._on_status, s)
@@ -3450,10 +3465,54 @@ class FalconRunDialog(tk.Toplevel):
             'Sleep': _("Sleeping"),
         }
         self._state_var.set(labels.get(state, state))
+        self._show_position(status)
+
+    def _show_position(self, status):
         mpos = status.get('mpos')
         if mpos:
             self._pos_var.set(
                 f"X {mpos[0]:7.2f}  Y {mpos[1]:7.2f}  Z {mpos[2]:7.2f}")
+
+    # Nothing streams once the run is finished, so no status report comes by
+    # itself: after a jog, Auto Locate or homing the window asks for the
+    # position until the head stands still (2026-12-27; until then the X Y Z
+    # line stayed where the stream had left it).
+    HEAD_POLL_MS = 250
+    HEAD_POLL_SILENT_MAX = 8
+    _head_after_id = None
+
+    def _follow_head(self):
+        if not self._finished:
+            return                  # the stream's own reports keep the line right
+        self._stop_following_head()
+        self._head_still = self._head_silent = 0
+        self._head_after_id = self.after(self.HEAD_POLL_MS, self._follow_head_tick)
+
+    def _follow_head_tick(self):
+        self._head_after_id = None
+        try:
+            st = self._sender.get_status(timeout=0.2)
+        except Exception as e:
+            mlog.warning("laser run: reading the position failed: %s", e)
+            return
+        if st:
+            self._head_silent = 0
+            self._show_position(st)
+            moving = st.get('state') in ('Jog', 'Run', 'Home', 'Hold')
+            self._head_still = 0 if moving else self._head_still + 1
+        else:
+            self._head_silent += 1
+        if self._head_still < 2 and self._head_silent < self.HEAD_POLL_SILENT_MAX:
+            self._head_after_id = self.after(self.HEAD_POLL_MS, self._follow_head_tick)
+
+    def _stop_following_head(self):
+        if self._head_after_id is not None:
+            self.after_cancel(self._head_after_id)
+            self._head_after_id = None
+
+    def destroy(self):
+        self._stop_following_head()
+        super().destroy()
 
     def _on_progress(self, sent, total):
         self._sent = sent
@@ -3554,6 +3613,14 @@ class FalconRunDialog(tk.Toplevel):
             self._resume_btn.config(state="disabled")
         except tk.TclError:
             pass
+        cut_btn = getattr(self, '_cut_btn', None)
+        if cut_btn is not None:
+            # The run is over: Cut has no pass left to finish and would only
+            # say it is waiting for one.
+            try:
+                cut_btn.config(state="disabled")
+            except tk.TclError:
+                pass
         try:
             # Post-stream rewire: button now means "advance to the
             # next step" (e.g. Start Frame →) — NOT the same as
@@ -3776,6 +3843,8 @@ class FalconRunDialog(tk.Toplevel):
         except Exception as e:
             mlog.warning("laser run: jog failed: %s", e)
             sent = False
+        if sent is not False:
+            self._follow_head()
         # If this dialog is gating its done-button on a jog click
         # (MANUAL-mode position confirmation), unlock it now, but only
         # for a jog that went out (2026-11-10): the sender says False when
@@ -3825,6 +3894,7 @@ class FalconRunDialog(tk.Toplevel):
             self._home_btn.config(state="disabled", text=_("Homing..."))
         except tk.TclError:
             return
+        self._stop_following_head()     # homing holds the port until it is done
         self._state_var.set(_("Homing..."))
         result = {}
 
@@ -3851,14 +3921,15 @@ class FalconRunDialog(tk.Toplevel):
                                        text=_("Home Laser ($H)"))
                 if result.get('ok'):
                     self._is_homed = True
-                    # Tell the parent app so other dialogs in this
-                    # session can also see "homed."
-                    parent = self.master
-                    if hasattr(parent, '_falcon_homed_this_session'):
-                        parent._falcon_homed_this_session = True
+                    # Tell the app, so the next Frame & Cut knows it too.
+                    # Until 2026-12-27 this looked for the app's flag on
+                    # the parent, which is the Tk root and never had it.
+                    if self._on_homed is not None:
+                        self._on_homed()
                     if self._auto_locate_btn is not None:
                         self._auto_locate_btn.config(state="normal")
                     self._state_var.set(_("Homing complete. MPos is now (0, 0)."))
+                    self._follow_head()
                 else:
                     self._state_var.set(_("Homing failed: {m}").format(
                         m=result.get('msg', '?')))
@@ -3892,6 +3963,7 @@ class FalconRunDialog(tk.Toplevel):
         self._state_var.set(_("Driving to polygon BL at MPos "
                               "({x:.1f}, {y:.1f}) …").format(
                                 x=target_x, y=target_y))
+        self._follow_head()
         if not self._has_jogged:
             self._has_jogged = True
             if self._finished:

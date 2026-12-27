@@ -271,6 +271,9 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         # decide whether to auto-home or skip. Reset on Machine > Reset
         # (soft-reset loses position).
         self._falcon_homed_this_session = False
+        # Parked at the back left for the camera and not moved since
+        # (_move_laser_aside): Frame & Cut then asks for a move first.
+        self._laser_parked_aside = False
 
         # --- Scrap Mode Session State ---
         self.scrap_session = {
@@ -467,6 +470,13 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
                 label=_("Camera-Polygon Inset Margin..."),
                 command=self._on_machine_inset_settings)
             self._machine_menu_indices['inset'] = (
+                machine_menu.index('end'))
+            self.laser_aside_var = tk.BooleanVar(
+                value=self.settings.get("camera_move_laser_aside", False))
+            machine_menu.add_checkbutton(
+                label=_("Move Laser Aside for Camera"), variable=self.laser_aside_var,
+                command=lambda: self._save_checkbox("camera_move_laser_aside", self.laser_aside_var))
+            self._machine_menu_indices['laser_aside'] = (
                 machine_menu.index('end'))
             machine_menu.add_command(
                 label=_("Framing Power..."),
@@ -1321,7 +1331,8 @@ class PadSVGGeneratorApp(LibraryFeaturesMixin, ToolingTabMixin, TunerTabMixin, T
         # camera; the app's own live preview must not be holding it.
         self._release_live_camera()
         dialog = PolygonDrawWindow(self.root, unit=unit,
-                                     settings=self.settings)
+                                     settings=self.settings,
+                                     before_camera=self._move_laser_aside)
         # Camera-captured / overlay-traced polygons come back in
         # absolute machine-mm; adopt those (inset + LB-machine
         # tracking applied inside _adopt_camera_polygon).

@@ -332,6 +332,7 @@ def main_test():
         class Stub(MachineControlMixin):
             root = None
             _falcon_homed_this_session = True
+            _laser_parked_aside = False
 
         opened = []
 

@@ -959,6 +959,8 @@ class UserGuideWindow(tk.Toplevel):
         ])
         self._bullet(_("This unlocks \"Get from camera\", the shape dialog's live overlay, Try "
                     "Auto Locate, Re-capture from camera and \"Live camera preview\"."))
+        self._bullet(_("Options > Machine > Move Laser Aside for Camera: homes, then parks at the back "
+                    "left before a capture."))
         self._bullet(_("Live camera preview closes while another window needs the camera "
                     "and returns with the next Frame & Cut."))
         self._bullet(_("\"Camera #1 could not be opened; showing camera #2.\": the saved camera is "

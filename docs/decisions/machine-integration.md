@@ -241,3 +241,32 @@ Read and driven with the simulated laser only; no machine was connected.
 - **Stop always stops.** After "Looks Good - Cut!", Stop, Home and the close box ask a question; a framing pass that ended while the question was up went on to the cut behind it, even after a Yes. A pass that ends then waits for the answer (`FalconRunDialog._ask_during_run`).
 - **A nudge arrow during the cut does nothing.** Grbl takes a jog only while idle and answers one in a running job with error:8, which ended the job with the piece half cut. Positioning and framing are as before.
 - **Speeds and powers no laser can run are refused before anything is written or streamed** (`config.unusable_laser_operations`: a cut or hole speed of 0 or less, a power outside 0 to 100; `_laser_values_ok` in machine_control.py and in G-code Settings). 0 in an engraving still means "not set". A speed of 0 used to go out as `F0`.
+
+## The run dialog on the real Falcon (2026-12-27)
+
+Matt's Falcon2 Pro 40W and its camera, a leather scrap on the bed, a copy of his settings with every cut and engrave power at 0 and a launcher that refused any line with S above a limit (0, and 15 for one framing lap with the lid closed). Nothing was cut.
+
+**The 2026-12-26 fixes hold on the machine.** Stop after "Looks Good - Cut!" with the question still up when the lap ended: Yes, no cut; No, the cut went on. All four arrows during the cut: nothing sent, no error, the cut kept running. Stop in the middle of a cut and 0.02 s after the cut window opened: stopped. Homing took 6 s, a 10 mm arrow moved 10 mm, Auto Locate came back to the same machine position, also after a Stop in mid-move. The first framing lap (M4 S0) raised no alarm; the lid was closed around then, so what the Falcon does with a job and an open lid is still not known.
+
+**Fixed from it:**
+
+- **The position line froze** in the positioning window: nothing streams there, so no status report came after an arrow, Auto Locate or homing. `FalconRunDialog._follow_head` asks for it every 250 ms until the head stands still, only when the run is finished, never while homing holds the port. It leaves the line above (the state) alone.
+- **Homing from a Frame & Cut window was forgotten** when the window closed: it looked for the app's flag on its parent, the Tk root, which never had it. Auto Locate was off in the next run although the laser was homed. The three windows now get `on_homed=self._laser_homed`.
+- **"Looks Good - Cut!" stayed lit after Stop** and only said it was waiting for a pass. It goes off with the run.
+
+**The laser moves aside for the camera** (Options > Machine > Move Laser Aside for Camera). Matt: "if the user wanted to capture the shape from the camera, we automatically moved the laser head to the back left. Even if it's not directly in the way of the leather, it shades things quite a bit", then "We could even just make it an option", "In machine preferences". Homed (front left) the gantry is out of the picture but shades the leather: no slider position traced all of it in gray, and 25 mm from home it hid the tip and the trace left it out without a word. At the back left the head covers only the picture's top left corner, and gray worked from about +10 to +30.
+
+- `_move_laser_aside`, called by the shape dialog before Get from camera and before the live overlay, once per window. A laser that fails is said and the capture goes on.
+- It homes first every time, though that costs about 6 s: people push the gantry aside by hand, the laser cannot know it, and a move to the back from a wrong position would run into the frame. After homing the move is along Y only, along the bed's left edge.
+- On the Falcon: homed and parked at X 0, Y 410 in 8.4 s, starting near home. The whole leather in the picture; gray overlap 93 or better from 0 to +25 and 97 from +5 to +20.
+- Parked, Start Frame is off until an arrow or Auto Locate has moved the head (`_laser_parked_aside`, `require_jog_first`): a framing lap from the back would leave the bed. Otherwise it stays lit at once, for a head pushed to the corner by hand.
+- Off by default (my choice, not Matt's): nobody's machine should start moving by itself after an update.
+
+**The framing lap with the beam** (M4 S15, 1.5%, lid closed): one lap in 34 s, back at the exact start, no alarm. The three fixes above and the move aside worked on the machine; the Start Frame lock was only tested in the suite. Matt: the lap ran "probably 5 mm low and 5 mm too far to the right. The kind of thing a jog would fix". The leather had not moved (0.0 mm between the capture and a picture after the lap), so the shift is the calibration's: his is from 2026-05-25, one reference picture, the dot-grid method that is gone. Matt: "auto locate is very helpful but ... a final jog is often needed. I am not expecting perfection." One camera pixel is about 1 mm on the bed, so a new calibration could take out the steady part, not the last millimeters. Nothing in the program was changed for it.
+
+**Seen, not changed:**
+
+- Scrap outline: with the gantry parked at home the red light makes leather dark in gray. On this scrap, overlap with a careful outline by slider position: gray 97 at +10 and 95 at +20 with the gantry at the back, but 80 and 92 with it at home, and at most 90 at 0; the brightest channel (`frame.max(axis=2)`) 94 or better from -20 to +40 in all three gantry positions tried. One scrap, one light.
+- The corner Frame & Cut starts from (`polygon_anchor_vertex`) was a point on the lower left edge, 32 mm left of and 43 mm above the tip that looks like the corner. Auto Locate finds it; a person jogging by hand would not.
+- The head caught a lifted edge of the leather in the framing lap and dragged it a few mm. Matt: "This is a thing that happens in real use too." The outline is out of date after that.
+- Stop in a framing lap asks "Material in progress may be ruined" and the head keeps going until the answer.

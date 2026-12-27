@@ -340,6 +340,7 @@ SCHEMA = {
     "laser_bed_x_max": Float(), "laser_bed_y_max": Float(),
     "laser_seed_feed": Float(note="nothing reads this key"),
     "camera_polygon_inset_mm": Float(min=0, max=50),         # the Inset dialog: "a number 0-50"
+    "camera_move_laser_aside": Bool(),                        # Options > Machine
     "camera_detection_threshold_bias": Int(min=-80, max=80),  # the calibration dialog's slider
     "camera_detection_invert": Bool(),
     "camera_calibration_engrave_offset_mm": List(items=Float(), length=2, nullable=True),   # [x, y] mm, or None

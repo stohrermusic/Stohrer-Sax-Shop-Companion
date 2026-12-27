@@ -57,7 +57,11 @@ machine_supported = _FromMain("machine_supported")
 # item also needs a camera calibration on disk. Camera Calibration itself is
 # always enabled.
 MACHINE_MENU_LASER_ITEMS = ('framing_power', 'home', 'test', 'clear', 'reset')
-MACHINE_MENU_CAMERA_ITEMS = ('inset',)
+MACHINE_MENU_CAMERA_ITEMS = ('inset', 'laser_aside')
+# Where _move_laser_aside parks the head: this far short of the bed's back
+# edge, at this speed (mm/min; Auto Locate uses 3000).
+LASER_ASIDE_MARGIN_MM = 5.0
+LASER_ASIDE_FEED = 4000
 # How often the laser watch lists the serial ports (enumeration only; a port
 # is opened only when LaserWatch says so). See _start_laser_watch.
 LASER_WATCH_PERIOD_MS = 2000
@@ -676,10 +680,22 @@ class MachineControlMixin:
                 result['msg'] = str(exc)
 
         self._show_homing_status()
-        t = start_worker(_worker, name='home-laser')
-        # after()-poll until the worker finishes. wait_variable lets
-        # the Tk event loop keep running (status modal stays painted,
-        # other dialogs respond) without burning CPU in a tight loop.
+        self._wait_for_worker(start_worker(_worker, name='home-laser'))
+        self._hide_homing_status()
+        if result.get('ok'):
+            self._falcon_homed_this_session = True
+            return True
+        messagebox.showerror(
+            _("Homing Failed"),
+            _("Falcon returned: {m}").format(
+                m=result.get('msg', 'no response')))
+        return False
+
+    def _wait_for_worker(self, t):
+        """Hold the caller until worker `t` is done. after()-poll plus
+        wait_variable lets the Tk event loop keep running (status modal
+        stays painted, other dialogs respond) without burning CPU in a
+        tight loop."""
         done_var = tk.BooleanVar(value=False)
 
         def _check():
@@ -690,15 +706,52 @@ class MachineControlMixin:
 
         self.root.after(50, _check)
         self.root.wait_variable(done_var)
+
+    def _move_laser_aside(self, parent):
+        """Before the shape dialog opens the camera: the head to the back
+        left of the bed, where it hides least and throws no shadow on the
+        material (Matt, 2026-12-27; Options > Machine, off by default).
+
+        Homes first, every time: the laser cannot know that the gantry was
+        pushed aside by hand, and a move from a wrong position would run it
+        into the frame. The move is then along the bed's left edge only.
+        Returns True when the head is there. No laser, or one that did not
+        move, never stops the capture."""
+        if not self.settings.get("camera_move_laser_aside", False) or not self.falcon_port:
+            return False
+        import falcon_sender
+        sender = falcon_sender.FalconSender(port=self.falcon_port)
+        back_y = float(self.settings.get("laser_bed_y_max", 415.0)) - LASER_ASIDE_MARGIN_MM
+        result = {'ok': False, 'homed': False, 'msg': ''}
+
+        def _worker():
+            try:
+                sender.connect()
+                sender.unlock()
+                result['homed'], result['msg'] = sender.home(timeout_s=60.0)
+                if result['homed']:
+                    result['ok'], result['msg'] = sender.jog_and_wait(y=back_y, feed=LASER_ASIDE_FEED)
+            except Exception as exc:
+                result['msg'] = str(exc)
+            finally:
+                sender.disconnect()
+
+        self._show_homing_status(_("Moving the laser out of the camera's way..."), parent)
+        self._wait_for_worker(start_worker(_worker, name='laser-aside'))
         self._hide_homing_status()
-        if result.get('ok'):
-            self._falcon_homed_this_session = True
-            return True
-        messagebox.showerror(
-            _("Homing Failed"),
-            _("Falcon returned: {m}").format(
-                m=result.get('msg', 'no response')))
-        return False
+        if result['homed']:
+            self._falcon_homed_this_session = self._laser_parked_aside = True
+        if not result['ok']:
+            logging.getLogger("ssc.machine").warning("the laser was not moved aside for the camera: %s", result['msg'])
+            messagebox.showwarning(
+                _("Laser Not Moved"),
+                _("The laser could not be moved out of the camera's way: {m}").format(m=result['msg']),
+                parent=parent)
+        return result['ok']
+
+    def _laser_homed(self):
+        """The Home button of a Frame & Cut window homed the laser."""
+        self._falcon_homed_this_session = True
 
     def _on_machine_home_falcon(self):
         """Standalone $H. Same flow as Frame & Cut's home prompt."""
@@ -1085,33 +1138,35 @@ class MachineControlMixin:
         tk.Button(btn_row, text=_("Cancel"), command=dlg.destroy,
                    width=10).pack(side='left', padx=5)
 
-    def _show_homing_status(self):
+    def _show_homing_status(self, text=None, parent=None):
         """Modal 'Homing...' window held open while $H blocks.
 
         Created as a Toplevel rather than a messagebox so we can dismiss
         it programmatically when homing returns. Lives in
         self._homing_status_win.
         """
-        win = tk.Toplevel(self.root)
+        parent = parent or self.root
+        win = tk.Toplevel(parent)
         win.title(_("Homing"))
-        win.transient(self.root)
+        win.transient(parent)
         win.resizable(False, False)
+        win.protocol("WM_DELETE_WINDOW", lambda: None)      # it goes when the head is there
         try:
             win.grab_set()
         except tk.TclError:
             pass
-        tk.Label(win, text=_("Homing the laser...\n\n"
-                              "Head is moving to the home corner."),
+        tk.Label(win, text=text or _("Homing the laser...\n\n"
+                                     "Head is moving to the home corner."),
                  padx=30, pady=20,
                  font=("Helvetica", 11), justify='left').pack()
         win.update_idletasks()
         # Center on root window
         try:
-            x = (self.root.winfo_x()
-                 + (self.root.winfo_width() // 2)
+            x = (parent.winfo_x()
+                 + (parent.winfo_width() // 2)
                  - (win.winfo_width() // 2))
-            y = (self.root.winfo_y()
-                 + (self.root.winfo_height() // 2)
+            y = (parent.winfo_y()
+                 + (parent.winfo_height() // 2)
                  - (win.winfo_height() // 2))
             win.geometry(f"+{x}+{y}")
         except tk.TclError:
@@ -1562,7 +1617,9 @@ class MachineControlMixin:
         # to material's lower-left → close lid → click Start Frame),
         # so the Start Frame button is enabled immediately — no
         # forced jog click. If the head's already where they want,
-        # they just click Start Frame straight through.
+        # they just click Start Frame straight through. Not when the laser
+        # was parked at the back for the camera (_move_laser_aside): a lap
+        # from there would leave the bed, so it takes a jog or Auto Locate.
         # auto_locate_target (pad jobs on a camera polygon only) adds
         # "Try Auto Locate" to this dialog.
         jog_dlg = FalconRunDialog(
@@ -1575,10 +1632,13 @@ class MachineControlMixin:
             stop_needs_confirm=False,
             done_button_label=_("Start Frame →"),
             remind_lid_on_advance=True,
+            require_jog_first=self._laser_parked_aside,
             auto_locate_target=auto_locate_target,
-            is_homed=self._falcon_homed_this_session)
+            is_homed=self._falcon_homed_this_session,
+            on_homed=self._laser_homed)
         if jog_dlg._final_reason != "complete":
             return
+        self._laser_parked_aside = False
         return True
 
     def _frame_cut_origin(self, run):
@@ -1639,7 +1699,7 @@ class MachineControlMixin:
                 self.root, sender, framing_lines,
                 title=_("Framing — verify cut area, jog if "
                          "needed, click Cut when ready"),
-                loop=True)
+                loop=True, on_homed=self._laser_homed)
             if fdlg._final_reason != "complete":
                 return  # user stopped or error during framing
             # No "Frame Looks Good?" prompt — the user already
@@ -1671,7 +1731,8 @@ class MachineControlMixin:
             job_label=job_label)
         cut_dlg = FalconRunDialog(
             self.root, sender, cut_lines,
-            title=_("Cutting — {m}").format(m=material.replace('_', ' ')))
+            title=_("Cutting — {m}").format(m=material.replace('_', ' ')),
+            on_homed=self._laser_homed)
         run.cut_lines, run.cut_scrap_num, run.cut_dlg = cut_lines, cut_scrap_num, cut_dlg
 
     def _frame_cut_record(self, run):

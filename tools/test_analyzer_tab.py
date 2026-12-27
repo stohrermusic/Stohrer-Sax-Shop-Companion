@@ -1688,7 +1688,9 @@ def main():
         answers[:] = ["keep"]
         buttons["Load"].invoke()
         run(50)
-        assert app._toner_active_preset is None and app._toner_has_unsaved_run() and not answers and app._toner_library_win is not None, "Load did not ask, or did not stay"
+        assert app._toner_active_preset is None and app._toner_has_unsaved_run() and not answers and app._toner_library_win is not None, \
+            ("Load did not ask, or did not stay", str(buttons["Load"].cget("state")), app._toner_library_selected(),
+             app._toner_active_preset, app._toner_has_unsaved_run(), answers, app._toner_capture_state)
         answers[:] = ["keep"]
         buttons["Record first"].invoke()
         run(50)

@@ -1270,6 +1270,10 @@ DEFAULT_SETTINGS = {
     # from being placed where a chunk of leather might actually be
     # missing relative to what the camera reported.
     "camera_polygon_inset_mm": 3.0,
+    # Options > Machine: home the laser and park it at the back left of the
+    # bed before the shape dialog uses the camera. Off by default: nobody's
+    # machine starts moving by itself after an update.
+    "camera_move_laser_aside": False,
     # Bias applied to Otsu's auto-threshold in scrap-outline detection
     # (CameraCaptureDialog slider). 0 = use Otsu as-is. Positive =
     # less sensitive (raise threshold), negative = more sensitive.
